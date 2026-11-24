@@ -1,0 +1,1362 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f2eb">
+
+    <title>Our Collections | Shads N Shadow</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="collections.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+    
+/* ==========================================
+   SHADS N SHADOW — EDITORIAL PRODUCT GALLERY
+========================================== */
+
+.editorial-product-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 34px;
+    grid-auto-flow: row;
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Individual editorial compositions */
+
+.editorial-product-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--sns-dark);
+    animation: catalogueReveal .7s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* Varied image sizes */
+
+.editorial-product-card:nth-child(6n + 1) {
+    grid-column: span 7;
+    grid-row: span 11;
+}
+
+.editorial-product-card:nth-child(6n + 2) {
+    grid-column: span 5;
+    grid-row: span 9;
+    margin-top: 75px;
+}
+
+.editorial-product-card:nth-child(6n + 3) {
+    grid-column: span 5;
+    grid-row: span 9;
+}
+
+.editorial-product-card:nth-child(6n + 4) {
+    grid-column: span 7;
+    grid-row: span 11;
+    margin-top: 45px;
+}
+
+.editorial-product-card:nth-child(6n + 5) {
+    grid-column: span 6;
+    grid-row: span 9;
+}
+
+.editorial-product-card:nth-child(6n + 6) {
+    grid-column: span 6;
+    grid-row: span 9;
+    margin-top: 65px;
+}
+
+/* Image area */
+
+.product-card-image {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #e7dfd3;
+}
+
+.product-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(28, 24, 19, .12),
+        transparent 30%,
+        transparent 65%,
+        rgba(28, 24, 19, .35)
+    );
+    pointer-events: none;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.editorial-product-card:hover .product-card-image img {
+    transform: scale(1.055);
+}
+
+/* Editorial number */
+
+.product-card-category {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    left: 20px;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .17em;
+    text-shadow: 0 1px 8px rgba(0,0,0,.3);
+}
+
+/* Explore arrow */
+
+.product-card-arrow {
+    position: absolute;
+    z-index: 3;
+    right: 22px;
+    bottom: 22px;
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 19px;
+    transition: .4s ease;
+}
+
+.editorial-product-card:hover .product-card-arrow {
+    background: white;
+    color: var(--sns-dark);
+    transform: rotate(45deg);
+}
+
+/* Product information */
+
+.product-card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0 12px;
+}
+
+.product-card-info h3 {
+    margin: 0 0 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.1vw, 30px);
+    font-weight: 400;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    transition: color .3s;
+}
+
+.editorial-product-card:hover .product-card-info h3 {
+    color: var(--sns-brown);
+}
+
+.product-card-info p {
+    margin: 0;
+    color: var(--sns-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.product-card-number {
+    padding-top: 5px;
+    color: var(--sns-taupe);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    flex-shrink: 0;
+}
+
+/* Subtle underline */
+
+.product-card-info > div::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 1px;
+    margin-top: 13px;
+    background: var(--sns-brown);
+    transition: width .45s ease;
+}
+
+.editorial-product-card:hover .product-card-info > div::after {
+    width: 55px;
+}
+
+/* Filter empty state */
+
+.catalogue-empty {
+    grid-column: 1 / -1;
+    padding: 70px 20px;
+    text-align: center;
+    color: var(--sns-muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .editorial-product-grid {
+        grid-auto-rows: 30px;
+        gap: 18px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .editorial-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        gap: 35px 14px;
+    }
+
+    .editorial-product-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: 0;
+    }
+
+    .editorial-product-card:nth-child(5n + 1) {
+        grid-column: 1 / -1;
+    }
+
+    .product-card-image {
+        aspect-ratio: 4 / 5;
+        flex: none;
+    }
+
+    .editorial-product-card:nth-child(5n + 1) .product-card-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .product-card-info {
+        padding-top: 12px;
+        gap: 8px;
+    }
+
+    .product-card-info h3 {
+        font-size: 21px;
+    }
+
+    .product-card-info p {
+        font-size: 9px;
+    }
+
+    .product-card-category {
+        top: 12px;
+        left: 12px;
+        font-size: 8px;
+    }
+
+    .product-card-arrow {
+        width: 37px;
+        height: 37px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .editorial-product-grid {
+        gap: 28px 11px;
+    }
+
+    .product-card-info h3 {
+        font-size: 18px;
+    }
+
+    .product-card-number {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+
+<body class="bg-white text-neutral-900 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-neutral-900 selection:text-white">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-[#79664f] text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:underline">Need help? FAQ &rarr;</a>
+        </div>
+
+        <div class="mx-auto">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
+
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:underline">Contact us &rarr;</a>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         EXISTING HEADER — PRESERVED
+    ========================================== -->
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
+
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+
+                <div>
+                    <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
+                    <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-neutral-900 font-bold">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        placeholder="What can we help you find?"
+                        class="w-full bg-neutral-100 border border-transparent rounded-full py-2.5 pl-11 pr-4 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none focus:bg-white focus:border-neutral-300 transition-all"
+                    >
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-6 shrink-0">
+
+                <div class="hidden lg:flex items-center space-x-2 text-xs font-semibold text-neutral-700 bg-neutral-100 py-1.5 px-3 rounded-full cursor-pointer hover:bg-neutral-200 transition-colors">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-4 h-3 object-cover rounded-sm">
+                    <span>AED</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </div>
+
+                <button aria-label="Account" class="text-neutral-800 hover:text-black transition-colors text-lg">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- EXISTING NAVIGATION -->
+        <div class="border-t border-neutral-100 hidden lg:block">
+
+            <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-center space-x-8 text-[11px] font-semibold tracking-wider uppercase text-neutral-700">
+
+
+                <!-- SHADES MEGA MENU -->
+                <div class="nav-dropdown nav-mega relative h-full flex items-center">
+
+                    <button
+                        type="button"
+                        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+                        aria-expanded="false"
+                        aria-controls="shades-mega-menu">
+
+                        Shades Division
+                        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+                    </button>
+
+                    <div
+                        id="shades-mega-menu"
+                        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+                        aria-label="Shades Division menu">
+
+                        <div class="mega-inner">
+
+                            <div class="mega-heading">
+                                <div>
+                                    <span class="mega-eyebrow">THE ART OF LIGHT</span>
+                                    <h2>Shades for better living.</h2>
+                                    <p>Discover considered window solutions for every space.</p>
+                                </div>
+
+                                <a href="collections.html" class="mega-view-all">
+                                    Explore all shades <span>↗</span>
+                                </a>
+                            </div>
+
+                            <div class="mega-cards">
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav1.png" alt="Premium window shades" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>01 / EVERYDAY ELEGANCE</span>
+                                        <h3>Window Shades</h3>
+                                        <p>Beautiful light. Better comfort.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav2.png" alt="Elegant roller blinds" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>02 / CONTROL THE LIGHT</span>
+                                        <h3>Roller Blinds</h3>
+                                        <p>Clean lines. Effortless control.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav3.png" alt="Luxury interior shading" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>03 / MADE FOR YOUR SPACE</span>
+                                        <h3>Custom Solutions</h3>
+                                        <p>Designed around your lifestyle.</p>
+                                    </div>
+                                </a>
+
+                            </div>
+
+                            <div class="mega-footer">
+                                <span>SHADS N SHADOW</span>
+                                <span>Thoughtful design. Timeless comfort.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- INTERIORS MEGA MENU -->
+                <div class="nav-dropdown nav-mega relative h-full flex items-center">
+
+                    <button
+                        type="button"
+                        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+                        aria-expanded="false"
+                        aria-controls="interiors-mega-menu">
+
+                        Interiors Division
+                        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+                    </button>
+
+                    <div
+                        id="interiors-mega-menu"
+                        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+                        aria-label="Interiors Division menu">
+
+                        <div class="mega-inner">
+
+                            <div class="mega-heading">
+                                <div>
+                                    <span class="mega-eyebrow">THE ART OF INTERIORS</span>
+                                    <h2>Spaces that feel like home.</h2>
+                                    <p>Thoughtful details. Beautifully considered living.</p>
+                                </div>
+
+                                <a href="collections.html" class="mega-view-all">
+                                    Explore interiors <span>↗</span>
+                                </a>
+                            </div>
+
+                            <div class="mega-cards">
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav1.png" alt="Luxury interior design" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>01 / REFINED LIVING</span>
+                                        <h3>Interior Design</h3>
+                                        <p>Spaces with a distinctive character.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav2.png" alt="Elegant curtains and window styling" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>02 / THE PERFECT FINISH</span>
+                                        <h3>Curtains & Drapes</h3>
+                                        <p>Soft textures. Timeless elegance.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav3.png" alt="Premium interior finishing details" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>03 / EVERY DETAIL MATTERS</span>
+                                        <h3>Interior Solutions</h3>
+                                        <p>Finishing touches that feel exceptional.</p>
+                                    </div>
+                                </a>
+
+                            </div>
+
+                            <div class="mega-footer">
+                                <span>SHADS N SHADOW</span>
+                                <span>Interiors designed around you.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- EXTERIOR MEGA MENU -->
+                <div class="nav-dropdown nav-mega relative h-full flex items-center">
+
+                    <button
+                        type="button"
+                        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+                        aria-expanded="false"
+                        aria-controls="exterior-mega-menu">
+
+                        Exterior Division
+                        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+                    </button>
+
+                    <div
+                        id="exterior-mega-menu"
+                        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+                        aria-label="Exterior Division menu">
+
+                        <div class="mega-inner">
+
+                            <div class="mega-heading">
+                                <div>
+                                    <span class="mega-eyebrow">ARCHITECTURE MEETS ELEGANCE</span>
+                                    <h2>Beautifully beyond the indoors.</h2>
+                                    <p>Elevate your exterior with considered design and lasting comfort.</p>
+                                </div>
+
+                                <a href="collections.html" class="mega-view-all">
+                                    Explore exteriors <span>↗</span>
+                                </a>
+                            </div>
+
+                            <div class="mega-cards">
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav1.png" alt="Modern exterior architectural shading" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>01 / ARCHITECTURAL SHADE</span>
+                                        <h3>Outdoor Shading</h3>
+                                        <p>Comfortable spaces, beautifully protected.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav2.png" alt="Contemporary luxury pergola" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>02 / OPEN-AIR LIVING</span>
+                                        <h3>Pergolas</h3>
+                                        <p>Make every outdoor moment exceptional.</p>
+                                    </div>
+                                </a>
+
+                                <a href="collections.html" class="mega-card">
+                                    <div class="mega-image-wrap">
+                                        <img src="assets/nav3.png" alt="Luxury contemporary villa exterior" loading="lazy">
+                                        <span class="mega-card-arrow">↗</span>
+                                    </div>
+                                    <div class="mega-card-caption">
+                                        <span>03 / DISTINCTIVE EXTERIORS</span>
+                                        <h3>Exterior Solutions</h3>
+                                        <p>Designed to complement your architecture.</p>
+                                    </div>
+                                </a>
+
+                            </div>
+
+                            <div class="mega-footer">
+                                <span>SHADS N SHADOW</span>
+                                <span>Exceptional design. Effortless outdoor living.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <a href="about.html" class="hover:text-black transition-colors">About Us</a>
+                <a href="#achievements" class="hover:text-black transition-colors">Achievements</a>
+                <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ==========================================
+         COLLECTIONS PAGE
+    ========================================== -->
+
+    <main class="collections-page">
+
+
+       
+                
+<section class="editorial-hero editorial-hero--reference" id="collections-home">
+
+    <!-- LEFT PANEL -->
+    <div class="reference-left">
+
+        <span class="reference-label label-top-left">ARCHITECTURE</span>
+        <span class="reference-label label-top-right">CONSTRUCTION</span>
+
+        <h1 class="reference-heading">
+            GOOD DESIGN <span>IMPROVES</span><br>
+            PEOPLE'S LIVES
+        </h1>
+
+        <span class="reference-label label-bottom-left">LANDSCAPE</span>
+        <span class="reference-label label-bottom-right">INTERIORS</span>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="reference-right">
+
+        <div class="reference-image-wrap">
+            <img
+                src="assets/nav1.png"
+                alt="Contemporary architectural interior"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- SHADES & BLINDS -->
+        <section class="editorial-chapter shades-chapter" id="shades">
+
+            <div class="chapter-image-wrap">
+
+                <img
+                    src="assets/nav1.png"
+                    alt="Window shading and natural daylight"
+                    class="chapter-image"
+                    loading="lazy"
+                >
+
+                <span class="chapter-image-label">
+                    LIGHT, REIMAGINED
+                </span>
+
+            </div>
+
+            <div class="chapter-content">
+
+                <span class="editorial-eyebrow">
+                    01 — SHADES & BLINDS
+                </span>
+
+                <h2>
+                    Let the light<br>
+                    <em>find its balance.</em>
+                </h2>
+
+                <p>
+                    Create the perfect atmosphere with thoughtfully
+                    selected window coverings, designed to balance
+                    privacy, natural light and timeless style.
+                </p>
+
+                <a href="#collection-catalogue" class="editorial-text-link" data-jump-filter="shades">
+                    EXPLORE SHADES & BLINDS <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERIORS -->
+        <section class="editorial-chapter interiors-chapter" id="interiors">
+
+            <div class="chapter-content">
+
+                <span class="editorial-eyebrow">
+                    02 — INTERIORS
+                </span>
+
+                <h2>
+                    Details that<br>
+                    <em>make a space.</em>
+                </h2>
+
+                <p>
+                    Discover considered interior solutions, from
+                    elegant wall finishes to functional spaces,
+                    crafted to make everyday living exceptional.
+                </p>
+
+                <a href="#collection-catalogue" class="editorial-text-link" data-jump-filter="interiors">
+                    EXPLORE INTERIORS <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="chapter-image-wrap">
+
+                <img
+                    src="assets/nav2.png"
+                    alt="Contemporary interior finishes"
+                    class="chapter-image"
+                    loading="lazy"
+                >
+
+                <span class="chapter-image-label">
+                    MATERIALS & CRAFTSMANSHIP
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXTERIORS -->
+        <section class="editorial-exteriors" id="exteriors">
+
+            <img
+                src="assets/nav3.png"
+                alt="Contemporary outdoor architectural space"
+                class="exteriors-image"
+                loading="lazy"
+            >
+
+            <div class="exteriors-overlay"></div>
+
+            <div class="exteriors-content">
+
+                <span class="editorial-eyebrow">
+                    03 — EXTERIORS
+                </span>
+
+                <h2>
+                    Beyond the<br>
+                    <em>four walls.</em>
+                </h2>
+
+                <p>
+                    Extend your living experience outdoors with
+                    architectural shading and pergola solutions
+                    designed for comfort and style.
+                </p>
+
+                <a href="#collection-catalogue" class="editorial-button" data-jump-filter="exteriors">
+                    EXPLORE EXTERIORS <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT CATALOGUE -->
+        <section class="editorial-catalogue" id="collection-catalogue">
+
+            <div class="catalogue-heading">
+
+                <div>
+                    <span class="editorial-eyebrow">
+                        THE COMPLETE COLLECTION
+                    </span>
+
+                    <h2>
+                        Find your <em>inspiration.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Explore our range of solutions for
+                    considered living and working spaces.
+                </p>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="catalogue-filters" id="collection-filters">
+
+                <button type="button" data-filter="all" class="active" aria-pressed="true">
+                    All Collections
+                </button>
+
+                <button type="button" data-filter="shades" aria-pressed="false">
+                    Shades & Blinds
+                </button>
+
+                <button type="button" data-filter="interiors" aria-pressed="false">
+                    Interiors
+                </button>
+
+                <button type="button" data-filter="exteriors" aria-pressed="false">
+                    Exteriors
+                </button>
+
+                <span class="catalogue-result-count" id="collections-count" aria-live="polite">
+                    23 products
+                </span>
+
+            </div>
+
+
+            <!-- PRODUCTS ARE RENDERED HERE -->
+            <div class="editorial-product-grid" id="collection-grid"></div>
+
+        </section>
+
+
+        <!-- BOTTOM ENQUIRY -->
+        <section class="editorial-bottom-cta">
+
+            <span class="editorial-eyebrow">
+                LET'S CREATE SOMETHING BEAUTIFUL
+            </span>
+
+            <h2>
+                Your space.<br>
+                <em>Your vision.</em>
+            </h2>
+
+            <p>
+                Have a project in mind? Speak with our team and
+                discover the right solution for your space.
+            </p>
+
+            <a href="contact.html" class="editorial-button">
+                TALK TO OUR TEAM <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         PRODUCT DATA & FUNCTIONAL FILTERS
+    ========================================== -->
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const collectionGrid = document.getElementById("collection-grid");
+        const collectionsCount = document.getElementById("collections-count");
+        const filterButtons = document.querySelectorAll("[data-filter]");
+
+        const collectionProducts = [
+
+            // SHADES & BLINDS
+            {
+                name: "Roller Blinds",
+                slug: "roller-blinds",
+                category: "shades",
+                description: "Shape the light. Set the mood.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Curtains",
+                slug: "curtains",
+                category: "shades",
+                description: "Soft textures. Timeless elegance.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Cubical Curtains",
+                slug: "cubical-curtains",
+                category: "shades",
+                description: "Privacy and comfort for shared spaces.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Roman Blinds",
+                slug: "roman-blinds",
+                category: "shades",
+                description: "Classic styling with a modern touch.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Duette Blinds",
+                slug: "duette-blinds",
+                category: "shades",
+                description: "A refined balance of light and comfort.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Skylight Shades",
+                slug: "skylight-shades",
+                category: "shades",
+                description: "A better way to manage overhead light.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Specialty Shades",
+                slug: "specialty-shades",
+                category: "shades",
+                description: "Made to suit distinctive spaces.",
+                image: "assets/nav1.png"
+            },
+
+
+            // INTERIORS
+            {
+                name: "Glass Partitions",
+                slug: "glass-partitions",
+                category: "interiors",
+                description: "Open spaces with thoughtful separation.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Office Cabinets",
+                slug: "office-cabinets",
+                category: "interiors",
+                description: "Storage with a considered finish.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Ceilings",
+                slug: "ceilings",
+                category: "interiors",
+                description: "A refined finish from above.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Wall Panels",
+                slug: "wall-panels",
+                category: "interiors",
+                description: "Add depth, texture and character.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Wood Works",
+                slug: "wood-works",
+                category: "interiors",
+                description: "Natural warmth in every detail.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Flooring Works",
+                slug: "flooring-works",
+                category: "interiors",
+                description: "Foundations for beautiful spaces.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Painting Works",
+                slug: "painting-works",
+                category: "interiors",
+                description: "Bring your walls to life.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Polycarbonate Shutters",
+                slug: "polycarbonate-shutters",
+                category: "interiors",
+                description: "Practical solutions with a clean finish.",
+                image: "assets/nav3.png"
+            },
+
+
+            // EXTERIORS
+            {
+                name: "Retractable Pergola",
+                slug: "retractable-pergola",
+                category: "exteriors",
+                description: "Flexible shade for outdoor living.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Bioclimatic Pergola",
+                slug: "bioclimatic-pergola",
+                category: "exteriors",
+                description: "Designed around the elements.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Fixed Pergola",
+                slug: "fixed-pergola",
+                category: "exteriors",
+                description: "A lasting addition to your outdoors.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Special Fabric Shades",
+                slug: "special-fabric-shades",
+                category: "exteriors",
+                description: "Comfortable shade, beautifully made.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Outdoor Sail Shades",
+                slug: "outdoor-sail-shades",
+                category: "exteriors",
+                description: "Sculptural shade for open spaces.",
+                image: "assets/nav2.png"
+            },
+            {
+                name: "Car Park Shades",
+                slug: "car-park-shades",
+                category: "exteriors",
+                description: "Practical protection for vehicles.",
+                image: "assets/nav3.png"
+            },
+            {
+                name: "Roller Shutters",
+                slug: "roller-shutters",
+                category: "exteriors",
+                description: "A practical layer of protection.",
+                image: "assets/nav1.png"
+            },
+            {
+                name: "Mashrabiya",
+                slug: "mashrabiya",
+                category: "exteriors",
+                description: "Architectural shade with character.",
+                image: "assets/nav2.png"
+            }
+
+        ];
+
+
+        
+function renderCollections(filter = "all") {
+
+    const filteredProducts = filter === "all"
+        ? collectionProducts
+        : collectionProducts.filter(
+            product => product.category === filter
+        );
+
+    if (filteredProducts.length === 0) {
+        collectionGrid.innerHTML = `
+            <div class="catalogue-empty">
+                No products found in this collection.
+            </div>
+        `;
+        collectionsCount.textContent = "0 products";
+        return;
+    }
+
+    collectionGrid.innerHTML = filteredProducts.map(product => {
+
+        const categoryLabel = {
+            shades: "SHADES & BLINDS",
+            interiors: "INTERIORS",
+            exteriors: "EXTERIORS"
+        }[product.category];
+
+        const originalNumber = collectionProducts.indexOf(product) + 1;
+        const number = String(originalNumber).padStart(2, "0");
+
+        return `
+            <a
+                class="editorial-product-card"
+                href="product-template.html?product=${product.slug}"
+                aria-label="Explore ${product.name}"
+                style="animation-delay:${(originalNumber % 6) * 80}ms"
+            >
+
+                <div class="product-card-image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        loading="lazy"
+                    >
+
+                    <span class="product-card-category">
+                        ${number} / ${categoryLabel}
+                    </span>
+
+                    <span class="product-card-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+                <div class="product-card-info">
+
+                    <div>
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                    </div>
+
+                    <span class="product-card-number">
+                        ${number}
+                    </span>
+
+                </div>
+
+            </a>
+        `;
+
+    }).join("");
+
+    collectionsCount.textContent =
+        `${filteredProducts.length} products`;
+}
+
+
+
+        /* ======================================
+           FILTER BUTTONS
+        ====================================== */
+
+        function setActiveFilter(filter) {
+
+            filterButtons.forEach(button => {
+
+                const isActive = button.dataset.filter === filter;
+
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+            });
+
+            renderCollections(filter);
+        }
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+                setActiveFilter(this.dataset.filter);
+            });
+
+        });
+
+
+        /* ======================================
+           CHAPTER LINKS SELECT THEIR CATEGORY
+        ====================================== */
+
+        document.querySelectorAll("[data-jump-filter]").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                const filter = this.dataset.jumpFilter;
+
+                setActiveFilter(filter);
+
+            });
+
+        });
+
+
+        /* INITIAL PRODUCTS */
+        renderCollections("all");
+
+
+        /* ======================================
+           GSAP ANIMATIONS
+        ====================================== */
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from(".editorial-hero-content > *", {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                stagger: .15,
+                ease: "power3.out",
+                delay: .15
+            });
+
+            gsap.utils.toArray(
+                ".editorial-intro, .chapter-content, .chapter-image-wrap, .exteriors-content, .catalogue-heading, .editorial-bottom-cta"
+            ).forEach(element => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 88%",
+                        once: true
+                    },
+                    opacity: 0,
+                    y: 35,
+                    duration: .9,
+                    ease: "power2.out"
+                });
+
+            });
+
+        }
+
+    });
+    </script>
+
+
+    <!-- ==========================================
+         EXISTING FOOTER — PRESERVED
+    ========================================== -->
+
+    <footer id="sns-footer">
+
+        <!-- Service highlights -->
+        <div class="sns-footer-benefits">
+
+            <div class="sns-benefit">
+                <span class="sns-benefit-icon">◇</span>
+                <h3>Thoughtful Design</h3>
+                <p>Beautiful window solutions for modern living</p>
+            </div>
+
+            <div class="sns-benefit">
+                <span class="sns-benefit-icon">⌂</span>
+                <h3>Quality Craftsmanship</h3>
+                <p>Carefully selected materials and refined finishes</p>
+            </div>
+
+            <div class="sns-benefit">
+                <span class="sns-benefit-icon">♡</span>
+                <h3>Personalised Service</h3>
+                <p>Helping you find the right style for your space</p>
+            </div>
+
+            <div class="sns-benefit">
+                <span class="sns-benefit-icon">✧</span>
+                <h3>Made for Your Space</h3>
+                <p>Window treatments designed around your needs</p>
+            </div>
+
+        </div>
+
+
+        <!-- Main footer columns -->
+        <div class="sns-footer-main">
+
+            <div class="sns-footer-brand">
+                <a href="#home" class="sns-footer-logo">SHADS <span>N</span> SHADOW</a>
+
+                <p>
+                    Thoughtfully designed window treatments that bring
+                    comfort, character, and understated luxury to every space.
+                </p>
+            </div>
+
+            <div class="sns-footer-column">
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="collections.html">Our Collections</a>
+                <a href="#tiktok-inspiration">Inspiration</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="sns-footer-column">
+                <h4>Our Collections</h4>
+                <a href="collections.html">Curtains</a>
+                <a href="collections.html">Window Shades</a>
+                <a href="collections.html">Motorised Blinds</a>
+                <a href="collections.html">Home Décor</a>
+            </div>
+
+            <div class="sns-footer-newsletter">
+                <h4>Stay Inspired</h4>
+
+                <p>
+                    Discover new collections, design ideas, and inspiration
+                    for your home.
+                </p>
+
+                <form class="sns-newsletter-form" id="sns-newsletter-form">
+
+                    <label class="sns-sr-only" for="sns-newsletter-email">
+                        Your email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="sns-newsletter-email"
+                        placeholder="Your email address"
+                        required
+                    >
+
+                    <button type="submit" aria-label="Subscribe">→</button>
+
+                </form>
+
+                <p class="sns-newsletter-message" id="sns-newsletter-message" aria-live="polite"></p>
+            </div>
+
+        </div>
+
+
+        <!-- Bottom bar -->
+        <div class="sns-footer-bottom">
+
+            <p>
+                © <span id="sns-footer-year"></span> Shads N Shadow. All rights reserved.
+            </p>
+
+            <div class="sns-footer-legal">
+                <a href="#privacy-policy">Privacy Policy</a>
+                <a href="#terms">Terms &amp; Conditions</a>
+            </div>
+
+            <a href="#collections-home" class="sns-back-top">Back to top ↑</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FOOTER YEAR -->
+    <script>
+        const footerYear = document.getElementById("sns-footer-year");
+
+        if (footerYear) {
+            footerYear.textContent = new Date().getFullYear();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shads N Shadow | The art of Light & Shades</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="bg-white text-neutral-900 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-neutral-900 selection:text-white">
+
+    <!-- Announcement Bar -->
+    <div class="bg-[#1e40af] text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:underline">Need help? FAQ &rarr;</a>
+        </div>
+        <div class="mx-auto">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:underline">Contact us &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+
+            <a href="#" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+                <div>
+                    <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
+                    <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-neutral-900 font-bold">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+                    <input type="text" placeholder="What can we help you find?" class="w-full bg-neutral-100 border border-transparent rounded-full py-2.5 pl-11 pr-4 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none focus:bg-white focus:border-neutral-300 transition-all">
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-6 shrink-0">
+                <div class="hidden lg:flex items-center space-x-2 text-xs font-semibold text-neutral-700 bg-neutral-100 py-1.5 px-3 rounded-full cursor-pointer hover:bg-neutral-200 transition-colors">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-4 h-3 object-cover rounded-sm">
+                    <span>AED</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </div>
+                <button aria-label="Account" class="text-neutral-800 hover:text-black transition-colors text-lg">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-neutral-100 hidden lg:block">
+            <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-center space-x-8 text-[11px] font-semibold tracking-wider uppercase text-neutral-700">
+
+
+<div class="nav-dropdown nav-mega relative h-full flex items-center">
+    <button
+        type="button"
+        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+        aria-expanded="false"
+        aria-controls="shades-mega-menu">
+        Shades Division
+        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+    </button>
+
+    <div
+        id="shades-mega-menu"
+        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+        aria-label="Shades Division menu">
+
+        <div class="mega-inner">
+            <div class="mega-heading">
+                <div>
+                    <span class="mega-eyebrow">THE ART OF LIGHT</span>
+                    <h2>Shades for better living.</h2>
+                    <p>Discover considered window solutions for every space.</p>
+                </div>
+                <a href="collections.html" class="mega-view-all">
+                    Explore all shades <span>↗</span>
+                </a>
+            </div>
+
+            <div class="mega-cards">
+                <a href="product-template.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav1.png" alt="Premium window shades" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>01 / EVERYDAY ELEGANCE</span>
+                        <h3>Window Shades</h3>
+                        <p>Beautiful light. Better comfort.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav2.png" alt="Elegant roller blinds" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>02 / CONTROL THE LIGHT</span>
+                        <h3>Roller Blinds</h3>
+                        <p>Clean lines. Effortless control.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav3.png" alt="Luxury interior shading" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>03 / MADE FOR YOUR SPACE</span>
+                        <h3>Custom Solutions</h3>
+                        <p>Designed around your lifestyle.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mega-footer">
+                <span>SHADS N SHADOW</span>
+                <span>Thoughtful design. Timeless comfort.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="nav-dropdown nav-mega relative h-full flex items-center">
+    <button
+        type="button"
+        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+        aria-expanded="false"
+        aria-controls="interiors-mega-menu">
+        Interiors Division
+        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+    </button>
+
+    <div
+        id="interiors-mega-menu"
+        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+        aria-label="Interiors Division menu">
+        <div class="mega-inner">
+            <div class="mega-heading">
+                <div>
+                    <span class="mega-eyebrow">THE ART OF INTERIORS</span>
+                    <h2>Spaces that feel like home.</h2>
+                    <p>Thoughtful details. Beautifully considered living.</p>
+                </div>
+                <a href="collections.html" class="mega-view-all">Explore interiors <span>↗</span></a>
+            </div>
+
+            <div class="mega-cards">
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav1.png" alt="Luxury interior design" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>01 / REFINED LIVING</span>
+                        <h3>Interior Design</h3>
+                        <p>Spaces with a distinctive character.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav2.png" alt="Elegant curtains and window styling" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>02 / THE PERFECT FINISH</span>
+                        <h3>Curtains & Drapes</h3>
+                        <p>Soft textures. Timeless elegance.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav3.png" alt="Premium interior finishing details" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>03 / EVERY DETAIL MATTERS</span>
+                        <h3>Interior Solutions</h3>
+                        <p>Finishing touches that feel exceptional.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mega-footer">
+                <span>SHADS N SHADOW</span>
+                <span>Interiors designed around you.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-dropdown nav-mega relative h-full flex items-center">
+    <button
+        type="button"
+        class="nav-dropdown-trigger h-full flex items-center gap-2 hover:text-black transition-colors"
+        aria-expanded="false"
+        aria-controls="exterior-mega-menu">
+        Exterior Division
+        <i class="fa-solid fa-chevron-down text-[9px] text-neutral-400 transition-transform duration-300"></i>
+    </button>
+
+    <div
+        id="exterior-mega-menu"
+        class="nav-dropdown-panel mega-panel absolute top-full left-1/2 z-50 bg-white border border-neutral-200 shadow-2xl"
+        aria-label="Exterior Division menu">
+        <div class="mega-inner">
+            <div class="mega-heading">
+                <div>
+                    <span class="mega-eyebrow">ARCHITECTURE MEETS ELEGANCE</span>
+                    <h2>Beautifully beyond the indoors.</h2>
+                    <p>Elevate your exterior with considered design and lasting comfort.</p>
+                </div>
+                <a href="collections.html" class="mega-view-all">Explore exteriors <span>↗</span></a>
+            </div>
+
+            <div class="mega-cards">
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav1.png" alt="Modern exterior architectural shading" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>01 / ARCHITECTURAL SHADE</span>
+                        <h3>Outdoor Shading</h3>
+                        <p>Comfortable spaces, beautifully protected.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav2.png" alt="Contemporary luxury pergola" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>02 / OPEN-AIR LIVING</span>
+                        <h3>Pergolas</h3>
+                        <p>Make every outdoor moment exceptional.</p>
+                    </div>
+                </a>
+
+                <a href="collections.html" class="mega-card">
+                    <div class="mega-image-wrap">
+                        <img src="assets/nav3.png" alt="Luxury contemporary villa exterior" loading="lazy">
+                        <span class="mega-card-arrow">↗</span>
+                    </div>
+                    <div class="mega-card-caption">
+                        <span>03 / DISTINCTIVE EXTERIORS</span>
+                        <h3>Exterior Solutions</h3>
+                        <p>Designed to complement your architecture.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mega-footer">
+                <span>SHADS N SHADOW</span>
+                <span>Exceptional design. Effortless outdoor living.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+                <a href="about.html" class="hover:text-black transition-colors">About Us</a>
+                <a href="#achievements" class="hover:text-black transition-colors">Achievements</a>
+                <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section id="home" class="relative h-[90vh] w-full overflow-hidden bg-neutral-950">
+        <div id="sliderTrack" class="flex h-full w-full transition-transform duration-700 ease-out">
+
+            <div class="hero-slide min-w-full h-full relative flex items-end pb-16 shrink-0">
+                <div class="absolute inset-0">
+                    <img src="assets/slide 1.png" alt="Art of Style Interior" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-8 lg:px-16 w-full text-white">
+                    <span class="text-[11px] uppercase tracking-[0.3em] text-neutral-300 font-semibold mb-2 block">Design for Modern Living</span>
+                    <h1 class="text-5xl sm:text-7xl font-serif font-normal tracking-tight mb-4 leading-none">Live In Style</h1>
+                    <div class="flex items-center space-x-6 text-xs font-medium tracking-wider uppercase">
+                        <a href="collections.html" class="underline underline-offset-4 hover:text-amber-400 transition-colors">View Collection</a>
+                        <a href="#contact" class="underline underline-offset-4 hover:text-amber-400 transition-colors">Shop the Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-slide min-w-full h-full relative flex items-end pb-16 shrink-0">
+                <div class="absolute inset-0">
+                    <img src="assets/slide 2.png" alt="Light and Shades" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-8 lg:px-16 w-full text-white">
+                    <span class="text-[11px] uppercase tracking-[0.3em] text-neutral-300 font-semibold mb-2 block">Shape Your Atmosphere</span>
+                    <h2 class="text-5xl sm:text-7xl font-serif font-normal tracking-tight mb-4 leading-none">Designed To Inspire</h2>
+                    <div class="flex items-center space-x-6 text-xs font-medium tracking-wider uppercase">
+                        <a href="collections.html" class="underline underline-offset-4 hover:text-amber-400 transition-colors">Explore Shades</a>
+                        <a href="#contact" class="underline underline-offset-4 hover:text-amber-400 transition-colors">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-slide min-w-full h-full relative flex items-end pb-16 shrink-0">
+                <div class="absolute inset-0">
+                    <img src="assets/slide 3.png" alt="Exterior Solutions" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-8 lg:px-16 w-full text-white">
+                    <span class="text-[11px] uppercase tracking-[0.3em] text-neutral-300 font-semibold mb-2 block">Greater Outdoor Comfort</span>
+                    <h2 class="text-5xl sm:text-7xl font-serif font-normal tracking-tight mb-4 leading-none">Luxury Beyond Walls</h2>
+                    <div class="flex items-center space-x-6 text-xs font-medium tracking-wider uppercase">
+                        <a href="collections.html" class="underline underline-offset-4 hover:text-amber-400 transition-colors">View Exteriors</a>
+                        <a href="#contact" class="underline underline-offset-4 hover:text-amber-400 transition-colors">Get Quotation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="prevSlide" aria-label="Previous Slide" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white text-white hover:text-neutral-900 backdrop-blur-sm flex items-center justify-center transition-all shadow-md">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button id="nextSlide" aria-label="Next Slide" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/30 hover:bg-white text-white hover:text-neutral-900 backdrop-blur-sm flex items-center justify-center transition-all shadow-md">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+    </section>
+
+    <!-- Shop by Department -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <h2 class="text-xl sm:text-2xl font-serif font-normal text-neutral-900 tracking-tight">Shop by Department</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16 max-w-5xl mx-auto">
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 1.png" alt="Blinds and Shades" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Blinds &amp; Shades</span>
+                </a>
+
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 2.png" alt="Curtains" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Curtains</span>
+                </a>
+
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 3.png" alt="Pergolas" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Pergolas</span>
+                </a>
+
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 4.png" alt="Partitions" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Partitions</span>
+                </a>
+
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 5.png" alt="Ceilings" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Ceilings</span>
+                </a>
+
+                <a href="collections.html" class="group flex flex-col items-center text-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-neutral-50 flex items-center justify-center overflow-hidden mb-2.5 group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/category 6.png" alt="Wood Works" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs font-normal text-neutral-800 group-hover:text-black transition-colors">Wood Works</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Feature Grid -->
+    <section class="py-12 bg-white">
+        <div class="max-w-[90rem] mx-auto px-8 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <div class="lg:col-span-8 relative group h-[450px] lg:h-[600px] overflow-hidden rounded-lg">
+                    <img src="assets/banner 1.png" alt="Interiors Division" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                    <div class="absolute bottom-10 left-10 lg:bottom-12 lg:left-12 text-white max-w-lg">
+                        <h3 class="text-3xl lg:text-4xl font-serif font-normal mb-3 leading-tight">Elevate The Way You Live.</h3>
+                        <a href="collections.html" class="text-xs uppercase tracking-widest underline underline-offset-4 font-semibold hover:text-amber-400 transition-colors">Shop Interiors</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 flex flex-col gap-6">
+                    <div class="relative group h-[216px] lg:h-[288px] overflow-hidden rounded-lg">
+                        <img src="assets/banner 2.png" alt="Shades Division" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-xl lg:text-2xl font-serif font-normal mb-2">Light Meets Luxury</h3>
+                            <a href="collections.html" class="text-xs uppercase tracking-widest underline underline-offset-4 font-semibold hover:text-amber-400 transition-colors">Shop Shades</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group h-[216px] lg:h-[288px] overflow-hidden rounded-lg">
+                        <img src="assets/banner 3.png" alt="Exterior Division" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-xl lg:text-2xl font-serif font-normal mb-2">Crafted Beyond Time</h3>
+                            <a href="collections.html" class="text-xs uppercase tracking-widest underline underline-offset-4 font-semibold hover:text-amber-400 transition-colors">Shop Exteriors</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Design Edit -->
+    <section class="py-16 bg-white">
+        <div class="max-w-[90rem] mx-auto px-8 lg:px-16">
+            <h2 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-6">The Design Edit</h2>
+
+            <div class="flex items-center space-x-8 text-sm font-medium text-neutral-500 mb-10 border-b border-neutral-100 pb-4">
+                <button class="text-neutral-900 border-b-2 border-neutral-900 pb-1 font-semibold">New In</button>
+                <button class="hover:text-neutral-900 transition-colors pb-1">Shades</button>
+                <button class="hover:text-neutral-900 transition-colors pb-1">Interiors</button>
+                <button class="hover:text-neutral-900 transition-colors pb-1">Exteriors</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="group relative flex flex-col product-card" data-images='["assets/collection 1(1).png", "assets/collection 1(2).png", "assets/collection 1(3).png"]'>
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-neutral-100">
+                        <img src="assets/collection 1.png" alt="Roller Blinds" class="product-img w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center bg-white/90 backdrop-blur-sm shadow-md rounded-full px-2 py-1 space-x-1.5 z-10">
+                            <button aria-label="Previous image" class="prev-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button aria-label="Next image" class="next-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="w-[1px] h-3 bg-neutral-300 mx-0.5"></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-sm font-medium text-neutral-900 mb-1">Roller Blinds</h3>
+                            <p class="text-xs text-neutral-500">Shades Division</p>
+                        </div>
+                        <span class="text-sm font-semibold text-neutral-900">AED 450</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex flex-col product-card" data-images='["assets/collection 2.png", "assets/slide 2.png", "assets/collection 2(3).png"]'>
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-neutral-100">
+                        <img src="assets/collection 2.png" alt="Glass Partitions" class="product-img w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center bg-white/90 backdrop-blur-sm shadow-md rounded-full px-2 py-1 space-x-1.5 z-10">
+                            <button aria-label="Previous image" class="prev-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button aria-label="Next image" class="next-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="w-[1px] h-3 bg-neutral-300 mx-0.5"></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-sm font-medium text-neutral-900 mb-1">Acoustic Glass Partitions</h3>
+                            <p class="text-xs text-neutral-500">Interiors Division</p>
+                        </div>
+                        <span class="text-sm font-semibold text-neutral-900">AED 1,200</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex flex-col product-card" data-images='["assets/collection 3.png", "assets/slide 3.png", "assets/collection 3(3).png"]'>
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-neutral-100">
+                        <img src="assets/collection 3.png" alt="Bioclimatic Pergola" class="product-img w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center bg-white/90 backdrop-blur-sm shadow-md rounded-full px-2 py-1 space-x-1.5 z-10">
+                            <button aria-label="Previous image" class="prev-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button aria-label="Next image" class="next-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="w-[1px] h-3 bg-neutral-300 mx-0.5"></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-sm font-medium text-neutral-900 mb-1">Bioclimatic Pergola</h3>
+                            <p class="text-xs text-neutral-500">Exterior Division</p>
+                        </div>
+                        <span class="text-sm font-semibold text-neutral-900">AED 3,500</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex flex-col product-card" data-images='["assets/collection 4.png", "assets/collection 4(2).png", "assets/collection 4(1).png"]'>
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-neutral-100">
+                        <img src="assets/collection 4.png" alt="Cubical Hospital Curtains" class="product-img w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center bg-white/90 backdrop-blur-sm shadow-md rounded-full px-2 py-1 space-x-1.5 z-10">
+                            <button aria-label="Previous image" class="prev-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button aria-label="Next image" class="next-img w-6 h-6 rounded-full flex items-center justify-center hover:bg-neutral-200 text-neutral-800 text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="w-[1px] h-3 bg-neutral-300 mx-0.5"></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-sm font-medium text-neutral-900 mb-1">Cubical Hospital Curtains</h3>
+                            <p class="text-xs text-neutral-500">Shades Division</p>
+                        </div>
+                        <span class="text-sm font-semibold text-neutral-900">AED 280</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale and Countdown -->
+    <section class="py-16 bg-white">
+        <div class="max-w-[90rem] mx-auto px-8 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden rounded-2xl shadow-sm border border-neutral-100">
+
+                <div class="lg:col-span-8 h-[450px] sm:h-[550px] relative overflow-hidden">
+                    <img src="assets/sale.png" alt="Sale Interior" class="w-full h-full object-cover">
+                </div>
+
+                <div class="lg:col-span-4 bg-[#3a1d24] text-white p-10 lg:p-14 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl sm:text-5xl font-serif font-normal mb-6 tracking-tight">Sale</h2>
+                        <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-light mb-8">
+                            Discover a curated selection of timeless pieces at exceptional prices. From motorized shades to luxury architectural additions, find the perfect element for your home sanctuary.
+                        </p>
+                        <a href="collections.html" class="text-xs uppercase tracking-[0.2em] underline underline-offset-4 font-semibold hover:text-amber-300 transition-colors">Shop the Sale</a>
+                    </div>
+
+                    <div class="pt-10 border-t border-white/10 mt-8">
+                        <div class="grid grid-cols-4 gap-4 text-center">
+                            <div>
+                                <span id="days" class="block text-2xl sm:text-3xl font-serif font-normal">08</span>
+                                <span class="text-[9px] uppercase tracking-[0.2em] text-neutral-300 mt-1 block">Days</span>
+                            </div>
+                            <div>
+                                <span id="hours" class="block text-2xl sm:text-3xl font-serif font-normal">03</span>
+                                <span class="text-[9px] uppercase tracking-[0.2em] text-neutral-300 mt-1 block">Hours</span>
+                            </div>
+                            <div>
+                                <span id="minutes" class="block text-2xl sm:text-3xl font-serif font-normal">48</span>
+                                <span class="text-[9px] uppercase tracking-[0.2em] text-neutral-300 mt-1 block">Min</span>
+                            </div>
+                            <div>
+                                <span id="seconds" class="block text-2xl sm:text-3xl font-serif font-normal">18</span>
+                                <span class="text-[9px] uppercase tracking-[0.2em] text-neutral-300 mt-1 block">Sec</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+<section id="pumpkin-showcase">
+    <div class="pumpkin-stage">
+
+        <!-- Intro text -->
+         <section>
+
+         
+        <div class="pumpkin-intro">
+            <p class="pumpkin-eyebrow">A considered approach to modern living.</p>
+            <h2>Spaces That Speak</h2>
+            <p class="pumpkin-description">
+                Every detail shapes the way you live.
+            </p>
+        </div>
+        </section>
+
+        <!-- Main background image remains visible -->
+        <div class="pumpkin-background">
+            <img src="assets/mainpic.png" alt="Pumpkin sofa">
+        </div>
+
+        <!-- Three image panels slide up from the bottom -->
+        <div class="pumpkin-panels">
+
+            <article class="pumpkin-panel">
+                <img src="assets/scroll1.png" alt="Design detail">
+                <div class="pumpkin-panel-text">
+                    <span>01 — MATERIALS</span>
+                    <h3>Beauty in Every Detail</h3>
+                    <p>Thoughtful details, carefully considered.</p>
+                </div>
+            </article>
+
+            <article class="pumpkin-panel">
+                <img src="assets/scroll2.png" alt="Luxury interior">
+                <div class="pumpkin-panel-text">
+                    <span>02 — INTERIORS</span>
+                    <h3>Comfort Meets Elegance</h3>
+                    <p>Comfort that transforms everyday living.</p>
+                </div>
+            </article>
+
+            <article class="pumpkin-panel">
+                <img src="assets/scroll3.png" alt="Contemporary furniture">
+                <div class="pumpkin-panel-text">
+                    <span>03 — EXTERIORS</span>
+                    <h3>Living Beyond Boundaries</h3>
+                    <p>Distinctive forms with timeless character.</p>
+                </div>
+            </article>
+
+            
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SHADS N SHADOW — TikTok Inspiration Carousel -->
+<section id="tiktok-inspiration" class="tti-section">
+
+  <div class="tti-heading">
+    <span class="tti-eyebrow">DISCOVER THE EVERYDAY</span>
+    <h2>TikTok Inspiration</h2>
+    <p>Beautiful spaces. Thoughtful details. Ideas worth saving.</p>
+  </div>
+
+  <div class="tti-carousel">
+
+    <button class="tti-arrow tti-prev"
+      type="button" aria-label="Play previous video">
+      &#8592;
+    </button>
+
+    <div class="tti-viewport">
+      <div class="tti-track">
+
+        <article class="tti-slide">
+          <video muted playsinline loop preload="none"
+            poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80">
+            <source src="assets/video 1(1).mp4" type="video/mp4">
+          </video>
+          <div class="tti-shade"></div>
+          <span class="tti-label">01 / CURTAIN INSPIRATION</span>
+          <button class="tti-play" type="button" aria-label="Play video">▶</button>
+        </article>
+
+        <article class="tti-slide">
+          <video muted playsinline loop preload="none"
+            poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4">
+          </video>
+          <div class="tti-shade"></div>
+          <span class="tti-label">02 / MODERN LIVING</span>
+          <button class="tti-play" type="button" aria-label="Play video">▶</button>
+        </article>
+
+        <article class="tti-slide">
+          <video muted playsinline loop preload="none"
+            poster="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" type="video/mp4">
+          </video>
+          <div class="tti-shade"></div>
+          <span class="tti-label">03 / DESIGN DETAILS</span>
+          <button class="tti-play" type="button" aria-label="Play video">▶</button>
+        </article>
+
+        <article class="tti-slide">
+          <video muted playsinline loop preload="none"
+            poster="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" type="video/mp4">
+          </video>
+          <div class="tti-shade"></div>
+          <span class="tti-label">04 / WINDOW SHADES</span>
+          <button class="tti-play" type="button" aria-label="Play video">▶</button>
+        </article>
+
+        <article class="tti-slide">
+          <video muted playsinline loop preload="none"
+            poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+          </video>
+          <div class="tti-shade"></div>
+          <span class="tti-label">05 / INSPIRED INTERIORS</span>
+          <button class="tti-play" type="button" aria-label="Play video">▶</button>
+        </article>
+
+      </div>
+    </div>
+
+    <button class="tti-arrow tti-next"
+      type="button" aria-label="Play next video">
+      &#8594;
+    </button>
+
+  </div>
+
+  <div class="tti-bottom">
+    <span>FIND YOUR INSPIRATION</span>
+    <span class="tti-counter">03 / 05</span>
+  </div>
+
+</section>
+
+
+<section id="inspiration-intro" class="inspiration-intro">
+  <div class="inspiration-intro__content">
+    <span class="inspiration-intro__eyebrow">
+      GET INSPIRED WITH US
+    </span>
+
+    <h2>
+      Discover Your Perfect<br>
+      Window Style
+    </h2>
+
+    <a href="collections.html" class="inspiration-intro__button">
+      Browse Collection
+    </a>
+  </div>
+
+  <a href="collections.html"
+     class="inspiration-intro__scroll"
+     aria-label="Scroll to collections">
+    <span></span>
+  </a>
+</section>
+
+
+<!-- Shads N Shadow — Moving Brand Marquee -->
+<section class="sns-marquee" aria-label="Our design philosophy">
+  <div class="sns-marquee__track">
+
+    <div class="sns-marquee__group">
+      <span>TIMELESS WINDOW DESIGN</span><i></i>
+      <span>CURATED SPACES</span><i></i>
+      <span>LIGHT &amp; LUXURY</span><i></i>
+      <span>MASTERFUL CRAFTSMANSHIP</span><i></i>
+      <span>ELEVATED LIVING</span><i></i>
+    </div>
+
+    <div class="sns-marquee__group" aria-hidden="true">
+      <span>TIMELESS WINDOW DESIGN</span><i></i>
+      <span>CURATED SPACES</span><i></i>
+      <span>LIGHT &amp; LUXURY</span><i></i>
+      <span>MASTERFUL CRAFTSMANSHIP</span><i></i>
+      <span>ELEVATED LIVING</span><i></i>
+    </div>
+
+  </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+
+
+<!-- SHADS N SHADOW — FOOTER -->
+
+<footer id="sns-footer">
+
+  <!-- Service highlights -->
+  <div class="sns-footer-benefits">
+
+    <div class="sns-benefit">
+      <span class="sns-benefit-icon">◇</span>
+      <h3>Thoughtful Design</h3>
+      <p>Beautiful window solutions for modern living</p>
+    </div>
+
+    <div class="sns-benefit">
+      <span class="sns-benefit-icon">⌂</span>
+      <h3>Quality Craftsmanship</h3>
+      <p>Carefully selected materials and refined finishes</p>
+    </div>
+
+    <div class="sns-benefit">
+      <span class="sns-benefit-icon">♡</span>
+      <h3>Personalised Service</h3>
+      <p>Helping you find the right style for your space</p>
+    </div>
+
+    <div class="sns-benefit">
+      <span class="sns-benefit-icon">✧</span>
+      <h3>Made for Your Space</h3>
+      <p>Window treatments designed around your needs</p>
+    </div>
+
+  </div>
+
+  <!-- Main footer columns -->
+  <div class="sns-footer-main">
+
+    <div class="sns-footer-brand">
+      <a href="#home" class="sns-footer-logo">SHADS <span>N</span> SHADOW</a>
+      <p>
+        Thoughtfully designed window treatments that bring
+        comfort, character, and understated luxury to every space.
+      </p>
+    </div>
+
+    <div class="sns-footer-column">
+      <h4>Explore</h4>
+      <a href="#home">Home</a>
+      <a href="collections.html">Our Collections</a>
+      <a href="#tiktok-inspiration">Inspiration</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="sns-footer-column">
+      <h4>Our Collections</h4>
+      <a href="collections.html">Curtains</a>
+      <a href="collections.html">Window Shades</a>
+      <a href="collections.html">Motorised Blinds</a>
+      <a href="collections.html">Home Décor</a>
+    </div>
+
+    <div class="sns-footer-newsletter">
+      <h4>Stay Inspired</h4>
+      <p>
+        Discover new collections, design ideas, and inspiration
+        for your home.
+      </p>
+
+      <form class="sns-newsletter-form" id="sns-newsletter-form">
+        <label class="sns-sr-only" for="sns-newsletter-email">
+          Your email address
+        </label>
+        <input
+          type="email"
+          id="sns-newsletter-email"
+          placeholder="Your email address"
+          required
+        >
+        <button type="submit" aria-label="Subscribe">→</button>
+      </form>
+
+      <p class="sns-newsletter-message" id="sns-newsletter-message"
+         aria-live="polite"></p>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="sns-footer-bottom">
+    <p>© <span id="sns-footer-year"></span> Shads N Shadow. All rights reserved.</p>
+
+    <div class="sns-footer-legal">
+      <a href="#privacy-policy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+    </div>
+
+    <a href="#home" class="sns-back-top">Back to top ↑</a>
+  </div>
+
+</footer>
+
+</html>
