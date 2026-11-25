@@ -7,23 +7,25 @@
     <title>Shads N Shadow | The art of Light & Shades</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- PASTE THESE NEW FONT LINES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 
-<body class="bg-white text-neutral-900 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-neutral-900 selection:text-white">
-
-    <!-- Announcement Bar -->
-    <div class="bg-[#1e40af] text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
+<!-- REPLACE WITH THIS NEW BODY TAG -->
+<body class="bg-white text-neutral-900 antialiased selection:bg-[#211f1c] selection:text-[#f8f3eb]">
+  <!-- Announcement Bar (Warm Taupe / Bronze Luxury Theme) -->
+    <div class="bg-[#73634e] text-[#f8f3eb] text-xs py-2.5 px-6 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
         <div class="hidden sm:block">
-            <a href="contact.html" class="hover:underline">Need help? FAQ &rarr;</a>
+            <a href="about.html#faq" class="hover:text-[#e0cba9] transition-colors">Need help? Explore our FAQs &rarr;</a>
         </div>
-        <div class="mx-auto">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
+        <div class="mx-auto tracking-wider font-semibold">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
         <div class="hidden sm:block">
-            <a href="contact.html" class="hover:underline">Contact us &rarr;</a>
+            <a href="contact.html" class="hover:text-[#e0cba9] transition-colors">Start your project &rarr;</a>
         </div>
     </div>
 
@@ -33,7 +35,7 @@
 
             <a href="#" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
-                <div>
+                <div>   
                     <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
                     <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
                 </div>
@@ -713,28 +715,38 @@
 </section>
 
 
-<section id="inspiration-intro" class="inspiration-intro">
-  <div class="inspiration-intro__content">
-    <span class="inspiration-intro__eyebrow">
-      GET INSPIRED WITH US
-    </span>
+<!-- Upgraded Editorial Hero Section for index.html -->
+    <section class="relative min-h-[90vh] bg-white text-neutral-900 flex flex-col items-center justify-center px-6 py-24 overflow-hidden">
+        
+        <!-- Main Content -->
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            
+            <!-- Eyebrow -->
+            <span class="text-[11px] uppercase tracking-[0.3em] text-neutral-500 font-semibold mb-4 block">
+                GET INSPIRED WITH US
+            </span>
 
-    <h2>
-      Discover Your Perfect<br>
-      Window Style
-    </h2>
+            <!-- Main Serif Headline with #73634e accent on window style -->
+            <h1 class="text-4xl sm:text-7xl lg:text-8xl font-serif font-normal tracking-tight mb-8 leading-[1.05]">
+                Discover Your Perfect<br>
+                <span class="text-[#73634e]">Window Style</span>
+            </h1>
 
-    <a href="collections.html" class="inspiration-intro__button">
-      Browse Collection
-    </a>
-  </div>
+            <!-- Browse Collection Button (Unchanged font & clean styling) -->
+            <div class="mt-8">
+                <a href="collections.html" class="inline-block border border-neutral-300 rounded-full py-3 px-8 text-sm font-medium text-neutral-800 hover:border-neutral-900 transition-colors">
+                    Browse Collection
+                </a>
+            </div>
 
-  <a href="collections.html"
-     class="inspiration-intro__scroll"
-     aria-label="Scroll to collections">
-    <span></span>
-  </a>
-</section>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-neutral-400">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+        </div>
+
+    </section>
 
 
 <!-- Shads N Shadow — Moving Brand Marquee -->
@@ -764,104 +776,66 @@
 </body>
 
 
-<!-- SHADS N SHADOW — FOOTER -->
+<!-- Unified Dark Luxury Footer -->
+    <footer id="sns-footer" style="background-color: #211f1c; color: #f8f3eb; border-top: 1px solid rgba(197, 167, 125, 0.2); padding: 5rem 2rem 2.5rem;">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-[#c5a77d]/20">
+            
+           <!-- Brand Column -->
+            <div class="space-y-4">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+                    <div>
+                        <span class="block font-bold tracking-[0.2em] text-[#f8f3eb] text-base leading-none">SHADS</span>
+                        <span class="block text-[8px] tracking-[0.3em] text-[#a99c8b] font-semibold uppercase mt-1">N SHADOW</span>
+                    </div>
+                </a>
+                <p class="text-xs text-[#a99c8b] leading-relaxed max-w-xs font-light">
+                    Thoughtfully designed solutions for spaces that deserve something exceptional.
+                </p>
+            </div>
 
-<footer id="sns-footer">
+            <!-- Explore Column -->
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Explore</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="index.html" class="hover:text-[#c5a77d] transition-colors">Home</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Collections</a></li>
+                    <li><a href="about.html" class="hover:text-[#c5a77d] transition-colors">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-[#c5a77d] transition-colors">Contact Us</a></li>
+                </ul>
+            </div>
 
-  <!-- Service highlights -->
-  <div class="sns-footer-benefits">
+            <!-- Our Divisions Column -->
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Our Divisions</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Shades &amp; Blinds</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Interior Solutions</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Exterior Solutions</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Roof Windows</a></li>
+                </ul>
+            </div>
 
-    <div class="sns-benefit">
-      <span class="sns-benefit-icon">◇</span>
-      <h3>Thoughtful Design</h3>
-      <p>Beautiful window solutions for modern living</p>
-    </div>
+            <!-- Get in Touch Column -->
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Get in Touch</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="mailto:naveedsait06@gmail.com" class="hover:text-[#c5a77d] transition-colors">Email Us ↗</a></li>
+                    <li><a href="tel:+919493269315" class="hover:text-[#c5a77d] transition-colors">Call Us ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" class="hover:text-[#c5a77d] transition-colors">WhatsApp ↗</a></li>
+                </ul>
+            </div>
 
-    <div class="sns-benefit">
-      <span class="sns-benefit-icon">⌂</span>
-      <h3>Quality Craftsmanship</h3>
-      <p>Carefully selected materials and refined finishes</p>
-    </div>
+        </div>
 
-    <div class="sns-benefit">
-      <span class="sns-benefit-icon">♡</span>
-      <h3>Personalised Service</h3>
-      <p>Helping you find the right style for your space</p>
-    </div>
-
-    <div class="sns-benefit">
-      <span class="sns-benefit-icon">✧</span>
-      <h3>Made for Your Space</h3>
-      <p>Window treatments designed around your needs</p>
-    </div>
-
-  </div>
-
-  <!-- Main footer columns -->
-  <div class="sns-footer-main">
-
-    <div class="sns-footer-brand">
-      <a href="#home" class="sns-footer-logo">SHADS <span>N</span> SHADOW</a>
-      <p>
-        Thoughtfully designed window treatments that bring
-        comfort, character, and understated luxury to every space.
-      </p>
-    </div>
-
-    <div class="sns-footer-column">
-      <h4>Explore</h4>
-      <a href="#home">Home</a>
-      <a href="collections.html">Our Collections</a>
-      <a href="#tiktok-inspiration">Inspiration</a>
-      <a href="contact.html">Contact Us</a>
-    </div>
-
-    <div class="sns-footer-column">
-      <h4>Our Collections</h4>
-      <a href="collections.html">Curtains</a>
-      <a href="collections.html">Window Shades</a>
-      <a href="collections.html">Motorised Blinds</a>
-      <a href="collections.html">Home Décor</a>
-    </div>
-
-    <div class="sns-footer-newsletter">
-      <h4>Stay Inspired</h4>
-      <p>
-        Discover new collections, design ideas, and inspiration
-        for your home.
-      </p>
-
-      <form class="sns-newsletter-form" id="sns-newsletter-form">
-        <label class="sns-sr-only" for="sns-newsletter-email">
-          Your email address
-        </label>
-        <input
-          type="email"
-          id="sns-newsletter-email"
-          placeholder="Your email address"
-          required
-        >
-        <button type="submit" aria-label="Subscribe">→</button>
-      </form>
-
-      <p class="sns-newsletter-message" id="sns-newsletter-message"
-         aria-live="polite"></p>
-    </div>
-
-  </div>
-
-  <!-- Bottom bar -->
-  <div class="sns-footer-bottom">
-    <p>© <span id="sns-footer-year"></span> Shads N Shadow. All rights reserved.</p>
-
-    <div class="sns-footer-legal">
-      <a href="#privacy-policy">Privacy Policy</a>
-      <a href="#terms">Terms &amp; Conditions</a>
-    </div>
-
-    <a href="#home" class="sns-back-top">Back to top ↑</a>
-  </div>
-
-</footer>
+        <!-- Footer Bottom Bar -->
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#a99c8b]">
+            <p>© <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#about-top" class="hover:text-[#c5a77d] transition-colors mt-4 sm:mt-0 uppercase tracking-widest text-[10px]">Back to top ↑</a>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
+    </script>
 
 </html>

@@ -4498,3 +4498,86 @@ body:has(.about-hero) .about-navbar {
         width: 100%;
     }
 }
+/* =========================================================
+   ADD-ONLY FIX: MATCH ABOUT HERO HEIGHT TO HOMEPAGE HERO
+   ========================================================= */
+
+.about-hero {
+    height: 85vh !important;
+    height: 85svh !important;
+    min-height: 550px !important;
+    max-height: 800px !important;
+}
+
+.about-hero-content {
+    padding: 40px 0 50px !important;
+} 
+
+
+/* =========================================================
+   SHADS N SHADOW — GLOBAL DARK LUXURY THEME
+   ========================================================= */
+:root {
+    --sns-bg-dark: #211f1c;
+    --sns-bg-card: #2a2723;
+    --sns-paper: #f8f3eb;
+    --sns-gold: #c5a77d;
+    --sns-gold-light: #e0cba9;
+    --sns-muted: #a99c8b;
+    --sns-border: rgba(197, 167, 125, 0.22);
+}
+
+/* Global dark body theme styling */
+body.sns-luxury-theme {
+    background-color: var(--sns-bg-dark);
+    color: var(--sns-paper);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Luxury card styling */
+.sns-luxury-card {
+    background: var(--sns-bg-card);
+    border: 1px solid var(--sns-border);
+    color: var(--sns-paper);
+    transition: border-color 0.4s ease, transform 0.4s ease;
+}
+.sns-luxury-card:hover {
+    border-color: var(--sns-gold);
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+   SHADS N SHADOW — SIGNATURE TYPOGRAPHY SYSTEM
+   ========================================================= */
+:root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Global Body Font */
+html, body {
+    font-family: var(--font-body) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature Editorial Serif for All Headings & Tailwind .font-serif */
+h1, h2, h3, .font-serif,
+.sns-contact-intro h1,
+.sns-contact-info h2,
+.sns-contact-form-wrap h2,
+.mega-heading h2 {
+    font-family: var(--font-display) !important;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+/* Keep small card titles & UI labels crisp in Outfit */
+.sns-benefit h3,
+.sns-footer-column h4,
+.sns-footer-newsletter h4,
+.sns-contact-detail h3,
+.mega-card-caption h3 {
+    font-family: var(--font-body) !important;
+    letter-spacing: 0.02em;
+}
