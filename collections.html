@@ -439,8 +439,8 @@
                 
 
                 <a href="index.html" class="hover:text-black transition-colors">Home</a>
+                <a href="about.html" class="hover:text-black transition-colors">Collection</a>
                 <a href="about.html" class="hover:text-black transition-colors">About Us</a>
-                <a href="index.html#achievements" class="hover:text-black transition-colors">Achievements</a>
                 <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
 
             </div>
@@ -503,33 +503,32 @@
 
         // ALL 22 EXISTING COLLECTION RECORDS & SLUGS PRESERVED
         const collectionProducts = [
-            // SHADES & BLINDS (7)
-            { name: "Roller Blinds", slug: "roller-blinds", category: "shades", description: "Shape the light. Set the mood with precision engineering.", image: "assets/nav1.png" },
-            { name: "Curtains", slug: "curtains", category: "shades", description: "Soft textile layers with timeless architectural grace.", image: "assets/nav2.png" },
-            { name: "Cubical Curtains", slug: "cubical-curtains", category: "shades", description: "Refined privacy and fluid comfort for shared layouts.", image: "assets/nav3.png" },
-            { name: "Roman Blinds", slug: "roman-blinds", category: "shades", description: "Classic crisp tailoring meeting modern minimalist styling.", image: "assets/nav1.png" },
-            { name: "Duette Blinds", slug: "duette-blinds", category: "shades", description: "Cellular innovation balancing thermal comfort and natural light.", image: "assets/nav2.png" },
-            { name: "Skylight Shades", slug: "skylight-shades", category: "shades", description: "Effortless overhead glare control with smart automated systems.", image: "assets/nav3.png" },
-            { name: "Specialty Shades", slug: "specialty-shades", category: "shades", description: "Custom geometric solutions engineered for distinctive glass frames.", image: "assets/nav1.png" },
+            // SHADES & BLINDS (6)
+            { name: "Roller Blinds", slug: "roller-blinds", category: "shades", description: "Shape the light. Set the mood with precision engineering.", image: "assets/ROLLER BLINDS 02.jfif" },
+            { name: "Curtains", slug: "curtains", category: "shades", description: "Soft textile layers with timeless architectural grace.", image: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
+            { name: "Roman Blinds", slug: "roman-blinds", category: "shades", description: "Classic crisp tailoring meeting modern minimalist styling.", image: "assets/Roman Blinds 02.png" },
+            { name: "Duette Blinds", slug: "duette-blinds", category: "shades", description: "Cellular innovation balancing thermal comfort and natural light.", image: "assets/HONEY COMB BLINDS.png" },
+            { name: "Skylight Shades", slug: "skylight-shades", category: "shades", description: "Effortless overhead glare control with smart automated systems.", image: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
+            { name: "Specialty Shades", slug: "specialty-shades", category: "shades", description: "Custom geometric solutions engineered for distinctive glass frames.", image: "assets/VENETIAN BLINDS WOOD 01.png" },
 
             // INTERIORS (8)
-            { name: "Glass Partitions", slug: "glass-partitions", category: "interiors", description: "Open spatial flow perfectly balanced with acoustic division.", image: "assets/nav2.png" },
-            { name: "Office Cabinets", slug: "office-cabinets", category: "interiors", description: "Architectural storage built with considered luxury finishes.", image: "assets/nav3.png" },
-            { name: "Ceilings", slug: "ceilings", category: "interiors", description: "Immaculate architectural overhead concealment and styling.", image: "assets/nav1.png" },
-            { name: "Wall Panels", slug: "wall-panels", category: "interiors", description: "Introduce profound depth, timber warmth, and tactile character.", image: "assets/nav2.png" },
-            { name: "Wood Works", slug: "wood-works", category: "interiors", description: "Hand-finished natural timber detailing throughout the interior.", image: "assets/nav3.png" },
-            { name: "Flooring Works", slug: "flooring-works", category: "interiors", description: "Solid architectural foundations designed for barefoot luxury.", image: "assets/nav1.png" },
-            { name: "Painting Works", slug: "painting-works", category: "interiors", description: "Muted mineral tones and flawless architectural wall finishes.", image: "assets/nav2.png" },
-            { name: "Polycarbonate Shutters", slug: "polycarbonate-shutters", category: "interiors", description: "Sleek functional security with high light transmission.", image: "assets/nav3.png" },
+            { name: "Glass Partitions", slug: "glass-partitions", category: "interiors", description: "Open spatial flow perfectly balanced with acoustic division.", image: "assets/GLASS PARTITIONS.png" },
+            { name: "Office Cabinets", slug: "office-cabinets", category: "interiors", description: "Architectural storage built with considered luxury finishes.", image: "assets/OFFICE WORK STATIONS.png" },
+            { name: "Ceilings", slug: "ceilings", category: "interiors", description: "Immaculate architectural overhead concealment and styling.", image: "assets/FABRIC CEILING PODS 01.png" },
+            { name: "Wall Panels", slug: "wall-panels", category: "interiors", description: "Introduce profound depth, timber warmth, and tactile character.", image: "assets/Vertical Wood WALL PANELS.png" },
+            { name: "Wood Works", slug: "wood-works", category: "interiors", description: "Hand-finished natural timber detailing throughout the interior.", image: "assets/WOOD FLOORING.png" },
+            { name: "Flooring Works", slug: "flooring-works", category: "interiors", description: "Solid architectural foundations designed for barefoot luxury.", image: "assets/TILE FLOORING.png" },
+            { name: "Painting Works", slug: "painting-works", category: "interiors", description: "Muted mineral tones and flawless architectural wall finishes.", image: "assets/WALL PAPER WORKS.png" },
+            { name: "Polycarbonate Shutters", slug: "polycarbonate-shutters", category: "interiors", description: "Sleek functional security with high light transmission.", image: "assets/Polycarbonate rolling shutters.png" },
 
             // EXTERIORS (7)
-            { name: "Retractable Pergola", slug: "retractable-pergola", category: "exteriors", description: "Dynamic outdoor shading systems adapting instantly to the sun.", image: "assets/nav1.png" },
-            { name: "Bioclimatic Pergola", slug: "bioclimatic-pergola", category: "exteriors", description: "Adjustable louvers harmonizing breeze, shade, and architecture.", image: "assets/nav2.png" },
-            { name: "Fixed Pergola", slug: "fixed-pergola", category: "exteriors", description: "Permanent architectural outdoor statement structures.", image: "assets/nav3.png" },
-            { name: "Special Fabric Shades", slug: "special-fabric-shades", category: "exteriors", description: "High-durability tensile canopies engineered for extreme climates.", image: "assets/nav1.png" },
-            { name: "Outdoor Sail Shades", slug: "outdoor-sail-shades", category: "exteriors", description: "Sculptural architectural canopies for open landscape zones.", image: "assets/nav2.png" },
-            { name: "Car Park Shades", slug: "car-park-shades", category: "exteriors", description: "Heavy-duty aesthetic protection built for luxury fleets.", image: "assets/nav3.png" },
-            { name: "Mashrabiya", slug: "mashrabiya", category: "exteriors", description: "Intricate geometric screens diffusing sunlight with heritage flair.", image: "assets/nav1.png" }
+            { name: "Retractable Pergola", slug: "retractable-pergola", category: "exteriors", description: "Dynamic outdoor shading systems adapting instantly to the sun.", image: "assets/RETRACTABLE SHADE.png" },
+            { name: "Bioclimatic Pergola", slug: "bioclimatic-pergola", category: "exteriors", description: "Adjustable louvers harmonizing breeze, shade, and architecture.", image: "assets/BIOCLIMATIC PERGOLA 02.png" },
+            { name: "Fixed Pergola", slug: "fixed-pergola", category: "exteriors", description: "Permanent architectural outdoor statement structures.", image: "assets/PERGOLA FIXED.png" },
+            { name: "Special Fabric Shades", slug: "special-fabric-shades", category: "exteriors", description: "High-durability tensile canopies engineered for extreme climates.", image: "assets/Roman Shades.png" },
+            { name: "Outdoor Sail Shades", slug: "outdoor-sail-shades", category: "exteriors", description: "Sculptural architectural canopies for open landscape zones.", image: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
+            { name: "Car Park Shades", slug: "car-park-shades", category: "exteriors", description: "Heavy-duty aesthetic protection built for luxury fleets.", image: "assets/SAIL SHADE.png" },
+            { name: "Mashrabiya", slug: "mashrabiya", category: "exteriors", description: "Intricate geometric screens diffusing sunlight with heritage flair.", image: "assets/MASHREBIYA CEILING AND WALL.png" }
         ];
 
         // Hero Entrance & Parallax

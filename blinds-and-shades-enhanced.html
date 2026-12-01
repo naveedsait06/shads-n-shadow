@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffdf9">
+
+    <title>Blinds &amp; Shades | Shads N Shadow</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Signature Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome & GSAP -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --sns-dark: #211f1c;
+            --sns-cream: #f6f2eb;
+            --sns-ivory: #fffdf9;
+            --sns-brown: #73634e;
+            --sns-taupe: #a99c8b;
+            --sns-gold: #c5a77d;
+            --sns-muted: #77746f;
+            --sns-border: #e9e2da;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html, body {
+            font-family: var(--font-body);
+            background-color: var(--sns-ivory);
+            color: var(--sns-dark);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-display);
+        }
+
+        /* Wide 75% Visual Zoom Container */
+        .dept-container {
+            width: min(1520px, calc(100% - 64px));
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb Bar */
+        .dept-breadcrumb {
+            padding: 24px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--sns-muted);
+        }
+
+        .dept-breadcrumb a:hover {
+            color: var(--sns-brown);
+        }
+
+        /* Department Hero */
+        .dept-hero {
+            padding: 40px 0 72px !important;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 56px;
+            align-items: center;
+            border-bottom: 1px solid var(--sns-border);
+        }
+
+        .dept-hero h1 {
+            font-size: clamp(46px, 5.4vw, 84px);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.025em;
+            margin: 0 0 22px;
+        }
+
+        .dept-hero h1 em {
+            font-style: italic;
+            color: var(--sns-brown);
+        }
+
+        .dept-hero-media {
+            position: relative;
+            height: 440px;
+            overflow: hidden;
+            background: #e7dfd3;
+            border-radius: 4px;
+        }
+
+        .dept-hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            will-change: transform;
+        }
+
+        /* Opacity & Control Spec Strip */
+        .spec-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            padding: 48px 0 !important;
+            border-bottom: 1px solid var(--sns-border);
+        }
+
+        .spec-card {
+            background: #ffffff;
+            border: 1px solid var(--sns-border);
+            padding: 28px 30px;
+            border-radius: 4px;
+        }
+
+        .spec-card span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--sns-brown);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .spec-card h3 {
+            font-size: 26px;
+            font-weight: 400;
+            margin: 0 0 8px;
+        }
+
+        .spec-card p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--sns-muted);
+            font-weight: 300;
+        }
+
+        /* Filter & Catalogue Header */
+        .dept-catalogue {
+            padding: 60px 0 90px !important;
+        }
+
+        .dept-nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--sns-border);
+        }
+
+        .dept-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dept-tab {
+            background: transparent;
+            border: 1px solid var(--sns-border);
+            padding: 10px 24px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: var(--sns-muted);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .dept-tab:hover,
+        .dept-tab.active {
+            background: var(--sns-dark);
+            border-color: var(--sns-dark);
+            color: #ffffff;
+        }
+
+        /* Uniform 3-Column Product Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 38px 28px;
+            padding-top: 48px;
+        }
+
+        .dept-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-dark);
+            background: #ffffff;
+            border: 1px solid var(--sns-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+        }
+
+        .dept-card:hover {
+            border-color: var(--sns-brown);
+            box-shadow: 0 16px 40px rgba(33, 31, 28, 0.07);
+            transform: translateY(-4px);
+        }
+
+        .dept-card-img {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            overflow: hidden;
+            background: #e7dfd3;
+        }
+
+        .dept-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dept-card:hover .dept-card-img img {
+            transform: scale(1.06);
+        }
+
+        .dept-card-arrow {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: var(--sns-dark);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            transition: all 0.35s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        .dept-card:hover .dept-card-arrow {
+            background: var(--sns-brown);
+            color: #ffffff;
+            transform: rotate(45deg);
+        }
+
+        .dept-card-body {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+        }
+
+        .dept-card-body h3 {
+            margin: 0 0 6px;
+            font-size: 25px;
+            font-weight: 400;
+            line-height: 1.2;
+            transition: color 0.3s ease;
+        }
+
+        .dept-card:hover .dept-card-body h3 {
+            color: var(--sns-brown);
+        }
+
+        .dept-card-body p {
+            margin: 0;
+            color: var(--sns-muted);
+            font-size: 12.5px;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        .dept-card-num {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--sns-taupe);
+            flex-shrink: 0;
+        }
+
+        /* Consultation Banner */
+        .dept-cta {
+            padding: 88px 24px !important;
+            text-align: center;
+            background: var(--sns-cream);
+            border: 1px solid var(--sns-border);
+            border-radius: 4px;
+            margin-bottom: 72px;
+        }
+
+        .dept-cta h2 {
+            font-size: clamp(36px, 4.5vw, 62px);
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 12px 0 18px;
+        }
+
+        .dept-cta h2 em {
+            font-style: italic;
+            color: var(--sns-brown);
+        }
+
+        .dept-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+            padding: 16px 36px;
+            background: var(--sns-dark);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.35s ease, transform 0.35s ease;
+        }
+
+        .dept-cta-btn:hover {
+            background: var(--sns-brown);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1100px) {
+            .dept-hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .spec-strip,
+            .dept-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .dept-container {
+                width: min(100% - 32px);
+            }
+            .spec-strip,
+            .dept-grid {
+                grid-template-columns: 1fr;
+            }
+            .dept-hero-media {
+                height: 300px;
+            }
+        }
+    </style>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { -webkit-font-smoothing: antialiased; }
+
+        .dept-breadcrumb {
+            opacity: 0;
+            animation: deptFadeUp .75s .12s cubic-bezier(.2,.7,.2,1) forwards;
+        }
+        .dept-hero { overflow: hidden; }
+        .dept-hero-media {
+            isolation: isolate;
+            box-shadow: 0 22px 60px rgba(33,31,28,.10);
+        }
+        .dept-hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(33,31,28,.06), transparent 48%, rgba(33,31,28,.12));
+        }
+        .dept-hero-media img {
+            transform: scale(1.025);
+            transition: transform 1.2s cubic-bezier(.16,1,.3,1), filter .8s ease;
+        }
+        .dept-hero-media:hover img { transform: scale(1.075); }
+
+        .spec-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform .55s cubic-bezier(.2,.75,.25,1),
+                        border-color .4s ease, box-shadow .55s ease;
+        }
+        .spec-card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 2px;
+            background: var(--sns-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .55s cubic-bezier(.2,.75,.25,1);
+        }
+        .spec-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(115,99,78,.45);
+            box-shadow: 0 18px 42px rgba(33,31,28,.07);
+        }
+        .spec-card:hover::before { transform: scaleX(1); }
+
+        .dept-nav-bar { position: relative; }
+        .dept-tab {
+            position: relative;
+            overflow: hidden;
+            transition: color .3s ease, background .3s ease, border-color .3s ease,
+                        transform .3s ease;
+        }
+        .dept-tab:active { transform: scale(.97); }
+        .dept-tab:focus-visible,
+        .dept-card:focus-visible,
+        .dept-cta-btn:focus-visible,
+        .dept-hero a:focus-visible {
+            outline: 2px solid var(--sns-gold);
+            outline-offset: 4px;
+        }
+
+        .dept-card {
+            position: relative;
+            box-shadow: 0 2px 10px rgba(33,31,28,.018);
+            will-change: transform;
+        }
+        .dept-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            pointer-events: none;
+            transition: border-color .4s ease;
+        }
+        .dept-card:hover::after { border-color: rgba(197,167,125,.55); }
+        .dept-card-img { background: var(--sns-cream); }
+        .dept-card-img::after {
+            content: "";
+            position: absolute;
+            inset: 45% 0 0;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient( to top, rgba(33,31,28,.18), transparent);
+            transition: opacity .5s ease;
+        }
+        .dept-card:hover .dept-card-img::after { opacity: 1; }
+        .dept-card-arrow { z-index: 2; }
+
+        .dept-card-body { transition: background .35s ease; }
+        .dept-card:hover .dept-card-body { background: #fffefa; }
+        .dept-card-num { transition: color .35s ease, transform .35s ease; }
+        .dept-card:hover .dept-card-num {
+            color: var(--sns-gold);
+            transform: translateY(-3px);
+        }
+
+        .dept-cta {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .dept-cta::before,
+        .dept-cta::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 260px; height: 260px;
+            border: 1px solid rgba(115,99,78,.10);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .dept-cta::before { left: -130px; top: -150px; }
+        .dept-cta::after { right: -130px; bottom: -170px; width: 340px; height: 340px; }
+        .dept-cta-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .dept-cta-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,.12);
+            transform: translateX(-105%) skewX(-18deg);
+            transition: transform .65s cubic-bezier(.2,.7,.2,1);
+        }
+        .dept-cta-btn:hover::after { transform: translateX(105%) skewX(-18deg); }
+
+        footer a { transition: color .25s ease, opacity .25s ease; }
+        footer a:hover { opacity: .9; }
+
+        @keyframes deptFadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .dept-hero { padding-top: 30px !important; padding-bottom: 48px !important; }
+            .dept-hero-media { box-shadow: 0 14px 34px rgba(33,31,28,.09); }
+            .spec-strip { gap: 14px; padding: 34px 0 !important; }
+            .dept-grid { gap: 22px; padding-top: 30px; }
+            .dept-card-img { height: 280px; }
+            .dept-cta { padding: 64px 20px !important; margin-bottom: 48px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+</head>
+<body class="selection:bg-[#211f1c] selection:text-[#f6f2eb]">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-[#73634e] text-[#f8f3eb] text-xs py-2.5 px-6 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:text-[#e0cba9] transition-colors">Need help? FAQ &rarr;</a>
+        </div>
+        <div class="mx-auto tracking-wider font-semibold">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
+        <div class="hidden sm:block">
+            <a href="contact.html" class="hover:text-[#e0cba9] transition-colors">Contact us &rarr;</a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
+        <div class="max-w-[1520px] mx-auto px-8 h-20 flex items-center justify-between gap-6">
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+                <div>
+                    <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
+                    <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-neutral-900 font-bold">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+                    <input type="text" placeholder="What can we help you find?" class="w-full bg-neutral-100 border border-transparent rounded-full py-2.5 pl-11 pr-4 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none focus:bg-white focus:border-neutral-300 transition-all">
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-6 shrink-0">
+                <div class="hidden lg:flex items-center space-x-2 text-xs font-semibold text-neutral-700 bg-neutral-100 py-1.5 px-3 rounded-full cursor-pointer hover:bg-neutral-200 transition-colors">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-4 h-3 object-cover rounded-sm">
+                    <span>AED</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </div>
+                <button aria-label="Account" class="text-neutral-800 hover:text-black transition-colors text-lg">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-neutral-100 hidden lg:block">
+            <div class="max-w-[1520px] mx-auto px-8 h-10 flex items-center justify-center space-x-8 text-[11px] font-semibold tracking-wider uppercase text-neutral-700">
+                <a href="index.html" class="hover:text-black transition-colors">Home</a>
+                <a href="collections.html" class="text-black border-b-2 border-neutral-900 pb-0.5 transition-colors">Collections</a>
+                <a href="about.html" class="hover:text-black transition-colors">About Us</a>
+                <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dept-container" id="dept-top">
+
+        <!-- BREADCRUMB -->
+        <nav class="dept-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="collections.html">Departments</a>
+            <span>/</span>
+            <span class="text-[#211f1c] font-semibold">Blinds &amp; Shades</span>
+        </nav>
+
+        <!-- HERO -->
+        <section class="dept-hero">
+            <div class="hero-copy">
+                <span class="text-[10px] tracking-[0.25em] font-bold text-[#73634e] uppercase block mb-4">01 — DEPARTMENT SHOWCASE</span>
+                <h1>Blinds &amp; <em>Shades</em></h1>
+                <p class="text-neutral-600 text-sm max-w-lg leading-relaxed font-light">
+                    Precision-engineered window coverings designed to sculpt natural daylight, elevate thermal comfort, and integrate effortlessly with smart home automation across residential and commercial architecture.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 mt-8">
+                    <a href="#blinds-catalogue" class="bg-[#211f1c] text-[#f8f3eb] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-[#73634e] transition-colors">
+                        Explore Styles &darr;
+                    </a>
+                    <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20a%20consultation%20for%20Blinds%20%26%20Shades." target="_blank" rel="noopener noreferrer" class="border border-[#211f1c] text-[#211f1c] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-[#211f1c] hover:text-white transition-colors">
+                        Book Free Measurement ↗
+                    </a>
+                </div>
+            </div>
+            <div class="dept-hero-media">
+                <img src="assets/nav1.png" alt="Architectural Blinds and Shades" class="hero-parallax">
+            </div>
+        </section>
+
+        <!-- LIGHT & AUTOMATION HIGHLIGHTS -->
+        <section class="spec-strip">
+            <div class="spec-card">
+                <span>01 / LIGHT CONTROL</span>
+                <h3>Sheer to 100% Blackout</h3>
+                <p>Custom woven solar screens, light-filtering textiles, and total blackout fabrics engineered to reduce glare and UV heat gain.</p>
+            </div>
+            <div class="spec-card">
+                <span>02 / SMART MOTORIZATION</span>
+                <h3>Quiet Automated Drive</h3>
+                <p>Whisper-quiet Somfy and smart-hub compatible motors controllable via wall switch, remote, mobile app, or voice scene.</p>
+            </div>
+            <div class="spec-card">
+                <span>03 / TAILORED FIT</span>
+                <h3>Custom Architectural Sizing</h3>
+                <p>Measured on-site to the millimetre for standard windows, double-height glazing, skylights, and angled frames.</p>
+            </div>
+        </section>
+
+        <!-- BLINDS & SHADES CATALOGUE -->
+        <section class="dept-catalogue" id="blinds-catalogue">
+            <div class="dept-nav-bar">
+                <div class="dept-tabs">
+                    <button type="button" class="dept-tab active" data-subfilter="all">All Blinds &amp; Shades</button>
+                </div>
+                <span class="font-serif italic text-lg text-[#73634e]" id="dept-count"></span>
+            </div>
+
+            <div class="dept-grid" id="blinds-grid"></div>
+        </section>
+
+        <!-- BOTTOM CONSULTATION CTA -->
+        <section class="dept-cta">
+            <span class="text-[10px] font-bold tracking-[0.25em] text-[#73634e] uppercase">ON-SITE FABRIC &amp; SAMPLE VIEWING</span>
+            <h2>Not sure which opacity <em>fits your room?</em></h2>
+            <p class="text-neutral-600 text-xs max-w-md mx-auto font-light leading-relaxed">
+                Our specialists bring physical fabric swatch books and motorization demos directly to your villa, apartment, or office.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-6">
+                <a href="contact.html" class="dept-cta-btn">Request Fabric Samples <span>↗</span></a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DARK LUXURY FOOTER -->
+    <footer style="background-color: #211f1c; color: #f8f3eb; border-top: 1px solid rgba(197, 167, 125, 0.2); padding: 5rem 2rem 2.5rem;">
+        <div class="max-w-[1520px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-[#c5a77d]/20">
+            <div class="space-y-4">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+                    <div>
+                        <span class="block font-bold tracking-[0.2em] text-[#f8f3eb] text-base leading-none">SHADS</span>
+                        <span class="block text-[8px] tracking-[0.3em] text-[#a99c8b] font-semibold uppercase mt-1">N SHADOW</span>
+                    </div>
+                </a>
+                <p class="text-xs text-[#a99c8b] leading-relaxed max-w-xs font-light">
+                    Thoughtfully designed solutions for spaces that deserve uncompromising excellence.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Departments</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="blinds-and-shades.html" class="text-[#c5a77d]">Blinds &amp; Shades</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Curtains &amp; Drapes</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Pergolas &amp; Exteriors</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Partitions &amp; Wood Works</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Explore</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="index.html" class="hover:text-[#c5a77d] transition-colors">Home</a></li>
+                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">All Collections</a></li>
+                    <li><a href="about.html" class="hover:text-[#c5a77d] transition-colors">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-[#c5a77d] transition-colors">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Get in Touch</h4>
+                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
+                    <li><a href="mailto:naveedsait06@gmail.com" class="hover:text-[#c5a77d] transition-colors">Email Us ↗</a></li>
+                    <li><a href="tel:+919493269315" class="hover:text-[#c5a77d] transition-colors">Call Us ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer" class="hover:text-[#c5a77d] transition-colors">WhatsApp ↗</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1520px] mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#a99c8b]">
+            <p>© <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#dept-top" class="hover:text-[#c5a77d] transition-colors mt-4 sm:mt-0 uppercase tracking-widest text-[10px]">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+        }
+
+        const blindsProducts = [
+            {
+                name: "Roller Blinds",
+                slug: "roller-blinds",
+                sub: "roller",
+                desc: "Clean architectural lines with precision chain or silent motorized operation.",
+                image: "assets/roller-blinds-4.png"
+            },
+            {
+                name: "Roman Blinds",
+                slug: "roman-blinds",
+                sub: "roller",
+                desc: "Classic structured fabric pleats bringing warmth and acoustic softness to living rooms.",
+                image: "assets/Roman Blinds 03.png"
+            },
+            {
+                name: "Duette Cellular Blinds",
+                slug: "duette-blinds",
+                sub: "cellular",
+                desc: "Honeycomb air-pocket construction engineered to block heat and reduce energy loss.",
+                image: "assets/HONEY COMB BLINDS.png"
+            },
+            {
+                name: "Skylight Shades",
+                slug: "skylight-shades",
+                sub: "cellular",
+                desc: "Tensioned overhead motorized shading built for atriums, roof lights, and sloped glass.",
+                image: "assets/Skylights - Superior Roman Shades.png"
+            },
+            {
+                name: "Zebra & Day-Night Blinds",
+                slug: "specialty-shades",
+                sub: "specialty",
+                desc: "Alternating sheer and opaque woven bands for instant transition from daylight to privacy.",
+                image: "assets/VENETIAN BLINDS ALUMNIUM 01.png"
+            },
+            {
+                name: "Specialty & Arched Shades",
+                slug: "specialty-shades",
+                sub: "specialty",
+                desc: "Bespoke shading engineered for triangular, arched, and oversized architectural windows.",
+                image: "assets/RETRACTABLE SHADE.png"
+            }
+        ];
+
+        const grid = document.getElementById("blinds-grid");
+        const countEl = document.getElementById("dept-count");
+        const tabs = document.querySelectorAll(".dept-tab");
+
+        function renderBlinds(filter = "all") {
+            const items = filter === "all"
+                ? blindsProducts
+                : blindsProducts.filter(item => item.sub === filter);
+
+            countEl.textContent = `${items.length} solutions`;
+
+            grid.innerHTML = items.map((item, index) => {
+                const num = String(index + 1).padStart(2, "0");
+                return `
+                    <a href="product-template.html?product=${item.slug}" class="dept-card">
+                        <div class="dept-card-img">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                            <span class="dept-card-arrow">↗</span>
+                        </div>
+                        <div class="dept-card-body">
+                            <div>
+                                <h3>${item.name}</h3>
+                                <p>${item.desc}</p>
+                            </div>
+                            <span class="dept-card-num">${num}</span>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+
+            if (window.gsap && !reduceMotion) {
+                gsap.from(".dept-card", {
+                    y: 28,
+                    opacity: 0,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: "power2.out",
+                    clearProps: "transform,opacity"
+                });
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                renderBlinds(tab.dataset.subfilter);
+            });
+        });
+
+        if (window.gsap && !reduceMotion) {
+            gsap.from(".hero-copy > *", {
+                y: 26,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.12,
+                ease: "power3.out"
+            });
+
+            gsap.to(".hero-parallax", {
+                yPercent: 12,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".dept-hero",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        }
+
+        renderBlinds("all");
+        document.getElementById("sns-footer-year").textContent = new Date().getFullYear();
+    });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        const revealGroups = [
+            { selector: ".spec-card", y: 34, stagger: 0.14 },
+            { selector: ".dept-nav-bar", y: 24, stagger: 0 },
+            { selector: ".dept-cta > *", y: 28, stagger: 0.1 }
+        ];
+
+        revealGroups.forEach(({ selector, y, stagger }) => {
+            const elements = gsap.utils.toArray(selector);
+            if (!elements.length) return;
+            gsap.fromTo(elements,
+                { autoAlpha: 0, y },
+                {
+                    autoAlpha: 1, y: 0, duration: 0.85,
+                    stagger, ease: "power3.out",
+                    clearProps: "all",
+                    scrollTrigger: {
+                        trigger: elements[0].closest("section") || elements[0],
+                        start: "top 82%",
+                        once: true
+                    }
+                }
+            );
+        });
+
+        gsap.to(".dept-hero-media img", {
+            yPercent: 7,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".dept-hero-media",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.7
+            }
+        });
+
+        const grid = document.getElementById("blinds-grid");
+        if (grid) {
+            const observer = new MutationObserver(() => {
+                const cards = grid.querySelectorAll(".dept-card");
+                if (!cards.length) return;
+                gsap.fromTo(cards,
+                    { autoAlpha: 0, y: 22 },
+                    {
+                        autoAlpha: 1, y: 0, duration: 0.55,
+                        stagger: 0.07, ease: "power2.out",
+                        clearProps: "all", overwrite: true
+                    }
+                );
+            });
+            observer.observe(grid, { childList: true });
+        }
+
+        const header = document.querySelector("header");
+        if (header) {
+            ScrollTrigger.create({
+                start: "top -24",
+                onEnter: () => header.classList.add("shadow-[0_8px_24px_rgba(33,31,28,0.06)]"),
+                onLeaveBack: () => header.classList.remove("shadow-[0_8px_24px_rgba(33,31,28,0.06)]")
+            });
+        }
+    });
+    </script>
+
+</body>
+</html>
