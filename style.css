@@ -38,7 +38,7 @@ body {
     background-color: var(--sns-ivory);
     color: var(--sns-espresso);
     font-family: var(--font-body);
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 img {
@@ -181,18 +181,7 @@ button[type="submit"]:hover,
 
 /* ---------- 4. HERO BANNER ---------- */
 
-#home {
-    position: relative;
-    width: 100%;
-    height: 85vh;
-    height: 85svh;
-    min-height: 550px;
-    max-height: 850px;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background: var(--sns-espresso);
-}
+
 
 #sliderTrack {
     display: flex;
@@ -780,5 +769,1789 @@ section.py-16.bg-white {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+/* ==========================================================
+   SECTION 3 — ARCHITECTURAL SHUTTER CURTAIN HERO SLIDER
+   ========================================================== */
+#home.sns-clean-hero {
+    position: relative;
+    height: calc(100vh - 116px);
+    min-height: 440px;
+    max-height: 820px;
+    background-color: #29231F; /* Espresso Noir */
+    overflow: hidden;
+    border-bottom: 1px solid #D5B77D; /* Champagne */
+}
+
+/* Individual Slide Layer with Architectural Shutter Clip-Path */
+.sns-hero-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    clip-path: inset(0 0 0 100%); /* Closed curtain off to the right */
+    transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+/* Outgoing slide stays visible underneath while new curtain sweeps over it */
+.sns-hero-slide.is-prev {
+    z-index: 1;
+    clip-path: inset(0 0 0 0);
+    transition: none;
+}
+
+/* Active slide sweeps open from right-to-left like a motorized shade */
+.sns-hero-slide.active {
+    z-index: 2;
+    clip-path: inset(0 0 0 0);
+    pointer-events: auto;
+}
+
+.sns-clean-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+    transform: scale(1.08);
+    transition: transform 6.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.sns-hero-slide.active .sns-clean-hero-img,
+.sns-hero-slide.is-prev .sns-clean-hero-img {
+    transform: scale(1);
+}
+
+/* Soft bottom-left feather only — keeps the room bright and crisp */
+.sns-clean-hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        25deg,
+        rgba(41, 35, 31, 0.76) 0%,
+        rgba(41, 35, 31, 0.24) 40%,
+        rgba(41, 35, 31, 0) 70%
+    );
+    pointer-events: none;
+}
+
+/* Bottom-Left Text Stack */
+.sns-clean-hero-overlay {
+    position: absolute;
+    left: 48px;
+    bottom: 40px;
+    z-index: 3;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;
+}
+
+/* Masked Line-by-Line Typographic Reveal */
+.sns-mask-line {
+    overflow: hidden;
+    padding-bottom: 4px;
+}
+
+.sns-clean-kicker,
+.sns-clean-title,
+.sns-clean-cta {
+    transform: translateY(115%);
+    opacity: 0;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+}
+
+.sns-hero-slide.active .sns-clean-kicker {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.35s;
+}
+
+.sns-hero-slide.active .sns-clean-title {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.48s;
+}
+
+.sns-hero-slide.active .sns-clean-cta {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.62s;
+}
+
+.sns-clean-kicker {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #D5B77D; /* Champagne */
+}
+
+.sns-clean-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: #F5EFE6; /* Warm Porcelain */
+    margin: 0 !important;
+    text-shadow: 0 2px 24px rgba(41, 35, 31, 0.4);
+}
+
+.sns-clean-title em {
+    font-style: italic;
+    color: #E4D8C9; /* Natural Sand */
+}
+
+.sns-clean-cta {
+    display: inline-block !important;
+    margin-top: 4px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #F5EFE6;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #B96749; /* Burnt Copper */
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.sns-clean-cta:hover {
+    color: #D5B77D;
+    border-color: #D5B77D;
+}
+
+/* Bottom-Right Minimalist Architectural Progress Tabs */
+.sns-hero-controls {
+    position: absolute;
+    right: 48px;
+    bottom: 42px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sns-slide-tab {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.sns-tab-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(245, 239, 230, 0.55);
+    transition: color 0.3s ease;
+}
+
+.sns-slide-tab.active .sns-tab-num,
+.sns-slide-tab:hover .sns-tab-num {
+    color: #F5EFE6;
+}
+
+.sns-tab-bar {
+    width: 44px;
+    height: 1.5px;
+    background-color: rgba(245, 239, 230, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.sns-tab-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #D5B77D; /* Champagne */
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.sns-slide-tab.active .sns-tab-fill {
+    animation: snsTabProgress 6s linear forwards;
+}
+
+@keyframes snsTabProgress {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+@media (max-width: 768px) {
+    .sns-clean-hero-overlay {
+        left: 24px;
+        bottom: 74px;
+    }
+    .sns-hero-controls {
+        left: 24px;
+        right: auto;
+        bottom: 28px;
+    }
+}
+/* Top-Right Placement Modifier for Slide 03 */
+.sns-clean-hero-overlay.sns-overlay-top-right {
+    left: auto !important;
+    bottom: auto !important;
+    right: 52px;
+    top: 48px;
+    align-items: flex-end !important;
+    text-align: right;
+}
+
+.sns-clean-hero-vignette.sns-vignette-top-right {
+    background: linear-gradient(
+        215deg,
+        rgba(41, 35, 31, 0.78) 0%,
+        rgba(41, 35, 31, 0.28) 38%,
+        rgba(41, 35, 31, 0) 68%
+    );
+}
+
+@media (max-width: 768px) {
+    .sns-clean-hero-overlay.sns-overlay-top-right {
+        right: 24px;
+        top: 28px;
+    }
+}
+
+/* ==========================================================
+   SECTION 4 — FURNISH YOUR HOME (PIXEL-MATCHED REFERENCE)
+   ========================================================== */
+.sns-furnish-section {
+    background-color: #FFFFFF !important;
+    color: #29231F;
+    padding: 96px 24px 115px;
+    border-bottom: 1px solid #E4D8C9;
+}
+
+.sns-furnish-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.sns-furnish-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.sns-furnish-heading {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(2.6rem, 4.6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #29231F;
+    margin: 0;
+}
+
+/* 3-Column Grid */
+.sns-furnish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.sns-furnish-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #FFFFFF;
+}
+
+/* Pure White Compact Mockup Stage (Matches Reference Proportions) */
+.sns-furnish-mockup-wrap {
+    position: relative;
+    width: 100%;
+    height: 255px;
+    background-color: #FFFFFF !important;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Base Floating Card */
+.sns-mockup-card {
+    position: absolute;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid #FFFFFF !important;
+    box-shadow: 
+        0 16px 40px rgba(41, 35, 31, 0.12),
+        0 0 0 1px rgba(41, 35, 31, 0.05) !important;
+}
+
+.sns-mockup-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- CARD 01: Tilted Frame + Ghost Sheet + Bottom Slider Pill --- */
+.sns-card-ghost-back {
+    position: absolute;
+    width:30px;
+    height: 196px;
+    border-radius: 14px;
+    background-color: #F6F4F0;
+    transform: translate(16px, -6px) rotate(6deg);
+    z-index: 1;
+}
+
+.sns-card-tilted-left {
+    width: 164px;
+    height: 204px;
+    transform: rotate(-4deg) translateY(-4px);
+    z-index: 2;
+}
+
+.sns-mockup-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #29231F;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(41, 35, 31, 0.14);
+}
+
+.sns-card1-bottom-bar {
+    position: absolute;
+    bottom: 14px;
+    z-index: 3;
+    width: 136px;
+    height: 26px;
+    background-color: #FFFFFF;
+    border-radius: 999px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(41, 35, 31, 0.12);
+    border: 1px solid rgba(41, 35, 31, 0.06);
+}
+
+.sns-bar-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background-color: #ECE7DF;
+}
+
+.sns-bar-sparkle {
+    font-size: 10px;
+    color: #B96749;
+}
+
+/* --- CARD 02: Straight Card + Stacked Bottom Edge + Typing Pill --- */
+.sns-card2-stack-layer {
+    position: absolute;
+    width: 158px;
+    height: 204px;
+    border-radius: 14px;
+    background-color: #EFE8DD;
+    transform: translateY(7px);
+    z-index: 1;
+}
+
+.sns-card-center {
+    width: 168px;
+    height: 206px;
+    z-index: 2;
+}
+
+.sns-card-top-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    background-color: rgba(41, 35, 31, 0.62);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+.sns-search-pill {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 3;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 999px;
+    padding: 5px 6px 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    box-shadow: 0 4px 14px rgba(41, 35, 31, 0.16);
+}
+
+.sns-search-text-wrap {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    flex: 1;
+}
+
+.sns-typewriter-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    color: #29231F;
+    white-space: nowrap;
+}
+
+.sns-cursor-blink {
+    display: inline-block;
+    width: 1.5px;
+    height: 10px;
+    background-color: #B96749;
+    margin-left: 1px;
+    flex-shrink: 0;
+    animation: snsBlink 0.85s infinite;
+}
+
+@keyframes snsBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.sns-search-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #29231F;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.5px;
+    flex-shrink: 0;
+}
+
+/* --- CARD 03: Two Side-by-Side Product Cards + Overlapping Green Bag --- */
+.sns-card3-left {
+    width: 122px;
+    height: 158px;
+    transform: translate(-54px, -12px) rotate(-3deg);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.sns-card3-right {
+    width: 122px;
+    height: 158px;
+    transform: translate(54px, 12px) rotate(3deg);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.sns-card3-left img,
+.sns-card3-right img {
+    height: 132px;
+}
+
+.sns-card3-mini-bar {
+    height: 22px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 8px;
+    font-size: 8px;
+    color: rgba(41, 35, 31, 0.5);
+}
+
+.sns-green-bag-btn {
+    position: absolute;
+    z-index: 4;
+    transform: translate(0px, 24px);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+    border: 2px solid #FFFFFF;
+}
+
+/* --- CENTERED TEXT BELOW MOCKUPS (EXACT REFERENCE MATCH) --- */
+.sns-furnish-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 285px;
+    margin: 0 auto;
+    gap: 12px;
+}
+
+.sns-furnish-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 27px;
+    font-weight: 500;
+    color: #29231F;
+    line-height: 1.16;
+    margin: 0;
+}
+
+.sns-furnish-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(41, 35, 31, 0.78);
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .sns-furnish-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+.sns-furnish-heading .sns-highlight {
+    font-style: italic;
+    color: #B96749 !important; /* Burnt Copper brand theme color */
+}
+/* ==========================================================
+   VIBE CODER SCROLL-DRIVEN ENTRANCE ANIMATIONS
+   ========================================================== */
+.sns-furnish-header {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-furnish-section.is-inview .sns-furnish-header {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sns-furnish-card {
+    opacity: 0;
+    transform: translateY(54px) scale(0.96);
+    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--card-stagger, 0s),
+                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--card-stagger, 0s);
+    will-change: transform, opacity;
+}
+
+.sns-furnish-card:nth-child(1) { --card-stagger: 0.12s; }
+.sns-furnish-card:nth-child(2) { --card-stagger: 0.24s; }
+.sns-furnish-card:nth-child(3) { --card-stagger: 0.36s; }
+
+.sns-furnish-section.is-inview .sns-furnish-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ==========================================================
+   SECTION 5 — SCROLL-LOCKED STICKY 5-STAR REVIEWS RUNWAY
+   ========================================================== */
+.sns-reviews-scroll-track {
+    position: relative;
+    height: 360vh;
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E4D8C9;
+}
+
+.sns-reviews-section {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    background-color: #FFFFFF !important;
+    color: #29231F;
+    display: flex;
+    align-items: center;
+    padding: 64px 32px;
+    overflow: hidden;
+}
+
+.sns-reviews-container {
+    width: 100%;
+    max-width: 1060px !important;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Top Star Rating Row */
+.sns-reviews-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.sns-stars-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sns-stars-group svg {
+    width: 19px !important;
+    height: 19px !important;
+    fill: #B96749 !important;
+    display: block;
+    flex-shrink: 0;
+}
+
+.sns-rating-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #B96749;
+}
+
+/* Main Heading & Subtitle */
+.sns-reviews-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #29231F;
+    margin: 0 0 14px;
+}
+
+.sns-reviews-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(41, 35, 31, 0.72);
+    margin: 0;
+}
+
+/* Full-Width Hairline Divider */
+.sns-reviews-divider {
+    border: none;
+    border-top: 1px solid #EAE6E1;
+    margin: 38px 0 42px;
+}
+
+/* Horizontal Slide Transition Stack */
+.sns-reviews-slider {
+    position: relative;
+    min-height: 235px;
+    overflow: hidden;
+}
+
+.sns-review-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(72px);
+    transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+.sns-review-slide.is-prev {
+    opacity: 0;
+    transform: translateX(-72px);
+}
+
+.sns-review-slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* Editorial Serif Blockquote (11-12 words per line) */
+.sns-review-quote {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: #3D3632;
+    margin: 0 0 42px;
+    max-width: 980px;
+}
+
+/* Author & Product Attribution */
+.sns-review-author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sns-author-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #B96749 !important;
+    line-height: 1.3;
+}
+
+.sns-author-product {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(41, 35, 31, 0.62);
+    line-height: 1.4;
+}
+
+/* Bottom-Right Carousel Arrows & Dots */
+.sns-reviews-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    margin-top: -18px;
+}
+
+.sns-rev-arrow {
+    background: none;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    color: rgba(41, 35, 31, 0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.sns-rev-arrow svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+.sns-rev-arrow:hover {
+    color: #B96749;
+    transform: scale(1.08);
+}
+
+.sns-rev-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sns-rev-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background-color: #DCD6CE;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.sns-rev-dot:hover {
+    background-color: rgba(185, 103, 73, 0.55);
+}
+
+.sns-rev-dot.active {
+    background-color: #B96749;
+    transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+    .sns-reviews-scroll-track {
+        height: 320vh;
+    }
+    .sns-reviews-section {
+        padding: 48px 22px;
+    }
+    .sns-reviews-slider {
+        min-height: 280px;
+    }
+    .sns-reviews-controls {
+        justify-content: flex-start;
+        margin-top: 28px;
+    }
+}
+
+/* ==========================================================
+   SHADS N SHADOW - FEATURED PRODUCTS CAROUSEL
+   ========================================================== */
+
+.sns-featured {
+    position: relative;
+    width: 100%;
+    padding: 44px 0 70px;
+    background: #FFFFFF !important;
+    overflow: hidden;
+    border-bottom: 1px solid #E4D8C9;
+}
+
+.sns-featured-container {
+    width: min(1320px, 90%);
+    margin: 0 auto;
+}
+
+.sns-featured-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 36px;
+    gap: 14px;
+}
+
+.sns-featured-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1.25;
+    color: #29231F;
+    margin: 0;
+}
+
+.sns-featured-title span {
+    display: inline-block;
+    margin-top: 4px;
+    color: #B96749;
+    font-style: italic;
+    text-transform: lowercase;
+    letter-spacing: -0.01em;
+    font-size: 1.15em;
+}
+
+/* CAROUSEL VIEWPORT & TRACK */
+.sns-featured-viewport {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    padding: 10px 0 20px;
+}
+
+.sns-featured-track {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: max-content;
+    will-change: transform;
+    flex-shrink: 0;
+}
+
+.sns-featured-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    width: 280px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-featured-card:hover {
+    transform: translateY(-6px);
+}
+
+.sns-featured-img {
+    width: 100%;
+    height: 380px;
+    background: #F5EFE6;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(41, 35, 31, 0.06);
+}
+
+.sns-featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-featured-card:hover .sns-featured-img img {
+    transform: scale(1.05);
+}
+
+.sns-featured-caption {
+    padding: 14px 4px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sns-featured-cat {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #B96749;
+}
+
+.sns-featured-caption h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 19px;
+    font-weight: 600;
+    color: #29231F;
+    margin: 0;
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    .sns-featured-card {
+        width: 220px;
+    }
+    .sns-featured-img {
+        height: 300px;
+    }
+}
+
+/* ==========================================================
+   SECTION 8 — OUR PROCESS TABBED ANIMATION
+   ========================================================== */
+.sns-process-section {
+    background-color: #FFFFFF !important;
+    color: #29231F;
+    padding: 40px 24px 96px !important; /* Pulls heading up right below the top line */
+    border-bottom: 1px solid #E4D8C9;
+}
+
+.sns-process-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.sns-process-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 42px;
+}
+
+.sns-process-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(2.4rem, 4vw, 3.6rem) !important;
+    font-weight: 500;
+    color: #29231F;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+}
+
+.sns-process-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    color: rgba(41, 35, 31, 0.7);
+    margin: 0;
+}
+
+/* Step Buttons Navigation */
+.sns-process-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 3.5vw, 48px);
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #EAE4DC;
+    padding-bottom: 18px;
+}
+
+.sns-process-tab {
+    background: none;
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(41, 35, 31, 0.45);
+    cursor: pointer;
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.sns-process-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -19px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #B96749;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-process-tab:hover {
+    color: #29231F;
+}
+
+.sns-process-tab.active {
+    color: #B96749;
+}
+
+.sns-process-tab.active::after {
+    transform: scaleX(1);
+}
+
+/* Content Panels Grid */
+.sns-process-content-wrap {
+    position: relative;
+    min-height: 420px;
+}
+
+.sns-process-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 56px;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+    pointer-events: none;
+}
+
+.sns-process-panel.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.sns-process-img {
+    width: 100%;
+    height: 420px;
+    background-color: #F5EFE6;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(41, 35, 31, 0.08);
+}
+
+.sns-process-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-process-panel.active .sns-process-img img {
+    transform: scale(1.03);
+}
+
+.sns-process-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sns-process-info h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    font-weight: 600;
+    color: #29231F;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sns-process-info p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: rgba(41, 35, 31, 0.75);
+    margin: 0;
+}
+
+.sns-process-checks {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sns-process-checks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: #29231F;
+}
+
+.sns-process-checks i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgba(185, 103, 73, 0.12);
+    color: #B96749;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .sns-process-panel {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .sns-process-img {
+        height: 280px;
+    }
+    .sns-process-nav {
+        gap: 20px;
+    }
+}
+
+/* ==========================================================
+   SECTION 9 — HOW ORDERING WORKS (ARCHITECTURAL RUNWAY)
+   ========================================================== */
+.sns-order-section {
+    background-color: #FFFFFF !important;
+    color: #29231F;
+    padding: 56px 24px 88px;
+    border-bottom: 1px solid #E4D8C9;
+}
+
+.sns-order-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Header */
+.sns-order-header {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 56px;
+}
+
+.sns-order-eyebrow {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #B96749;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.sns-order-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(2rem, 3.4vw, 3rem) !important;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    color: #29231F;
+    margin: 0 0 12px;
+}
+
+.sns-order-title span {
+    display: inline-block;
+    color: #B96749;
+    font-style: italic;
+    text-transform: lowercase;
+    letter-spacing: -0.01em;
+    font-size: 1.15em;
+}
+
+.sns-order-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(41, 35, 31, 0.7);
+    margin: 0;
+}
+
+/* 3-Column Architectural Grid */
+.sns-order-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.sns-order-card {
+    position: relative;
+    background-color: #FAF8F5;
+    border: 1px solid #E4D8C9;
+    border-radius: 4px;
+    padding: 34px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.sns-order-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #B96749;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-order-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(185, 103, 73, 0.45);
+    box-shadow: 0 18px 40px rgba(41, 35, 31, 0.06);
+}
+
+.sns-order-card:hover::before {
+    width: 100%;
+}
+
+/* Step Number + Hairline Rule + Tag */
+.sns-order-step-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.sns-order-num {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+    color: #B96749;
+}
+
+.sns-order-line {
+    flex: 1;
+    height: 1px;
+    background-color: #E4D8C9;
+}
+
+.sns-order-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: rgba(41, 35, 31, 0.55);
+}
+
+.sns-order-card h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 22px !important;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #29231F;
+    margin: 0 0 12px;
+}
+
+.sns-order-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(41, 35, 31, 0.72);
+    margin: 0 0 24px;
+}
+
+.sns-order-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 16px;
+    border-top: 1px solid #EAE4DC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #29231F;
+}
+
+.sns-order-meta i {
+    color: #B96749;
+    font-size: 12px;
+}
+
+/* Bottom Footer Strip */
+.sns-order-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid #EAE4DC;
+}
+
+.sns-order-footer > span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: rgba(41, 35, 31, 0.55);
+}
+
+.sns-order-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #29231F;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #B96749;
+    transition: color 0.25s ease;
+}
+
+.sns-order-footer a:hover {
+    color: #B96749;
+}
+
+/* Staggered Scroll Reveal */
+.sns-order-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-order-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sns-order-grid .sns-order-card:nth-child(2) { transition-delay: 0.12s; }
+.sns-order-grid .sns-order-card:nth-child(3) { transition-delay: 0.24s; }
+
+@media (max-width: 920px) {
+    .sns-order-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .sns-order-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================
+   SECTION 10 — UNIFIED DARK LUXURY FOOTER
+   ========================================================== */
+.sns-footer {
+    background-color: #1C1917 !important; /* Rich Espresso Dark */
+    color: #F5EFE6;
+    padding: 72px 5% 32px;
+    border-top: 1px solid rgba(213, 183, 125, 0.2);
+}
+
+.sns-footer-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+    gap: 40px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(213, 183, 125, 0.15);
+}
+
+.sns-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sns-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.sns-footer-logo img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.sns-f-name {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #F5EFE6;
+    line-height: 1;
+}
+
+.sns-f-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: #B96749; /* Burnt Copper */
+    margin-top: 5px;
+    display: block;
+}
+
+.sns-footer-brand p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.65;
+    color: rgba(245, 239, 230, 0.65);
+    margin: 0;
+    max-width: 300px;
+}
+
+.sns-footer-col h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #D5B77D; /* Champagne Gold */
+    text-transform: uppercase;
+    margin: 0 0 18px;
+}
+
+.sns-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sns-footer-col ul li a {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(245, 239, 230, 0.75);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.sns-footer-col ul li a:hover {
+    color: #B96749; /* Burnt Copper hover */
+}
+
+.sns-footer-bottom {
+    max-width: 1440px;
+    margin: 32px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    color: rgba(245, 239, 230, 0.5);
+}
+
+.sns-back-to-top {
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245, 239, 230, 0.7);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.sns-back-to-top:hover {
+    color: #D5B77D;
+}
+
+@media (max-width: 920px) {
+    .sns-footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 580px) {
+    .sns-footer-container {
+        grid-template-columns: 1fr;
+    }
+    .sns-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+/* ==========================================================
+   PRODUCT QUICK-VIEW MODAL (DROPDOWN PRODUCT CLICK)
+   ========================================================== */
+.sns-prod-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sns-prod-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sns-prod-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.72);
+    backdrop-filter: blur(6px);
+}
+
+.sns-prod-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(920px, 100%);
+    background: #FFFFFF;
+    border: 1px solid #E4D8C9;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(28, 25, 23, 0.35);
+    transform: translateY(20px) scale(0.98);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-prod-modal.is-open .sns-prod-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.sns-prod-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid #E4D8C9;
+    color: #29231F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.sns-prod-close:hover {
+    background: #B96749;
+    border-color: #B96749;
+    color: #FFFFFF;
+}
+
+.sns-prod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.sns-prod-media {
+    position: relative;
+    min-height: 430px;
+    background: #F5EFE6;
+}
+
+.sns-prod-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sns-prod-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(41, 35, 31, 0.85);
+    color: #F5EFE6;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    padding: 6px 11px;
+    border-radius: 3px;
+}
+
+.sns-prod-body {
+    padding: 38px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.sns-prod-kicker {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #B96749;
+}
+
+.sns-prod-body h2 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(26px, 2.8vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #29231F;
+    margin: 4px 0 0;
+}
+
+.sns-prod-body p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(41, 35, 31, 0.74);
+    margin: 0;
+}
+
+.sns-prod-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid #EAE4DC;
+    border-bottom: 1px solid #EAE4DC;
+}
+
+.sns-spec-box {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sns-spec-box span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(41, 35, 31, 0.5);
+}
+
+.sns-spec-box strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #29231F;
+}
+
+.sns-prod-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sns-modal-wa-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    background: #B96749;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+}
+
+.sns-modal-wa-btn:hover {
+    background: #29231F;
+}
+
+.sns-modal-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 18px;
+    background: #FAF8F5;
+    color: #29231F;
+    border: 1px solid #E4D8C9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.sns-modal-page-btn:hover {
+    border-color: #B96749;
+    color: #B96749;
+}
+
+@media (max-width: 768px) {
+    .sns-prod-grid {
+        grid-template-columns: 1fr;
+    }
+    .sns-prod-media {
+        min-height: 230px;
+    }
+    .sns-prod-body {
+        padding: 24px 20px;
     }
 }

@@ -874,3 +874,513 @@ entries.forEach(entry => {
         initLuxuryAboutAnimations();
     }
 })();
+
+document.addEventListener("DOMContentLoaded", () => {
+    const centerImg = document.getElementById("bentoCenterImg");
+    const thumbImg = document.getElementById("bentoThumbImg");
+    const pillEl = document.getElementById("bentoCenterPill");
+    const tagEl = document.getElementById("bentoProductTag");
+    const nameEl = document.getElementById("bentoProductName");
+    const metaEl = document.getElementById("bentoProductMeta");
+    const linkEl = document.getElementById("bentoProductLink");
+    const dots = document.querySelectorAll("#bentoDots .sns-dot");
+
+    if (!centerImg || dots.length === 0) return;
+
+    const bentoSlides = [
+        {
+            img: "assets/Curtains - Ripplefold Main & Sheer 01.jfif",
+            pill: "DRAPERY • RIPPLEFOLD ATELIER",
+            tag: "SIGNATURE SERIES",
+            name: "Ripplefold Sheer & Drape",
+            meta: "<span>Custom Track</span><span class='sns-meta-sep'>&bull;</span><strong>Motorized or Manual</strong>",
+            link: "collections.html"
+        },
+        {
+            img: "assets/GLASS PARTITIONS.png",
+            pill: "INTERIORS • ACOUSTIC GLASS",
+            tag: "ARCHITECTURAL FIT-OUT",
+            name: "Slimline Glass Partitions",
+            meta: "<span>Double Glazed</span><span class='sns-meta-sep'>&bull;</span><strong>Custom Aluminium Frame</strong>",
+            link: "collections.html"
+        },
+        {
+            img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg",
+            pill: "BEDROOM • BLACKOUT DRAPERY",
+            tag: "THERMAL COMFORT",
+            name: "Tailored Blackout Curtains",
+            meta: "<span>100% Light Block</span><span class='sns-meta-sep'>&bull;</span><strong>Somfy App Control</strong>",
+            link: "collections.html"
+        },
+        {
+            img: "assets/RETRACTABLE SKYLIGHT SHADES.png",
+            pill: "CEILINGS • ACOUSTIC PODS",
+            tag: "COMMERCIAL & STUDIO",
+            name: "RETRACTABLE SKYLIGHT SHADES",
+            meta: "<span>Sound Absorbing</span><span class='sns-meta-sep'>&bull;</span><strong>Bespoke Finishes</strong>",
+            link: "collections.html"
+        }
+    ];
+
+    let activeIdx = 0;
+    let bentoTimer;
+
+    function showBentoSlide(index) {
+        const item = bentoSlides[index];
+        if (!item) return;
+
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+
+        centerImg.style.opacity = "0.75";
+        setTimeout(() => {
+            centerImg.src = item.img;
+            thumbImg.src = item.img;
+            pillEl.textContent = item.pill;
+            tagEl.textContent = item.tag;
+            nameEl.textContent = item.name;
+            metaEl.innerHTML = item.meta;
+            linkEl.href = item.link;
+            centerImg.style.opacity = "1";
+        }, 180);
+
+        activeIdx = index;
+    }
+
+    dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+            showBentoSlide(idx);
+            clearInterval(bentoTimer);
+        });
+    });
+
+    bentoTimer = setInterval(() => {
+        showBentoSlide((activeIdx + 1) % bentoSlides.length);
+    }, 5500);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const list = document.getElementById("snsPortfolioList");
+    const rows = document.querySelectorAll(".sns-port-row");
+    const imgs = document.querySelectorAll(".sns-preview-img");
+    const codeEl = document.getElementById("snsPreviewCode");
+    const titleEl = document.getElementById("snsPreviewTitle");
+    const specEl = document.getElementById("snsPreviewSpec");
+    const cursorPill = document.getElementById("snsMagneticCursor");
+
+    if (!list || rows.length === 0) return;
+
+    function activatePortfolioRow(row) {
+        const idx = row.dataset.index;
+
+        rows.forEach((r) => r.classList.remove("active"));
+        row.classList.add("active");
+
+        imgs.forEach((img) => {
+            img.classList.toggle("active", img.dataset.imgIndex === idx);
+        });
+
+        if (codeEl) codeEl.innerHTML = row.dataset.code;
+        if (titleEl) titleEl.textContent = row.dataset.title;
+        if (specEl) specEl.innerHTML = row.dataset.spec;
+    }
+
+    rows.forEach((row) => {
+        row.addEventListener("mouseenter", () => activatePortfolioRow(row));
+        row.addEventListener("focus", () => activatePortfolioRow(row));
+    });
+
+    // Smooth Magnetic Cursor Follower on Desktop
+    if (cursorPill && window.matchMedia("(pointer: fine)").matches) {
+        let mouseX = 0, mouseY = 0;
+        let pillX = 0, pillY = 0;
+        let isInsideList = false;
+
+        list.addEventListener("mouseenter", () => {
+            isInsideList = true;
+            cursorPill.classList.add("visible");
+        });
+
+        list.addEventListener("mouseleave", () => {
+            isInsideList = false;
+            cursorPill.classList.remove("visible");
+        });
+
+        list.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function renderCursor() {
+            if (isInsideList) {
+                pillX += (mouseX - pillX) * 0.18;
+                pillY += (mouseY - pillY) * 0.18;
+                cursorPill.style.left = pillX + "px";
+                cursorPill.style.top = pillY + "px";
+            }
+            requestAnimationFrame(renderCursor);
+        }
+        requestAnimationFrame(renderCursor);
+    }
+});
+document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll("#home .sns-hero-slide");
+    const tabs = document.querySelectorAll("#home .sns-slide-tab");
+
+    if (slides.length === 0) return;
+
+    let currentIdx = 0;
+    let isAnimating = false;
+    let autoTimer;
+
+    function goToSlide(nextIdx) {
+        if (isAnimating || nextIdx === currentIdx) return;
+        isAnimating = true;
+
+        const prevSlide = slides[currentIdx];
+        const nextSlide = slides[nextIdx];
+
+        // Keep previous slide stationary underneath while new curtain wipes across
+        slides.forEach((s) => s.classList.remove("is-prev"));
+        prevSlide.classList.remove("active");
+        prevSlide.classList.add("is-prev");
+
+        // Trigger curtain wipe + masked text rise on incoming slide
+        nextSlide.classList.add("active");
+
+        // Update progress bar tabs
+        tabs.forEach((t, i) => {
+            t.classList.remove("active");
+            if (i === nextIdx) {
+                void t.offsetWidth; // Restart CSS progress bar animation cleanly
+                t.classList.add("active");
+            }
+        });
+
+        currentIdx = nextIdx;
+
+        setTimeout(() => {
+            prevSlide.classList.remove("is-prev");
+            isAnimating = false;
+        }, 1200);
+    }
+
+    function startAutoPlay() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => {
+            goToSlide((currentIdx + 1) % slides.length);
+        }, 6000);
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const target = parseInt(tab.dataset.target, 10);
+            goToSlide(target);
+            startAutoPlay();
+        });
+    });
+
+    startAutoPlay();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const swatchSection = document.getElementById("divisions");
+    const swatchBtns = document.querySelectorAll(".sns-swatch-item");
+    const swatchImgs = document.querySelectorAll(".sns-swatch-img");
+    const liveTag = document.getElementById("snsSwatchLiveTag");
+    const specOpenness = document.getElementById("specOpenness");
+    const specUv = document.getElementById("specUv");
+    const specAcoustic = document.getElementById("specAcoustic");
+    const specMotor = document.getElementById("specMotor");
+
+    if (!swatchSection || swatchBtns.length === 0) return;
+
+    // Scroll reveal observer
+    const swatchObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                swatchSection.classList.add("is-visible");
+                swatchObserver.unobserve(swatchSection);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    swatchObserver.observe(swatchSection);
+
+    // Click interaction to switch swatches
+    swatchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            swatchBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const idx = btn.dataset.index;
+
+            swatchImgs.forEach((img) => {
+                img.classList.toggle("active", img.dataset.swatchImg === idx);
+            });
+
+            if (liveTag) liveTag.textContent = btn.dataset.tag;
+            if (specOpenness) specOpenness.textContent = btn.dataset.openness;
+            if (specUv) specUv.textContent = btn.dataset.uv;
+            if (specAcoustic) specAcoustic.textContent = btn.dataset.acoustic;
+            if (specMotor) specMotor.textContent = btn.dataset.motor;
+        });
+    });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const typewriterEl = document.getElementById("snsTypewriter");
+    if (!typewriterEl) return;
+
+   const phrases = [
+        "Swap the sofa...",
+        "Try sheer linen...",
+        "Motorized blinds...",
+        "Add oak pergola..."
+    ];
+
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    let typingSpeed = 75;
+
+    function typeLoop() {
+        const currentPhrase = phrases[phraseIdx];
+
+        if (isDeleting) {
+            typewriterEl.textContent = currentPhrase.substring(0, charIdx - 1);
+            charIdx--;
+            typingSpeed = 35;
+        } else {
+            typewriterEl.textContent = currentPhrase.substring(0, charIdx + 1);
+            charIdx++;
+            typingSpeed = 75;
+        }
+
+        if (!isDeleting && charIdx === currentPhrase.length) {
+            // Pause at full sentence before erasing
+            typingSpeed = 2200;
+            isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            typingSpeed = 400;
+        }
+
+        setTimeout(typeLoop, typingSpeed);
+    }
+
+    setTimeout(typeLoop, 800);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const furnishSection = document.getElementById("furnish-section");
+    if (!furnishSection) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                furnishSection.classList.add("is-inview");
+                observer.unobserve(furnishSection);
+            }
+        });
+    }, {
+        threshold: 0.18,
+        rootMargin: "0px 0px -50px 0px"
+    });
+
+    observer.observe(furnishSection);
+}); 
+
+document.addEventListener("DOMContentLoaded", () => {
+    const scrollTrack = document.getElementById("reviewsScrollTrack");
+    const slides = document.querySelectorAll("#reviews-section .sns-review-slide");
+    const dots = document.querySelectorAll("#reviews-section .sns-rev-dot");
+    const prevBtn = document.getElementById("snsRevPrev");
+    const nextBtn = document.getElementById("snsRevNext");
+
+    if (!scrollTrack || slides.length === 0) return;
+
+    let currentReview = 0;
+    const totalReviews = slides.length;
+
+    function setActiveReview(nextIdx) {
+        const clampedIdx = Math.max(0, Math.min(totalReviews - 1, nextIdx));
+        if (clampedIdx === currentReview) return;
+
+        slides.forEach((slide, i) => {
+            slide.classList.remove("active", "is-prev");
+            if (i < clampedIdx) {
+                slide.classList.add("is-prev");
+            } else if (i === clampedIdx) {
+                slide.classList.add("active");
+            }
+        });
+
+        dots.forEach((dot, i) => {
+            const isActive = i === clampedIdx;
+            dot.classList.toggle("active", isActive);
+            dot.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        currentReview = clampedIdx;
+    }
+
+    // 1. Scroll-Driven Review Progression while Section is Pinned
+    function handleReviewScroll() {
+        const rect = scrollTrack.getBoundingClientRect();
+        const scrollableDistance = scrollTrack.offsetHeight - window.innerHeight;
+
+        if (scrollableDistance <= 0) return;
+
+        // Progress from 0 (section hits top) to 1 (section finishes pinning)
+        const rawProgress = -rect.top / scrollableDistance;
+        const clampedProgress = Math.max(0, Math.min(0.9999, rawProgress));
+        const targetIndex = Math.floor(clampedProgress * totalReviews);
+
+        setActiveReview(targetIndex);
+    }
+
+    window.addEventListener("scroll", handleReviewScroll, { passive: true });
+    handleReviewScroll();
+
+    // 2. Smooth Scroll Jump when Clicking Arrows or Dots
+    function scrollToReviewIndex(targetIdx) {
+        const clamped = Math.max(0, Math.min(totalReviews - 1, targetIdx));
+        const trackTop = scrollTrack.getBoundingClientRect().top + window.scrollY;
+        const scrollableDistance = scrollTrack.offsetHeight - window.innerHeight;
+        const targetFraction = (clamped + 0.15) / totalReviews;
+
+        window.scrollTo({
+            top: trackTop + scrollableDistance * targetFraction,
+            behavior: "smooth"
+        });
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => scrollToReviewIndex(currentReview - 1));
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => scrollToReviewIndex(currentReview + 1));
+    }
+
+    dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            const target = parseInt(dot.dataset.target, 10);
+            scrollToReviewIndex(target);
+        });
+    });
+});
+
+/* ==========================================================
+   SHADS N SHADOW - FEATURED PRODUCTS SCROLL REVEAL
+   ========================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const track = document.getElementById("featuredTrack");
+    const viewport = document.getElementById("featuredViewport");
+
+    if (!track || !viewport) return;
+
+    // Prevent duplicate appending on re-renders
+    if (!track.dataset.duplicated) {
+        track.innerHTML += track.innerHTML;
+        track.dataset.duplicated = "true";
+    }
+
+    let position = 0;
+    let isPaused = false;
+    const speed = 0.8;
+
+    function animateFeaturedMarquee() {
+        if (!isPaused) {
+            position -= speed;
+            const halfWidth = track.scrollWidth / 2;
+            if (Math.abs(position) >= halfWidth) {
+                position += halfWidth;
+            }
+            track.style.transform = `translate3d(${position}px, 0, 0)`;
+        }
+        requestAnimationFrame(animateFeaturedMarquee);
+    }
+
+    viewport.addEventListener("mouseenter", () => { isPaused = true; });
+    viewport.addEventListener("mouseleave", () => { isPaused = false; });
+    viewport.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+    viewport.addEventListener("touchend", () => { isPaused = false; });
+
+    requestAnimationFrame(animateFeaturedMarquee);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const tabs = document.querySelectorAll(".sns-process-tab");
+    const panels = document.querySelectorAll(".sns-process-panel");
+
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const targetStep = tab.dataset.step;
+
+            // Update active states on tabs
+            tabs.forEach((t) => {
+                t.classList.remove("active");
+                t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+
+            // Update active states on panels with smooth fade-in
+            panels.forEach((panel) => {
+                if (panel.dataset.panel === targetStep) {
+                    panel.classList.add("active");
+                } else {
+                    panel.classList.remove("active");
+                }
+            });
+        });
+    });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const orderSection = document.getElementById("how-it-works");
+    if (!orderSection) return;
+
+    const revealItems = orderSection.querySelectorAll(".sns-order-reveal");
+
+    if (!("IntersectionObserver" in window)) {
+        revealItems.forEach((el) => el.classList.add("is-visible"));
+        return;
+    }
+
+    const orderObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealItems.forEach((el) => orderObserver.observe(el));
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Automatically map mega menu links to point to a separate product detail page
+    document.querySelectorAll(".sns-mega-panel a").forEach((anchor) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href.startsWith("#") || href.includes("contact.html") || href.includes("about.html")) return;
+
+        const labelEl = anchor.querySelector("span") || anchor.querySelector("h4") || anchor;
+        const productName = labelEl.textContent.replace(/[→↗]/g, "").trim();
+
+        if (productName) {
+            const productSlug = productName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+            anchor.setAttribute("href", `product-detail.html?product=${productSlug}`);
+        }
+    });
+});
