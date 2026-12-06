@@ -3,788 +3,820 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f2eb">
+    <title>All Collections | Shads N Shadow UAE</title>
 
-    <title>Our Collections | Shads N Shadow</title>
+    <!-- Anti-FOUC Critical First-Paint Shield -->
+    <style>
+        .sns-mega-panel, .sns-currency-menu { display: none; }
+        html.sns-loading body { opacity: 0; }
+        body { opacity: 1; transition: opacity 0.25s ease-out; }
+
+        
+    </style>
+    <script>
+        document.documentElement.classList.add('sns-loading');
+        window.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(() => document.documentElement.classList.remove('sns-loading'));
+        });
+        setTimeout(() => document.documentElement.classList.remove('sns-loading'), 600);
+    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- STRICT FONT PRESERVATION: Plus Jakarta Sans & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome & GSAP / ScrollTrigger -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <style>
-        :root {
-            --sns-dark: #211f1c;
-            --sns-cream: #f6f2eb;
-            --sns-ivory: #fffdf9;
-            --sns-brown: #73634e;
-            --sns-taupe: #a99c8b;
-            --sns-gold: #c5a77d;
-            --sns-muted: #81776e;
-            --sns-border: #e9e2da;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-            background-color: var(--sns-ivory);
-            color: var(--sns-dark);
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, .font-serif, .hero-headline {
-            font-family: 'Playfair Display', Georgia, serif !important;
-        }
-
-        /* Wide 75% Visual Zoom Container */
-        .editorial-container {
-            width: min(1520px, calc(100% - 64px));
-            margin: 0 auto;
-        }
-
-        /* IMMERSIVE EDITORIAL HERO */
-        .editorial-hero-v2 {
-            position: relative;
-            min-height: 62vh;
-            padding: 64px 0 80px !important;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 56px;
-            align-items: center;
-            border-bottom: 1px solid var(--sns-border);
-        }
-
-        .hero-title-wrap h1 {
-            font-size: clamp(44px, 5.2vw, 82px);
-            font-weight: 400;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            color: var(--sns-dark);
-            margin: 0 0 24px;
-        }
-
-        .hero-title-wrap h1 em {
-            font-style: italic;
-            color: var(--sns-brown);
-        }
-
-        .hero-visual-frame {
-            position: relative;
-            height: 440px;
-            overflow: hidden;
-            background: #e7dfd3;
-            border-radius: 4px;
-        }
-
-        .hero-visual-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            will-change: transform;
-        }
-
-        .hero-scroll-indicator {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--sns-muted);
-        }
-
-        .hero-scroll-line {
-            width: 40px;
-            height: 1px;
-            background: var(--sns-brown);
-        }
-
-        /* ORGANIZED CATEGORY DISCOVERY BAR */
-        #catalogue-section {
-            padding: 56px 0 90px !important;
-        }
-
-        .discovery-nav {
-            padding: 0 0 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            border-bottom: 1px solid var(--sns-border);
-        }
-
-        .discovery-tabs {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .discovery-btn {
-            background: transparent;
-            border: 1px solid var(--sns-border);
-            padding: 11px 24px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            cursor: pointer;
-            color: var(--sns-muted);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .discovery-btn:hover,
-        .discovery-btn.active {
-            background: var(--sns-dark);
-            border-color: var(--sns-dark);
-            color: #ffffff;
-        }
-
-        .discovery-counter {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 19px;
-            color: var(--sns-brown);
-        }
-
-        /* STRICTLY ORGANIZED UNIFORM 3-COLUMN GRID */
-        .editorial-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 38px 28px;
-            padding: 48px 0 40px;
-            align-items: stretch;
-        }
-
-        .editorial-col-card {
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: var(--sns-dark);
-            background: #ffffff;
-            border: 1px solid var(--sns-border);
-            border-radius: 4px;
-            overflow: hidden;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
-        }
-
-        .editorial-col-card:hover {
-            border-color: var(--sns-brown);
-            box-shadow: 0 16px 40px rgba(33, 31, 28, 0.07);
-            transform: translateY(-4px);
-        }
-
-        /* Every single card image has the exact same height & ratio */
-        .col-card-image-box {
-            position: relative;
-            width: 100%;
-            height: 310px;
-            overflow: hidden;
-            background: #e7dfd3;
-            flex-shrink: 0;
-        }
-
-        .col-card-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform;
-        }
-
-        .editorial-col-card:hover .col-card-image-box img {
-            transform: scale(1.06);
-        }
-
-        .col-card-badge {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            z-index: 3;
-            background: rgba(33, 31, 28, 0.78);
-            backdrop-filter: blur(6px);
-            padding: 5px 12px;
-            border-radius: 2px;
-            color: #ffffff;
-            font-size: 9px;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
-
-        .col-card-arrow {
-            position: absolute;
-            bottom: 16px;
-            right: 16px;
-            z-index: 3;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: var(--sns-dark);
-            display: grid;
-            place-items: center;
-            font-size: 15px;
-            transition: all 0.35s ease;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
-        }
-
-        .editorial-col-card:hover .col-card-arrow {
-            background: var(--sns-brown);
-            color: #ffffff;
-            transform: rotate(45deg);
-        }
-
-        .col-card-info {
-            flex: 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            padding: 20px 22px 22px;
-        }
-
-        .col-card-info h3 {
-            margin: 0 0 6px;
-            font-size: 24px;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            transition: color 0.3s ease;
-        }
-
-        .editorial-col-card:hover .col-card-info h3 {
-            color: var(--sns-brown);
-        }
-
-        .col-card-info p {
-            margin: 0;
-            color: var(--sns-muted);
-            font-size: 12.5px;
-            line-height: 1.65;
-            font-weight: 400;
-        }
-
-        .col-card-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            font-style: italic;
-            color: var(--sns-taupe);
-            flex-shrink: 0;
-            padding-top: 2px;
-        }
-
-        /* CLOSING EDITORIAL CTA */
-        .editorial-closing {
-            position: relative;
-            padding: 96px 24px !important;
-            text-align: center;
-            background: var(--sns-cream);
-            border: 1px solid var(--sns-border);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 72px;
-        }
-
-        .editorial-closing h2 {
-            font-size: clamp(36px, 4.6vw, 64px);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            margin: 14px 0 20px;
-            color: var(--sns-dark);
-        }
-
-        .editorial-closing h2 em {
-            font-style: italic;
-            color: var(--sns-brown);
-        }
-
-        .editorial-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 18px;
-            margin-top: 16px;
-            padding: 16px 38px;
-            background: var(--sns-dark);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: background 0.35s ease, transform 0.35s ease;
-        }
-
-        .editorial-cta-btn:hover {
-            background: var(--sns-brown);
-            transform: translateY(-2px);
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 1100px) {
-            .editorial-hero-v2 {
-                grid-template-columns: 1fr;
-                gap: 36px;
-                min-height: auto;
-            }
-            .hero-visual-frame {
-                height: 360px;
-            }
-            .editorial-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 28px 22px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .editorial-container {
-                width: min(100% - 32px);
-            }
-            .editorial-gallery {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            .col-card-image-box {
-                height: 270px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .editorial-col-card,
-            .col-card-image-box img,
-            .col-card-arrow {
-                transition: none !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="collections.css">
 </head>
-<body class="selection:bg-[#211f1c] selection:text-[#f6f2eb]">
+<body id="top" class="bg-white text-[#211f1c]">
 
-    <!-- EXISTING ANNOUNCEMENT BAR (PRESERVED) -->
-    <div class="bg-[#79664f] text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
-        <div class="hidden sm:block">
-            <a href="contact.html" class="hover:underline">Need help? FAQ &rarr;</a>
-        </div>
-
-        <div class="mx-auto">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
-
-        <div class="hidden sm:block">
-            <a href="contact.html" class="hover:underline">Contact us &rarr;</a>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="marquee-track">
+            <span>
+                <i class="fa-solid fa-tag text-[#D5B77D] mr-2"></i>UP TO 20% OFF ON ORDERS OF MORE THAN THREE ITEMS
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-solid fa-ruler-combined text-[#D5B77D] mr-2"></i>FREE ON-SITE LASER MEASUREMENT &amp; SWATCH TOUR ACROSS UAE
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-brands fa-whatsapp text-[#D5B77D] mr-2"></i>WHATSAPP US FOR INSTANT QUOTES ↗
+            </span>
+            <span aria-hidden="true">
+                <i class="fa-solid fa-tag text-[#D5B77D] mr-2"></i>UP TO 20% OFF ON ORDERS OF MORE THAN THREE ITEMS
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-solid fa-ruler-combined text-[#D5B77D] mr-2"></i>FREE ON-SITE LASER MEASUREMENT &amp; SWATCH TOUR ACROSS UAE
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-brands fa-whatsapp text-[#D5B77D] mr-2"></i>WHATSAPP US FOR INSTANT QUOTES ↗
+            </span>
         </div>
     </div>
 
+    <!-- HEADER & NAVIGATION -->
+    <header class="sns-header" id="snsHeader">
+        <div class="sns-header-inner">
 
-    <!-- EXISTING HEADER & NAVIGATION (PRESERVED) -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
-
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-
-            <a href="index.html" class="flex items-center gap-3 shrink-0">
-                <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
-
-                <div>
-                    <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
-                    <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
+            <!-- BRAND LOGO -->
+            <a href="index.html" class="sns-brand" aria-label="Shads N Shadow Home">
+                <div class="sns-brand-icon">
+                    <img src="assets/logo.png" alt="" width="27" height="27">
+                </div>
+                <div class="sns-brand-text">
+                    <span class="sns-brand-name">SHADS</span>
+                    <span class="sns-brand-sub">N SHADOW</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex flex-1 max-w-xl mx-4">
-                <div class="relative w-full">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-neutral-900 font-bold">
-                        <i class="fa-solid fa-search"></i>
-                    </span>
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="sns-desktop-nav" aria-label="Main navigation">
 
-                    <input
-                        type="text"
-                        placeholder="What can we help you find?"
-                        class="w-full bg-neutral-100 border border-transparent rounded-full py-2.5 pl-11 pr-4 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none focus:bg-white focus:border-neutral-300 transition-all"
-                    >
+                <!-- 1. HOME DROPDOWN -->
+                <div class="sns-nav-item sns-dropdown-hover">
+                    <a href="index.html" class="sns-nav-link">
+                        Home <i class="fa-solid fa-chevron-down text-[8px] ml-1.5"></i>
+                    </a>
+                    <div class="sns-mega-panel">
+                        <div class="sns-mega-container sns-mega-6col">
+                            
+                           <!-- Col 1: Architectural Shading -->
+<a href="collections.html?category=pergolas"
+   id="architecturalShadingLink"
+   class="sns-mega-feature-col">
+    <h4>ARCHITECTURAL SHADING</h4>
+    <div class="sns-mega-tall-img"><img src="assets/AWNINGS.png" alt="Architectural Shading"></div>
+    <span class="sns-mega-discover">Discover &rarr;</span>
+</a>    
+
+                            <!-- Col 2: Featured Thumbnail Cards -->
+                            <div class="sns-mega-stack-col">
+                                <h4>FEATURED</h4>
+                                <a href="collections.html?category=window-shades"
+                                   onclick="window.location.href='collections.html?category=window-shades'; return false;"
+                                   class="sns-mega-mini-card">
+                                    <img src="assets/Polycarbonate rolling shutters.png" alt="">
+                                    <span>Roller Blinds</span>
+                                </a>
+                                <a href="collections.html?category=curtains"
+                                   onclick="window.location.href='collections.html?category=curtains'; return false;"
+                                   class="sns-mega-mini-card">
+                                    <img src="assets/Curtains - Ripplefold Main & Sheer 02.jpg" alt="">
+                                    <span>Motorized Curtains</span>
+                                </a>
+                                <a href="collections.html?category=pergolas"
+                                   onclick="window.location.href='collections.html?category=pergolas'; return false;"
+                                   class="sns-mega-mini-card">
+                                    <img src="assets/BIOCLIMATIC PERGOLA 02.png" alt="">
+                                    <span>Bioclimatic Pergolas</span>
+                                </a>
+                            </div>
+
+                            <!-- Col 3: Window Shades & Interiors -->
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>WINDOW SHADES</h4>
+                                    <a href="collections.html?category=window-shades">Roller Blinds</a>
+                                    <a href="collections.html?category=window-shades">Tailored Roman Blinds</a>
+                                    <a href="collections.html?category=window-shades">Duette Honeycomb</a>
+                                    <a href="collections.html?category=window-shades">Skylight Shades</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIORS</h4>
+                                    <a href="collections.html?category=partitions">Glass Partitions</a>
+                                    <a href="collections.html?category=interiors">Office Cabinets</a>
+                                    <a href="collections.html?category=interiors">Ceilings</a>
+                                    <a href="collections.html?category=interiors">Wall Panels</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 4: Curtains & Fit-Outs -->
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>CURTAINS &amp; CABINETS</h4>
+                                    <a href="collections.html?category=curtains">Double-Height Curtains</a>
+                                    <a href="collections.html?category=curtains">Ripple Fold Sheers</a>
+                                    <a href="collections.html?category=curtains">Pinch Pleat Curtains</a>
+                                    <a href="collections.html?category=interiors">Shelfes &amp; Cabinets</a>
+                                    <a href="collections.html?category=partitions">Office Work Station</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIOR FIT-OUTS</h4>
+                                    <a href="collections.html?category=partitions">Acoustic Glass Partitions</a>
+                                    <a href="collections.html?category=interiors">Wall Paper Works</a>
+                                    <a href="collections.html?category=interiors">Wood Wall Panels</a>
+                                    <a href="collections.html?category=interiors">Carpet Flooring</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 5: Exterior Living & Wallpapers -->
+<div class="sns-mega-stack-col">
+    <h4>EXTERIOR LIVING</h4>
+    <a href="collections.html?category=partitions"
+       onclick="window.location.href='collections.html?category=partitions'; return false;"
+       class="sns-mega-mini-card">
+        <img src="assets/OFFICE WORK STATIONS.png" alt="">
+        <span>Office Work Stations</span>
+    </a>
+    <a href="collections.html?category=interiors"
+       onclick="window.location.href='collections.html?category=interiors'; return false;"
+       class="sns-mega-mini-card">
+        <img src="assets/WALL PAPER WORKS.png" alt="">
+        <span>Wall Wallpapers</span>
+    </a>
+</div>
+
+                            <!-- Col 6: Feature Image + Links Below -->
+<div class="sns-mega-feature-col">
+    <h4>CUSTOMIZED CRAFT</h4>
+    <a href="collections.html?category=interiors"
+       onclick="window.location.href='collections.html?category=interiors'; return false;"
+       class="sns-mega-med-img">
+        <img src="assets/Curtains - Ripplefold Main & Sheer 02.jpg" alt="Bespoke Craft">
+    </a>
+    <div class="sns-mega-group mt-3">
+        <a href="collections.html?category=interiors">Fabric Baffel Ceiling</a>
+        <a href="collections.html?category=interiors">Gypsm Ceiling</a>
+        <a href="contact.html">Trade &amp; Architects</a>
+    </div>
+    <div class="sns-mega-group">
+        <h4>SHOWROOM &amp; SUPPORT</h4>
+        <a href="about.html#faq">FAQs &amp; Warranty</a>
+        <a href="contact.html">Book Consultation</a>
+        <a href="collections.html">Featured Collections</a>
+    </div>
+</div>
+                        </div>
+                    </div>      
                 </div>
-            </div>
 
-            <div class="flex items-center space-x-6 shrink-0">
+                <!-- 2. COLLECTIONS -->
+                <div class="sns-nav-item">
+                    <a href="collections.html" class="sns-nav-link active" aria-current="page">
+                        Collections
+                    </a>
+                </div>
 
-                <div class="hidden lg:flex items-center space-x-2 text-xs font-semibold text-neutral-700 bg-neutral-100 py-1.5 px-3 rounded-full cursor-pointer hover:bg-neutral-200 transition-colors">
-                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-4 h-3 object-cover rounded-sm">
+                <!-- 3. ABOUT US -->
+                <div class="sns-nav-item sns-dropdown-hover">
+                    <a href="about.html" class="sns-nav-link">
+                        About Us <i class="fa-solid fa-chevron-down text-[8px] ml-1.5"></i>
+                    </a>
+                    <div class="sns-mega-panel">
+                        <div class="sns-mega-container sns-mega-6col">
+
+                            <!-- Col 1: About & Brand Values -->
+                            <div class="sns-mega-feature-col">
+                                <h4>OUR WORLD</h4>
+                                <a href="about.html" class="sns-mega-med-img mb-3">
+                                    <img src="assets/story.png" alt="About Shads N Shadow">
+                                </a>
+                                <div class="sns-mega-group">
+                                    <a href="about.html">Our Brand Story</a>
+                                    <a href="about.html">Milestones &amp; Growth</a>
+                                    <a href="about.html">Architectural Portfolio</a>
+                                    <a href="about.html">Iconic UAE Villas</a>
+                                </div>
+                                <h4 class="mt-4">BRAND VALUES</h4>
+                                <div class="sns-mega-group">
+                                    <a href="about.html">Precision &amp; Quality</a>
+                                    <a href="about.html">Sustainability &amp; Heat Control</a>
+                                    <a href="about.html">Somfy Smart Partnership</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 2: Design Philosophy -->
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>DESIGN PHILOSOPHY</h4>
+                                    <a href="about.html">Minimalist Aesthetics</a>
+                                    <a href="about.html">Thermal Efficiency</a>
+                                    <a href="about.html">Custom Color Matching</a>
+                                    <a href="about.html">Bespoke Stitching</a>
+                                    <a href="about.html">Acoustic Engineering</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 3: Showroom Experience (Tall Feature Image) -->
+                            <div class="sns-mega-feature-col">
+                                <h4>SHOWROOM EXPERIENCE</h4>
+                                <div class="sns-mega-tall-img">
+                                    <img src="assets/showroom.png" alt="Showroom Experience">
+                                </div>
+                                <div class="sns-mega-group mt-3">
+                                    <a href="contact.html">Book Swatch Visit</a>
+                                    <a href="index.html#how-it-works">Free Site Measurement</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 4: Featured Project Stories -->
+                            <div class="sns-mega-stack-col">
+                                <h4>PROJECT STORIES</h4>
+                                <a href="collections.html" class="sns-mega-mini-card">
+                                    <img src="assets/emirate.png" alt="Emirates Hills Villa">
+                                    <span>Emirates Hills Villa Shading</span>
+                                </a>
+                                <a href="collections.html" class="sns-mega-mini-card">
+                                    <img src="assets/penthouse.png" alt="Downtown Dubai Penthouse">
+                                    <span>Downtown Penthouse Curtains</span>
+                                </a>
+                                <a href="collections.html" class="sns-mega-mini-card">
+                                    <img src="assets/per.png" alt="Palm Jumeirah Pergola">
+                                    <span>Palm Jumeirah Bioclimatic Pergolas</span>
+                                </a>
+                            </div>
+
+                            <!-- Col 5: Client Guides -->
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4 class="text-xs font-bold mb-2">CLIENT GUIDES</h4>
+                                    <a href="collections.html" class="font-bold text-[#29231F]">Shading: Anita Lal Style</a>
+                                    <a href="collections.html">Choosing Motorized Tracks</a>
+                                    <a href="collections.html">Blockout vs Sunscreen Fabrics</a>
+                                    <a href="collections.html">Pergola Maintenance Guide</a>
+                                    <a href="contact.html">Hosting &amp; Interior Styling</a>
+                                    <a href="collections.html">Acoustic Partition Specs</a>
+                                    <a href="collections.html">Color Palettes for Modern Villas</a>
+                                </div>
+                            </div>
+
+                            <!-- Col 6: Featured Videos & Reels -->
+                            <div class="sns-mega-stack-col">
+                                <h4>FEATURED VIDEOS</h4>
+                                <a href="index.html" class="sns-mega-mini-card">
+                                    <img src="assets/precision.png" alt="Stitching Craft">
+                                    <span>Precision Stitching &amp; Fabric Craft</span>
+                                </a>
+                                <a href="index.html" class="sns-mega-mini-card">
+                                    <img src="assets/somfy.png" alt="Motorization Demo">
+                                    <span>Somfy Smart Motorization Demo</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <a href="index.html#how-it-works" class="sns-nav-link">How It Works</a>
+                <a href="contact.html" class="sns-nav-link">Contact</a>
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+            <div class="sns-header-actions">
+                <a href="#" class="sns-currency" aria-label="Currency: UAE Dirham">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="" width="19" height="14">
                     <span>AED</span>
-                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
-                </div>
-
-                <button aria-label="Account" class="text-neutral-800 hover:text-black transition-colors text-lg">
-                    <i class="fa-regular fa-user"></i>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 8px;"></i>
+                </a>
+                <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20want%20to%20book%20a%20free%20measurement."
+                   target="_blank" rel="noopener noreferrer" class="sns-quote-btn">
+                    Get Free Quote <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="sns-mobile-toggle" id="snsMobileToggle" type="button" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
-
-            </div>
-        </div>
-
-
-        <!-- EXISTING NAVIGATION -->
-        <div class="border-t border-neutral-100 hidden lg:block">
-
-            <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-center space-x-8 text-[11px] font-semibold tracking-wider uppercase text-neutral-700">
-
-
-                
-
-                <a href="index.html" class="hover:text-black transition-colors">Home</a>
-                <a href="about.html" class="hover:text-black transition-colors">Collection</a>
-                <a href="about.html" class="hover:text-black transition-colors">About Us</a>
-                <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
-
             </div>
         </div>
     </header>
 
-
-    <!-- =========================================================
-       MAIN CONTENT — ORGANIZED UNIFORM GRID + GSAP ANIMATIONS
-       ========================================================= -->
-    <main class="editorial-container">
-
-        <!-- IMMERSIVE EDITORIAL HERO -->
+    <!-- MAIN 2-COLUMN CATALOGUE LAYOUT -->
+    <div class="sns-col-layout">
         
+        <!-- LEFT FILTER SIDEBAR (Exact Good Earth Accordion & Checkbox Style) -->
+        <aside class="sns-filter-sidebar" aria-label="Filter Collections">
+            <div class="sns-filter-heading">FILTER BY</div>
 
+            <!-- Category Accordion Group -->
+            <div class="sns-acc-group is-open">
+                <button type="button" class="sns-acc-header" aria-expanded="true">
+                    <span>CATEGORY</span>
+                    <span class="sns-acc-symbol">&minus;</span>
+                </button>
+                <div class="sns-acc-panel">
+                    <div class="sns-subcat-item is-active" data-cat="all">
+                        <div class="sns-subcat-title">
+                            <span>ALL COLLECTIONS</span>
+                            <i class="fa-solid fa-chevron-up"></i>
+                        </div>
+                        <label class="sns-check-row">
+                            <input type="checkbox" checked data-filter="all">
+                            <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                            <span>View All</span>
+                        </label>
+                    </div>
 
-        <!-- CATEGORY DISCOVERY & ORGANIZED 3-COLUMN GALLERY -->
-        <section id="catalogue-section">
-            <div class="discovery-nav">
-                <div class="discovery-tabs" id="filter-group">
-                    <button type="button" class="discovery-btn active" data-filter="all" aria-pressed="true">All Collections</button>
-                    <button type="button" class="discovery-btn" data-filter="shades" aria-pressed="false">Shades &amp; Blinds</button>
-                    <button type="button" class="discovery-btn" data-filter="interiors" aria-pressed="false">Interiors</button>
-                    <button type="button" class="discovery-btn" data-filter="exteriors" aria-pressed="false">Exteriors</button>
+                    <div class="sns-subcat-item" data-cat="window-shades">
+                        <div class="sns-subcat-title">
+                            <span>WINDOW SHADES</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="sns-subcat-item" data-cat="curtains">
+                        <div class="sns-subcat-title">
+                            <span>CURTAINS &amp; DRAPERY</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="sns-subcat-item" data-cat="pergolas">
+                        <div class="sns-subcat-title">
+                            <span>PERGOLAS &amp; AWNINGS</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="sns-subcat-item" data-cat="partitions">
+                        <div class="sns-subcat-title">
+                            <span>OFFICE WORK STATIONS</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="sns-subcat-item" data-cat="interiors">
+                        <div class="sns-subcat-title">
+                            <span>CEILINGS &amp; WALLS</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
                 </div>
-                <div class="discovery-counter" id="product-counter" aria-live="polite">22 items</div>
             </div>
 
-            <!-- UNIFORM 3-COLUMN GRID (ALL 22 RECORDS PRESERVED) -->
-            <div class="editorial-gallery" id="collection-grid"></div>
+            <!-- Operation / Motorization Filter -->
+            <div class="sns-acc-group">
+                <button type="button" class="sns-acc-header" aria-expanded="false">
+                    <span>OPERATION</span>
+                    <span class="sns-acc-symbol">+</span>
+                </button>
+                <div class="sns-acc-panel" hidden>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-motor="somfy">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Somfy Motorized</span>
+                    </label>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-motor="manual">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Manual Chain / Cord</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Light Control Filter -->
+            <div class="sns-acc-group">
+                <button type="button" class="sns-acc-header" aria-expanded="false">
+                    <span>LIGHT CONTROL</span>
+                    <span class="sns-acc-symbol">+</span>
+                </button>
+                <div class="sns-acc-panel" hidden>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-light="blackout">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>100% Blackout</span>
+                    </label>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-light="sunscreen">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Solar Sunscreen</span>
+                    </label>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-light="sheer">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Sheer &amp; Daylight</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Space Application Filter -->
+            <div class="sns-acc-group">
+                <button type="button" class="sns-acc-header" aria-expanded="false">
+                    <span>APPLICATION</span>
+                    <span class="sns-acc-symbol">+</span>
+                </button>
+                <div class="sns-acc-panel" hidden>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-space="villa">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Villas &amp; Residences</span>
+                    </label>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-space="office">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Commercial &amp; Offices</span>
+                    </label>
+                    <label class="sns-check-row">
+                        <input type="checkbox" data-space="outdoor">
+                        <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
+                        <span>Terrace &amp; Outdoor</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT PRODUCT GRID CONTAINER -->
+        <section class="sns-col-main">
+            <div class="sns-results-count" id="snsResultsCount">22 products found</div>
+            
+            <div id="collectionsGrid" class="sns-products-grid">
+                <!-- 22 Architectural Cards Rendered Here -->
+            </div>
         </section>
 
+    </div>
 
-        <!-- FINAL EDITORIAL CALL TO ACTION -->
-        <section class="editorial-closing">
-            <span class="text-[10px] font-bold tracking-[0.25em] text-[#73634e] uppercase">LET'S COLLABORATE</span>
-            <h2>Your space deserves<br><em>something exceptional.</em></h2>
-            <p class="text-neutral-600 text-xs max-w-md mx-auto mb-6 font-light leading-relaxed">Have a distinctive project in mind? Connect with our architectural division and discover the right system for your space.</p>
-            <a href="contact.html" class="editorial-cta-btn">
-                Talk to our team <span>↗</span>
-            </a>
-        </section>
+    <!-- FOOTER -->
+    <footer id="sns-footer" class="sns-footer">
+        <div class="sns-footer-container">
+            <div class="sns-footer-col sns-footer-brand">
+                <a href="index.html" class="sns-footer-logo">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo">
+                    <div>
+                        <span class="sns-f-name">SHADS</span>
+                        <span class="sns-f-sub">N SHADOW</span>
+                    </div>
+                </a>
+                <p>Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.</p>
+            </div>
+            <div class="sns-footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Featured Collections</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="sns-footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="blinds-and-shades.html">Blinds &amp; Shades</a></li>
+                    <li><a href="collections.html">Curtains &amp; Drapes</a></li>
+                </ul>
+            </div>
+            <div class="sns-footer-col">
+                <h4>Direct Contact</h4>
+                <ul>
+                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="sns-footer-bottom">
+            <p>&copy; <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#top" class="sns-back-to-top">Back to top &uarr;</a>
+        </div>
+    </footer>
 
-    </main>
-
-
-    <!-- =========================================================
-       COLLECTION DATA, FILTERING & GSAP SCROLL ANIMATIONS
-       ========================================================= -->
+    <script src="script.js"></script>
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (window.gsap && window.ScrollTrigger) {
-            gsap.registerPlugin(ScrollTrigger);
-        }
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
+    </script>
 
-        const collectionGrid = document.getElementById("collection-grid");
-        const collectionsCount = document.getElementById("product-counter");
-        const filterButtons = document.querySelectorAll("[data-filter]");
 
-        // ALL 22 EXISTING COLLECTION RECORDS & SLUGS PRESERVED
-        const collectionProducts = [
-            // SHADES & BLINDS (6)
-            { name: "Roller Blinds", slug: "roller-blinds", category: "shades", description: "Shape the light. Set the mood with precision engineering.", image: "assets/ROLLER BLINDS 02.jfif" },
-            { name: "Curtains", slug: "curtains", category: "shades", description: "Soft textile layers with timeless architectural grace.", image: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
-            { name: "Roman Blinds", slug: "roman-blinds", category: "shades", description: "Classic crisp tailoring meeting modern minimalist styling.", image: "assets/Roman Blinds 02.png" },
-            { name: "Duette Blinds", slug: "duette-blinds", category: "shades", description: "Cellular innovation balancing thermal comfort and natural light.", image: "assets/HONEY COMB BLINDS.png" },
-            { name: "Skylight Shades", slug: "skylight-shades", category: "shades", description: "Effortless overhead glare control with smart automated systems.", image: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
-            { name: "Specialty Shades", slug: "specialty-shades", category: "shades", description: "Custom geometric solutions engineered for distinctive glass frames.", image: "assets/VENETIAN BLINDS WOOD 01.png" },
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const SNS_PRODUCTS = [
+            // --- 1. WINDOW SHADES ---
+            { slug: "roller-blinds", title: "Architectural Solar Roller Blinds", cat: "window-shades", motor: "somfy", light: "sunscreen", space: "villa", img: "assets/ROLLER BLINDS.jfif" },
+            { slug: "duette-honeycomb", title: "Duette Thermal Honeycomb Shades", cat: "window-shades", motor: "somfy", light: "blackout", space: "villa", img: "assets/HONEY COMB BLINDS.png" },
+            { slug: "venetian-wood-blinds", title: "Basswood Venetian Timber Blinds", cat: "window-shades", motor: "manual", light: "sunscreen", space: "office", img: "assets/VENETIAN BLINDS WOOD 01.png" },
+            { slug: "skylight-shades-standard", title: "Engineered Glass Atrium Skylight Shades", cat: "window-shades", motor: "somfy", light: "sunscreen", space: "villa", img: "assets/SKYLIGHT SHADES.png" },
 
-            // INTERIORS (8)
-            { name: "Glass Partitions", slug: "glass-partitions", category: "interiors", description: "Open spatial flow perfectly balanced with acoustic division.", image: "assets/GLASS PARTITIONS.png" },
-            { name: "Office Cabinets", slug: "office-cabinets", category: "interiors", description: "Architectural storage built with considered luxury finishes.", image: "assets/OFFICE WORK STATIONS.png" },
-            { name: "Ceilings", slug: "ceilings", category: "interiors", description: "Immaculate architectural overhead concealment and styling.", image: "assets/FABRIC CEILING PODS 01.png" },
-            { name: "Wall Panels", slug: "wall-panels", category: "interiors", description: "Introduce profound depth, timber warmth, and tactile character.", image: "assets/Vertical Wood WALL PANELS.png" },
-            { name: "Wood Works", slug: "wood-works", category: "interiors", description: "Hand-finished natural timber detailing throughout the interior.", image: "assets/WOOD FLOORING.png" },
-            { name: "Flooring Works", slug: "flooring-works", category: "interiors", description: "Solid architectural foundations designed for barefoot luxury.", image: "assets/TILE FLOORING.png" },
-            { name: "Painting Works", slug: "painting-works", category: "interiors", description: "Muted mineral tones and flawless architectural wall finishes.", image: "assets/WALL PAPER WORKS.png" },
-            { name: "Polycarbonate Shutters", slug: "polycarbonate-shutters", category: "interiors", description: "Sleek functional security with high light transmission.", image: "assets/Polycarbonate rolling shutters.png" },
+            // --- 2. CURTAINS & DRAPERY ---
+            { slug: "motorized-curtains", title: "Somfy Motorized Ripplefold Curtains", cat: "curtains", motor: "somfy", light: "blackout", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg" },
+            { slug: "ripple-fold-sheers", title: "Belgian Linen Ripple Fold Sheers", cat: "curtains", motor: "manual", light: "sheer", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
+            { slug: "pinch-pleat-curtains", title: "Triple Pinch-Pleat Blackout Drapes", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/pinchpleat01.jpg" },
+            { slug: "roman-blinds-02", title: "Bespoke Tailored Roman Shades", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/Roman Blinds 02.png" },
+            { slug: "superior-roman-blinds", title: "Superior Architectural Roman Blinds", cat: "curtains", motor: "somfy", light: "sheer", space: "villa", img: "assets/Skylights - Superior Roman Shades.png" },
 
-            // EXTERIORS (7)
-            { name: "Retractable Pergola", slug: "retractable-pergola", category: "exteriors", description: "Dynamic outdoor shading systems adapting instantly to the sun.", image: "assets/RETRACTABLE SHADE.png" },
-            { name: "Bioclimatic Pergola", slug: "bioclimatic-pergola", category: "exteriors", description: "Adjustable louvers harmonizing breeze, shade, and architecture.", image: "assets/BIOCLIMATIC PERGOLA 02.png" },
-            { name: "Fixed Pergola", slug: "fixed-pergola", category: "exteriors", description: "Permanent architectural outdoor statement structures.", image: "assets/PERGOLA FIXED.png" },
-            { name: "Special Fabric Shades", slug: "special-fabric-shades", category: "exteriors", description: "High-durability tensile canopies engineered for extreme climates.", image: "assets/Roman Shades.png" },
-            { name: "Outdoor Sail Shades", slug: "outdoor-sail-shades", category: "exteriors", description: "Sculptural architectural canopies for open landscape zones.", image: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
-            { name: "Car Park Shades", slug: "car-park-shades", category: "exteriors", description: "Heavy-duty aesthetic protection built for luxury fleets.", image: "assets/SAIL SHADE.png" },
-            { name: "Mashrabiya", slug: "mashrabiya", category: "exteriors", description: "Intricate geometric screens diffusing sunlight with heritage flair.", image: "assets/MASHREBIYA CEILING AND WALL.png" }
+            // --- 3. PERGOLAS & AWNINGS ---
+            { slug: "bioclimatic-pergolas", title: "Bioclimatic Louvered Aluminium Pergola", cat: "pergolas", motor: "somfy", light: "blackout", space: "outdoor", img: "assets/BIOCLIMATIC PERGOLA 02.png" },
+            { slug: "fixed-pergola", title: "Architectural Fixed Timber-Finish Pergola", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/PERGOLA FIXED.png" },
+            { slug: "retractable-awnings", title: "Full-Cassette Motorized Folding Awning", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/AWNINGS.png" },
+            { slug: "outdoor-fabric-elements", title: "Permanent Tensile Sail & Fabric Shade", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
+            { slug: "specialized-shade-01", title: "Engineered Architectural Shade Element", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS.jfif" },
+            { slug: "specialized-shade-02", title: "Advanced Tensile Canopy Element", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS 02.png" },
+            { slug: "retractable-shade-sys", title: "Motorized Retractable Exterior Shade", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SHADE.png" },
+            { slug: "retractable-skylight", title: "Automated Retractable Skylight Canopy", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
+            { slug: "sail-shade-canopy", title: "Modern Architectural Sail Shade", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/SAIL SHADE.png" },
+
+            // --- 4. GLASS PARTITIONS ---
+            { slug: "acoustic-glass-partitions", title: "Slimline Acoustic Double-Glazed Partition", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/GLASS PARTITIONS 03.jfif" },
+            { slug: "office-work-stations", title: "Modular Acoustic Office Workstations", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/OFFICE WORK STATIONS.png" },
+
+            // --- 5. CEILINGS, WALLS & FLOORING (Interiors) ---
+            { slug: "carpet-flooring", title: "Bespoke Commercial Acoustic Carpeting", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/CARPET FLOORING.jfif" },
+            { slug: "tile-flooring", title: "Premium Stone-Finish Interior Tile Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/TILE FLOORING.png" },
+            { slug: "wood-flooring", title: "Engineered European Oak Wood Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WOOD FLOORING.png" },
+            { slug: "ceiling-works", title: "Architectural Designer Ceiling Systems", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/CEILING WORKS.jfif" },
+            { slug: "fabric-baffle-ceiling", title: "Acoustic Fabric Baffle Ceiling System", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/FABRIC BAFELL CEILING..jfif" },
+            { slug: "fabric-ceiling-pods-01", title: "Suspended Acoustic Fabric Ceiling Pods", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/FABRIC CEILING PODS 01.png" },
+            { slug: "fabric-ceiling-pods-02", title: "Curved Architectural Fabric Cloud Pods", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/FABRIC CEILING PODS 02.jfif" },
+            { slug: "vertical-fabric-panels", title: "Acoustic Vertical Fabric Wall Panels", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/FABRIC WALL PANELS VERTICAL ELEMENTS..jfif" },
+            { slug: "gypsum-ceiling-works", title: "Custom Sculptural Gypsum Ceiling Works", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/GYPSM CEILING.jfif" },
+            { slug: "mashrabiya-lattice", title: "Mashrabiya Laser-Cut Ceiling & Wall Screen", cat: "interiors", motor: "manual", light: "sunscreen", space: "villa", img: "assets/MASHREBIYA CEILING AND WALL.png" },
+            { slug: "shelves-and-cabinets", title: "Bespoke Architectural Joinery & Cabinets", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/SHELFES AND CABINATES.jfif" },
+            { slug: "wall-wallpapers", title: "Textured Vinyl & Silk Wall Coverings", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WALL PAPER WORKS.png" },
+            { slug: "rolling-shutters", title: "Polycarbonate Security Rolling Shutters", cat: "interiors", motor: "somfy", light: "sheer", space: "office", img: "assets/Polycarbonate rolling shutters.png" }
         ];
 
-        // Hero Entrance & Parallax
-        if (window.gsap && !reduceMotion) {
-            const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-            heroTl.from(".hero-headline", { y: 36, opacity: 0, duration: 1, delay: 0.15 })
-                  .from(".hero-headline + p", { y: 22, opacity: 0, duration: 0.85 }, "-=0.7")
-                  .from(".hero-scroll-indicator", { opacity: 0, duration: 0.7 }, "-=0.5")
-                  .from(".hero-visual-frame", { scale: 0.96, opacity: 0, duration: 1.1 }, "-=0.9");
+        const grid = document.getElementById("collectionsGrid");
+        const countEl = document.getElementById("snsResultsCount");
+        const sortSelect = document.getElementById("snsSortSelect");
+        const subcatItems = document.querySelectorAll(".sns-subcat-item");
+        const accHeaders = document.querySelectorAll(".sns-acc-header");
 
-            gsap.to(".hero-parallax-img", {
-                yPercent: 14,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: ".editorial-hero-v2",
-                    start: "top top",
-                    end: "bottom top",
-                    scrub: true
-                }
-            });
-        }
+        let activeCategory = "all";
 
-        let cardAnimation = null;
+        const categoryLabels = {
+            "all": "All Collections",
+            "window-shades": "Window Shades",
+            "curtains": "Curtains & Drapery",
+            "pergolas": "Pergolas & Awnings",
+            "partitions": "Office Work Stations",
+            "interiors": "Ceilings & Walls"
+        };
 
-        function renderCollections(filter = "all", animate = true) {
-            if (cardAnimation) {
-                cardAnimation.kill();
-                cardAnimation = null;
-            }
+        function renderProducts(list) {
+            if (!grid) return;
+            countEl.textContent = `${list.length} products found`;
 
-            const filteredProducts = filter === "all"
-                ? collectionProducts
-                : collectionProducts.filter(p => p.category === filter);
-
-            if (filteredProducts.length === 0) {
-                collectionGrid.innerHTML = `
-                    <div class="col-span-3 py-24 text-center font-serif text-3xl text-neutral-400">
-                        No collections found in this category.
+            grid.innerHTML = list.map(p => `
+                <article class="sns-prod-card">
+                    <div class="sns-prod-media">
+                        <a href="product-detail.html?product=${p.slug}" aria-label="${p.title}">
+                            <img src="${p.img}" alt="${p.title}" loading="lazy" class="sns-card-img">
+                        </a>
+                        <button type="button" class="sns-prod-wish" aria-label="Save to wishlist" onclick="this.classList.toggle('is-saved')">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        
+                        <!-- Permanent Swatches with Click Animation -->
+                        <div class="sns-color-swatches">
+                            <span class="sns-swatch-dot active-swatch" style="background-color: #B96749;" title="Burnt Copper" onclick="triggerSwatch(this)"></span>
+                            <span class="sns-swatch-dot" style="background-color: #D5B77D;" title="Champagne Gold" onclick="triggerSwatch(this)"></span>
+                            <span class="sns-swatch-dot" style="background-color: #E4D8C9;" title="Warm Linen" onclick="triggerSwatch(this)"></span>
+                            <span class="sns-swatch-dot" style="background-color: #29231F;" title="Charcoal Espresso" onclick="triggerSwatch(this)"></span>
+                        </div>
                     </div>
-                `;
-                collectionsCount.textContent = "0 items";
-                return;
-            }
-
-            collectionGrid.innerHTML = filteredProducts.map((product) => {
-                const categoryLabel = {
-                    shades: "SHADES & BLINDS",
-                    interiors: "INTERIORS",
-                    exteriors: "EXTERIORS"
-                }[product.category];
-
-                const originalNumber = collectionProducts.indexOf(product) + 1;
-                const number = String(originalNumber).padStart(2, "0");
-
-                return `
-                    <a
-                        class="editorial-col-card"
-                        href="product-template.html?product=${product.slug}"
-                        aria-label="Explore ${product.name}"
-                    >
-                        <div class="col-card-image-box">
-                            <img
-                                src="${product.image}"
-                                alt="${product.name}"
-                                loading="lazy"
-                            >
-                            <span class="col-card-badge">
-                                ${number} / ${categoryLabel}
-                            </span>
-                            <span class="col-card-arrow">
-                                ↗
-                            </span>
-                        </div>
-                        <div class="col-card-info">
-                            <div>
-                                <h3>${product.name}</h3>
-                                <p>${product.description}</p>
-                            </div>
-                            <span class="col-card-num">
-                                ${number}
-                            </span>
-                        </div>
-                    </a>
-                `;
-            }).join("");
-
-            collectionsCount.textContent = `${filteredProducts.length} items`;
-
-            if (window.gsap && !reduceMotion && animate) {
-                ScrollTrigger.refresh();
-                cardAnimation = gsap.from(".editorial-col-card", {
-                    y: 35,
-                    opacity: 0,
-                    duration: 0.75,
-                    stagger: 0.06,
-                    ease: "power2.out",
-                    clearProps: "transform,opacity"
-                });
-            }
+                    <div class="sns-prod-info">
+                        <a href="product-detail.html?product=${p.slug}" class="sns-prod-title">${p.title}</a>
+                        <div class="sns-prod-sub">Custom Measured &bull; Somfy Compatible</div>
+                    </div>
+                </article>
+            `).join("");
         }
 
-        function setActiveFilter(filter) {
-            filterButtons.forEach(button => {
-                const isActive = button.dataset.filter === filter;
-                button.classList.toggle("active", isActive);
-                button.setAttribute("aria-pressed", isActive ? "true" : "false");
+        // Click Handler for Swatch Selection & Pulse Animation
+        window.triggerSwatch = function(dotElement) {
+            const container = dotElement.closest('.sns-color-swatches');
+            container.querySelectorAll('.sns-swatch-dot').forEach(dot => {
+                dot.classList.remove('active-swatch');
             });
-            renderCollections(filter, true);
+            dotElement.classList.add('active-swatch', 'pulsing');
+            setTimeout(() => {
+                dotElement.classList.remove('pulsing');
+            }, 400);
+        };
+
+        function applyFilters() {
+            let filtered = activeCategory === "all"
+                ? [...SNS_PRODUCTS]
+                : SNS_PRODUCTS.filter(p => p.cat === activeCategory);
+
+            if (sortSelect && sortSelect.value === "name") {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            }
+            renderProducts(filtered);
         }
 
-        filterButtons.forEach(button => {
-            button.addEventListener("click", function () {
-                setActiveFilter(this.dataset.filter);
+        // Check URL parameters on page load
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramCategory = urlParams.get("category");
+
+        if (paramCategory && categoryLabels[paramCategory]) {
+            activeCategory = paramCategory;
+
+            subcatItems.forEach(item => {
+                item.classList.toggle("is-active", item.dataset.cat === paramCategory);
+            });
+
+            const viewAllCheck = document.querySelector('input[data-filter="all"]');
+            if (viewAllCheck) {
+                viewAllCheck.checked = (paramCategory === "all");
+            }
+
+            const breadcrumbCurrent = document.querySelector(".sns-col-breadcrumb .current");
+            if (breadcrumbCurrent) {
+                breadcrumbCurrent.textContent = categoryLabels[paramCategory];
+            }
+        }
+
+        // Sidebar click event listeners
+        subcatItems.forEach(item => {
+            item.addEventListener("click", () => {
+                subcatItems.forEach(i => i.classList.remove("is-active"));
+                item.classList.add("is-active");
+                activeCategory = item.dataset.cat || "all";
+
+                const viewAllCheck = document.querySelector('input[data-filter="all"]');
+                if (viewAllCheck) {
+                    viewAllCheck.checked = (activeCategory === "all");
+                }
+
+                const breadcrumbCurrent = document.querySelector(".sns-col-breadcrumb .current");
+                if (breadcrumbCurrent && categoryLabels[activeCategory]) {
+                    breadcrumbCurrent.textContent = categoryLabels[activeCategory];
+                }
+
+                applyFilters();
             });
         });
 
-        // Initial Render
-        renderCollections("all", true);
-
-        // Closing CTA Animation
-        if (window.gsap && !reduceMotion) {
-            gsap.from(".editorial-closing > *", {
-                scrollTrigger: {
-                    trigger: ".editorial-closing",
-                    start: "top 82%",
-                    once: true
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.9,
-                stagger: 0.14,
-                ease: "power2.out"
+        accHeaders.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const expanded = btn.getAttribute("aria-expanded") === "true";
+                const panel = btn.nextElementSibling;
+                const symbol = btn.querySelector(".sns-acc-symbol");
+                btn.setAttribute("aria-expanded", String(!expanded));
+                if (panel) panel.hidden = expanded;
+                if (symbol) symbol.textContent = expanded ? "+" : "−";
             });
+        });
+
+        if (sortSelect) {
+            sortSelect.addEventListener("change", applyFilters);
         }
+
+        // Initial render based on URL parameter or default all
+        applyFilters();
     });
     </script>
-
-
-    <!-- EXISTING FOOTER (PRESERVED) -->
-    <footer id="sns-footer">
-
-        <!-- Service highlights -->
-        <div class="sns-footer-benefits">
-
-            <div class="sns-benefit">
-                <span class="sns-benefit-icon">◇</span>
-                <h3>Thoughtful Design</h3>
-                <p>Beautiful window solutions for modern living</p>
-            </div>
-
-            <div class="sns-benefit">
-                <span class="sns-benefit-icon">⌂</span>
-                <h3>Quality Craftsmanship</h3>
-                <p>Carefully selected materials and refined finishes</p>
-            </div>
-
-            <div class="sns-benefit">
-                <span class="sns-benefit-icon">♡</span>
-                <h3>Personalised Service</h3>
-                <p>Helping you find the right style for your space</p>
-            </div>
-
-            <div class="sns-benefit">
-                <span class="sns-benefit-icon">✧</span>
-                <h3>Made for Your Space</h3>
-                <p>Window treatments designed around your needs</p>
-            </div>
-
-        </div>
-
-
-        <!-- Main footer columns -->
-        <div class="sns-footer-main">
-
-            <div class="sns-footer-brand">
-                <a href="#home" class="sns-footer-logo">SHADS <span>N</span> SHADOW</a>
-
-                <p>
-                    Thoughtfully designed window treatments that bring
-                    comfort, character, and understated luxury to every space.
-                </p>
-            </div>
-
-            <div class="sns-footer-column">
-                <h4>Explore</h4>
-                <a href="#home">Home</a>
-                <a href="collections.html">Our Collections</a>
-                <a href="#tiktok-inspiration">Inspiration</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-
-            <div class="sns-footer-column">
-                <h4>Our Collections</h4>
-                <a href="collections.html">Curtains</a>
-                <a href="collections.html">Window Shades</a>
-                <a href="collections.html">Motorised Blinds</a>
-                <a href="collections.html">Home Décor</a>
-            </div>
-
-            <div class="sns-footer-newsletter">
-                <h4>Stay Inspired</h4>
-
-                <p>
-                    Discover new collections, design ideas, and inspiration
-                    for your home.
-                </p>
-
-                <form class="sns-newsletter-form" id="sns-newsletter-form">
-
-                    <label class="sns-sr-only" for="sns-newsletter-email">
-                        Your email address
-                    </label>
-
-                    <input
-                        type="email"
-                        id="sns-newsletter-email"
-                        placeholder="Your email address"
-                        required
-                    >
-
-                    <button type="submit" aria-label="Subscribe">→</button>
-
-                </form>
-
-                <p class="sns-newsletter-message" id="sns-newsletter-message" aria-live="polite"></p>
-            </div>
-
-        </div>
-
-
-        <!-- Bottom bar -->
-        <div class="sns-footer-bottom">
-
-            <p>
-                © <span id="sns-footer-year"></span> Shads N Shadow. All rights reserved.
-            </p>
-
-            <div class="sns-footer-legal">
-                <a href="#privacy-policy">Privacy Policy</a>
-                <a href="#terms">Terms &amp; Conditions</a>
-            </div>
-
-            <a href="#collections-home" class="sns-back-top">Back to top ↑</a>
-
-        </div>
-
-    </footer>
-
-
-    <!-- FOOTER YEAR SCRIPT -->
     <script>
-        const footerYear = document.getElementById("sns-footer-year");
-        if (footerYear) {
-            footerYear.textContent = new Date().getFullYear();
-        }
-    </script>
+document.addEventListener("DOMContentLoaded", () => {
+    const shadingLink = document.getElementById("architecturalShadingLink");
+    if (shadingLink) {
+        shadingLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = "collections.html?category=pergolas";
+        });
+    }
+});
 
+// Interactive Swatch Click Handler with Ripple Pulse
+        window.triggerSwatch = function(dotElement, defaultImg) {
+            // Remove active class from sibling swatches in the same card
+            const container = dotElement.closest('.sns-color-swatches');
+            container.querySelectorAll('.sns-swatch-dot').forEach(dot => {
+                dot.classList.remove('active-swatch');
+            });
+            
+            // Activate clicked swatch and trigger pulse animation
+            dotElement.classList.add('active-swatch', 'pulsing');
+            setTimeout(() => {
+                dotElement.classList.remove('pulsing');
+            }, 600);
+        };
+</script>  
+<style>
+/* Luxury Vibe Coder Click Effect */
+.sns-luxury-ring {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #D5B77D; /* Champagne Gold */
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: luxuryRingExpand 0.7s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.sns-luxury-ring.secondary {
+    border-color: #B96749; /* Burnt Copper */
+    animation-delay: 0.08s;
+    width: 15px;
+    height: 15px;
+}
+
+.sns-luxury-sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #D5B77D;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: sparkleFly 0.6s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 6px rgba(213, 183, 125, 0.8);
+}
+
+@keyframes luxuryRingExpand {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(213, 183, 125, 0.5);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3.5);
+        opacity: 0;
+        box-shadow: 0 0 25px 12px rgba(185, 103, 73, 0);
+    }
+}
+
+@keyframes sparkleFly {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+        opacity: 0;
+    }
+}
+</style>
+
+<script>
+document.addEventListener("click", (e) => {
+    // 1. Primary Expanding Ring
+    const ring1 = document.createElement("div");
+    ring1.className = "sns-luxury-ring";
+    ring1.style.left = `${e.clientX}px`;
+    ring1.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring1);
+
+    // 2. Secondary Copper Ring
+    const ring2 = document.createElement("div");
+    ring2.className = "sns-luxury-ring secondary";
+    ring2.style.left = `${e.clientX}px`;
+    ring2.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring2);
+
+    // 3. Radiating Micro-Sparkles (6 particles)
+    for (let i = 0; i < 6; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sns-luxury-sparkle";
+        sparkle.style.left = `${e.clientX}px`;
+        sparkle.style.top = `${e.clientY}px`;
+
+        // Calculate random radial direction
+        const angle = (i * 60) + (Math.random() * 20 - 10);
+        const distance = 40 + Math.random() * 30;
+        const dx = Math.cos((angle * Math.PI) / 180) * distance + "px";
+        const dy = Math.sin((angle * Math.PI) / 180) * distance + "px";
+
+        sparkle.style.setProperty("--dx", dx);
+        sparkle.style.setProperty("--dy", dy);
+
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 600);
+    }
+
+    // Clean up rings after animation
+    setTimeout(() => {
+        ring1.remove();
+        ring2.remove();
+    }, 700);
+});
+</script>        
 </body>
 </html>

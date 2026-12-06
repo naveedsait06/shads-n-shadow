@@ -3,18 +3,523 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Shads N Shadow</title>
+    <title>About Us | Shads N Shadow UAE</title>
+
+    <!-- Anti-FOUC Critical First-Paint Shield -->
+    <style>
+        .sns-mega-panel, .sns-currency-menu { display: none; }
+        html.sns-loading body { opacity: 0; }
+        body { opacity: 1; transition: opacity 0.25s ease-out; }
+    </style>
+    <script>
+        document.documentElement.classList.add('sns-loading');
+        window.addEventListener('DOMContentLoaded', function () {
+            requestAnimationFrame(function () {
+                document.documentElement.classList.remove('sns-loading');
+            });
+        });
+        setTimeout(function () {
+            document.documentElement.classList.remove('sns-loading');
+        }, 600);
+    </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-<!-- PASTE THESE NEW FONT LINES -->
+
+    <!-- Signature Typography: Cormorant Garamond + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
     <style>
-        /* Professional natural fade-up utility for scroll reveals */
+        :root {
+            --sns-espresso: #29231F;
+            --sns-dark: #211f1c;
+            --sns-ivory: #F5EFE6;
+            --sns-cream: #fffdf9;
+            --sns-copper: #B96749;
+            --sns-champagne: #D5B77D;
+            --sns-sand: #E4D8C9;
+            --sns-muted: #5C554C;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: var(--sns-espresso);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #B96749;
+            color: #F5EFE6;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            width: 100%;
+            padding: 11px 0;
+            border-bottom: 1px solid #D5B77D;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            gap: 60px;
+            will-change: transform;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-track span {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .announcement-bar:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Header & Mega Menu Styles */
+        .sns-header {
+            position: relative;
+            z-index: 1000;
+            background: rgba(245, 239, 230, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(41, 35, 31, 0.10);
+            transition: box-shadow 0.35s ease;
+        }
+
+        .sns-header.scrolled {
+            box-shadow: 0 8px 30px rgba(41, 35, 31, 0.08);
+        }
+
+        .sns-header-inner {
+            max-width: 1500px;
+            height: 88px;
+            padding: 0 5%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            position: relative;
+        }
+
+        .sns-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .sns-brand-icon {
+            width: 47px;
+            height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid rgba(213, 183, 125, 0.65);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .sns-brand-icon img {
+            width: 27px;
+            height: 27px;
+            object-fit: contain;
+        }
+
+        .sns-brand:hover .sns-brand-icon {
+            border-color: var(--sns-copper);
+            transform: rotate(-8deg);
+        }
+
+        .sns-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .sns-brand-name {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 31px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            color: var(--sns-espresso);
+            line-height: 0.95;
+        }
+
+        .sns-brand-sub {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            color: var(--sns-copper);
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .sns-desktop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2.3vw, 36px);
+            flex: 1;
+            height: 100%;
+        }
+
+        .sns-nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .sns-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--sns-espresso);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .sns-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--sns-copper);
+            transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .sns-nav-link:hover,
+        .sns-nav-link.active,
+        .sns-nav-item:hover .sns-nav-link {
+            color: var(--sns-copper);
+        }
+
+        .sns-nav-link:hover::after,
+        .sns-nav-link.active::after,
+        .sns-nav-item:hover .sns-nav-link::after {
+            width: 100%;
+        }
+
+        .sns-mega-panel {
+            position: fixed;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            top: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid var(--sns-sand);
+            border-bottom: 1px solid var(--sns-sand);
+            box-shadow: 0 24px 48px rgba(41, 35, 31, 0.09);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
+            z-index: 999;
+        }
+
+        .sns-nav-item:hover .sns-mega-panel {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .sns-mega-container {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 36px 5% 42px;
+        }
+
+        .sns-mega-6col {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr 1.15fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .sns-mega-5col {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1.1fr 1.1fr 1.1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .sns-mega-container h4 {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            margin: 0 0 14px;
+        }
+
+        .sns-mega-feature-col, .sns-mega-visual-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-espresso);
+        }
+
+        .sns-mega-tall-img {
+            width: 100%;
+            height: 265px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-med-img {
+            display: block;
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-portrait {
+            width: 100%;
+            height: 235px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-tall-img img, .sns-mega-med-img img, .sns-mega-mini-card img, .sns-mega-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.3, 1);
+        }
+
+        .sns-mega-feature-col:hover img, .sns-mega-mini-card:hover img, .sns-mega-visual-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .sns-mega-discover, .sns-mega-visual-card span {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--sns-muted);
+            transition: color 0.2s ease;
+        }
+
+        .sns-mega-feature-col:hover .sns-mega-discover, .sns-mega-visual-card:hover span {
+            color: var(--sns-copper);
+        }
+
+        .sns-mega-stack-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sns-mega-mini-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-decoration: none;
+            color: #4A443D;
+            font-size: 11.5px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .sns-mega-mini-card img {
+            width: 100%;
+            height: 76px;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-mini-card:hover { color: var(--sns-copper); }
+
+        .sns-mega-links-col {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .sns-mega-group { display: flex; flex-direction: column; }
+
+        .sns-mega-group a {
+            font-size: 12px;
+            color: var(--sns-muted);
+            text-decoration: none;
+            padding: 4.5px 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .sns-mega-group a:hover {
+            color: var(--sns-copper);
+            transform: translateX(3px);
+        }
+
+        .sns-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            flex-shrink: 0;
+        }
+
+        .sns-currency {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--sns-espresso);
+            text-decoration: none;
+        }
+
+        .sns-quote-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            background: var(--sns-copper);
+            color: #FFFFFF;
+            padding: 14px 21px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--sns-copper);
+            border-radius: 3px;
+            transition: all 0.35s ease;
+            white-space: nowrap;
+        }
+
+        .sns-quote-btn:hover {
+            background: var(--sns-espresso);
+            border-color: var(--sns-espresso);
+            transform: translateY(-2px);
+        }
+
+        .sns-mobile-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--sns-sand);
+            color: var(--sns-espresso);
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1050px) {
+            .sns-desktop-nav { display: none; }
+            .sns-mobile-toggle { display: inline-flex; }
+        }
+
+        /* === GOOD EARTH STYLE MINIMALIST SUB-HEADER === */
+        .sns-sub-header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--sns-sand);
+            padding: 16px 5%;
+            position: relative;
+            z-index: 40;
+        }
+
+        .sns-sub-header-inner {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .sns-sub-header-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            justify-self: start;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            transition: color 0.3s ease;
+        }
+
+        .sns-sub-header-left:hover {
+            color: var(--sns-copper);
+        }
+
+        .sns-sub-header-center {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-self: center;
+            text-decoration: none;
+            gap: 4px;
+        }
+
+        .sns-sub-header-center img {
+            height: 28px;
+            width: 28px;
+            object-fit: contain;
+        }
+
+        .sns-sub-header-wordmark {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--sns-copper);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .sns-sub-header-right {
+            justify-self: end;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .sns-sub-header-right:hover {
+            color: var(--sns-copper);
+        }
+
+        /* Scroll Reveal Utility */
         .fade-in-section {
             opacity: 0;
             transform: translateY(30px);
@@ -25,881 +530,210 @@
             opacity: 1;
             transform: translateY(0);
         }
-        /* === ARCHITECTURAL PROCESS STAGE (SHADS N SHADOW SIGNATURE) === */
-.sns-process-rail {
-    position: relative;
-}
 
-/* Continuous architectural drafting line behind cards on desktop */
-@media (min-width: 1024px) {
-    .sns-drafting-track {
-        position: absolute;
-        top: 26px;
-        left: 2rem;
-        right: 2rem;
-        height: 1px;
-        background: #e5e5e5;
-        z-index: 0;
-        overflow: hidden;
-    }
-    .sns-drafting-beam {
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent 0%, #171717 30%, #d97706 70%, #171717 100%);
-        transform: translateX(-100%);
-        transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .sns-process-section.is-visible .sns-drafting-beam {
-        transform: translateX(0%);
-    }
-}
-
-/* Step Node Marker on the Drafting Line */
-.sns-step-node {
-    width: 12px;
-    height: 12px;
-    border-radius: 9999px;
-    background: #ffffff;
-    border: 1.5px solid #a3a3a3;
-    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    position: relative;
-    z-index: 2;
-}
-.sns-step-card:hover .sns-step-node,
-.sns-step-card.is-active .sns-step-node {
-    border-color: #171717;
-    background: #171717;
-    box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.14);
-}
-
-/* Architectural Card + Louvered Light Reveal */
-.sns-step-card {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid rgba(229, 229, 229, 0.9);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.4s ease;
-    overflow: hidden;
-}
-
-/* Soft diagonal sunlight wash that glides across on hover */
-.sns-step-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        125deg,
-        rgba(251, 191, 36, 0.07) 0%,
-        rgba(255, 255, 255, 0) 45%,
-        rgba(23, 23, 23, 0.02) 100%
-    );
-    opacity: 0;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
-}
-
-.sns-step-card:hover {
-    transform: translateY(-6px);
-    border-color: #d4d4d4;
-    box-shadow: 0 22px 45px -15px rgba(23, 23, 23, 0.09);
-}
-.sns-step-card:hover::before {
-    opacity: 1;
-}
-
-/* Staggered Shade-Draw Entrance */
-.sns-step-reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sns-process-section.is-visible .sns-step-reveal {
-    opacity: 1;
-    transform: translateY(0);
-}
-.sns-process-section.is-visible .sns-step-reveal:nth-child(1) { transition-delay: 0.1s; }
-.sns-process-section.is-visible .sns-step-reveal:nth-child(2) { transition-delay: 0.25s; }
-.sns-process-section.is-visible .sns-step-reveal:nth-child(3) { transition-delay: 0.4s; }
-.sns-process-section.is-visible .sns-step-reveal:nth-child(4) { transition-delay: 0.55s; }
-
-/* === BESPOKE ARCHITECTURAL MICRO-BLUEPRINT ANIMATIONS === */
-.sns-blueprint-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: #fafafa;
-    border: 1px solid #efefef;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.4s ease, border-color 0.4s ease;
-}
-.sns-step-card:hover .sns-blueprint-box {
-    background: #fffbeb;
-    border-color: #fde68a;
-}
-
-/* Step 1: Swatch Fanning */
-.bp-swatch-2, .bp-swatch-3 {
-    transform-origin: 8px 22px;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sns-step-card:hover .bp-swatch-2 { transform: rotate(14deg); }
-.sns-step-card:hover .bp-swatch-3 { transform: rotate(28deg); }
-
-/* Step 2: Laser Scan Line */
-.bp-laser-line {
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sns-step-card:hover .bp-laser-line {
-    transform: translateY(10px);
-}
-
-/* Step 3: Louvered Blades Tilting */
-.bp-blade {
-    transform-origin: center;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sns-step-card:hover .bp-blade-1 { transform: scaleY(0.45); }
-.sns-step-card:hover .bp-blade-2 { transform: scaleY(0.45); transition-delay: 0.06s; }
-.sns-step-card:hover .bp-blade-3 { transform: scaleY(0.45); transition-delay: 0.12s; }
-
-/* Step 4: Motorized Shade Gliding Down */
-.bp-shade-curtain {
-    transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sns-step-card:hover .bp-shade-curtain {
-    height: 15px;
-}
-
-/* === PINNED SCROLL-DRIVEN STEP TIMELINE === */
-.sns-pin-container {
-    position: relative;
-    /* Height creates the scroll distance for the pin effect */
-    height: 400vh; 
-}
-
-.sns-pinned-stage {
-    position: sticky;
-    top: 5rem; /* Keeps it nicely below your sticky header */
-    height: calc(100vh - 6rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-}
-
-/* Step Stages */
-.scroll-step-panel {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: translateY(40px);
-    pointer-events: none;
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex;
-    align-items: center;
-}
-
-.scroll-step-panel.active-step {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-/* Progress Tracker Bar */
-.sns-timeline-progress {
-    width: 100%;
-    height: 2px;
-    background: #e5e5e5;
-    position: relative;
-    overflow: hidden;
-}
-.sns-timeline-fill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 25%;
-    background: #171717;
-    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Micro-Blueprint Animation States */
-.step-svg-box {
-    width: 60px;
-    height: 60px;
-    border-radius: 12px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Laser animation */
-.active-step .bp-laser-line {
-    transform: translateY(12px);
-    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
-}
-
-/* Louver tilt */
-.active-step .bp-blade-1 { transform: scaleY(0.4); transition: transform 0.6s ease 0.2s; }
-.active-step .bp-blade-2 { transform: scaleY(0.4); transition: transform 0.6s ease 0.3s; }
-.active-step .bp-blade-3 { transform: scaleY(0.4); transition: transform 0.6s ease 0.4s; }
-
-/* Curtain glide */
-.active-step .bp-shade-curtain {
-    height: 16px;
-    transition: height 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
-}
-
-/* === PINNED SCROLL-DRIVEN PHOTOGRAPHIC TIMELINE === */
-.sns-pin-container {
-    position: relative;
-    height: 400vh; /* Scroll distance for pinning */
-}
-
-.sns-pinned-stage {
-    position: sticky;
-    top: 6rem;
-    height: calc(100vh - 7rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-}
-
-/* Step Panels */
-.scroll-step-panel {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: translateY(30px) scale(0.98);
-    pointer-events: none;
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex;
-    align-items: center;
-}
-
-.scroll-step-panel.active-step {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-}
-
-/* Progress Bar */
-.sns-timeline-progress {
-    width: 100vw;
-    height: 3px;
-    background: #e5e5e5;
-    position: relative;
-    overflow: hidden;
-}
-.sns-timeline-fill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 0%;
-    background: #171717;
-    transition: width 0.1s linear;
-}
-
-/* Image reveal zoom effect */
-.step-image-wrap {
-    overflow: hidden;
-    border-radius: 1rem;
-    aspect-ratio: 16/10;
-}
-.step-image-wrap img {
-    transform: scale(1.08);
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.scroll-step-panel.active-step .step-image-wrap img {
-    transform: scale(1);
-}
-
-/* === PERFECTED PINNED SCROLL TIMELINE === */
-        .sns-pin-container {
-            position: relative;
-            height: 420vh;
-            padding-top: 2rem;
-        }
-
-        .sns-pinned-stage {
-            position: sticky;
-            top: 7rem; /* Clears sticky header comfortably */
-            min-height: calc(100vh - 8rem);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            overflow: visible;
-        }
-
-        .scroll-step-panel {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transform: translateY(30px) scale(0.98);
+        /* Luxury Micro-Sparkle Click Effect */
+        .sns-luxury-ring {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #D5B77D;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            animation: luxuryRingExpand 0.7s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
             pointer-events: none;
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            align-items: center;
+            z-index: 99999;
         }
-
-        .scroll-step-panel.active-step {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
+        .sns-luxury-ring.secondary {
+            border-color: #B96749;
+            animation-delay: 0.08s;
+            width: 15px;
+            height: 15px;
         }
-
-        .sns-timeline-progress {
-            width: 100vw;
-            height: 3px;
-            background: #e5e5e5;
-            position: relative;
-            overflow: hidden;
+        .sns-luxury-sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #D5B77D;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: sparkleFly 0.6s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+            pointer-events: none;
+            z-index: 99999;
+            box-shadow: 0 0 6px rgba(213, 183, 125, 0.8);
         }
-        .sns-timeline-fill {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 0%;
-            background: #171717;
-            transition: width 0.1s linear;
+        @keyframes luxuryRingExpand {
+            0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
         }
-
-        .step-image-wrap {
-            overflow: hidden;
-            border-radius: 1rem;
-            aspect-ratio: 16/10;
-        }
-        .step-image-wrap img {
-            transform: scale(1.08);
-            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .scroll-step-panel.active-step .step-image-wrap img {
-            transform: scale(1);
+        @keyframes sparkleFly {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
         }
     </style>
-
-    
 </head>
 
-<!-- REPLACE WITH THIS NEW BODY TAG -->
-<body class="bg-white text-neutral-900 antialiased selection:bg-[#211f1c] selection:text-[#f8f3eb]">
-   <!-- Announcement Bar (Warm Taupe / Bronze Luxury Theme) -->
-    <div class="bg-[#73634e] text-[#f8f3eb] text-xs py-2.5 px-6 text-center tracking-wide font-medium flex justify-between items-center max-w-full">
-        <div class="hidden sm:block">
-            <a href="about.html#faq" class="hover:text-[#e0cba9] transition-colors">Need help? Explore our FAQs &rarr;</a>
-        </div>
-        <div class="mx-auto tracking-wider font-semibold">UP TO 20% OFF ON MORE THAN THREE ORDERS!!</div>
-        <div class="hidden sm:block">
-            <a href="contact.html" class="hover:text-[#e0cba9] transition-colors">Start your project &rarr;</a>
+<body id="about-top" class="bg-white text-[#29231F] selection:bg-[#B96749] selection:text-white">
+    
+    <!-- FIRST SECTION: GOOD EARTH STYLE MINIMALIST EDITORIAL SUB-HEADER -->
+    <div class="sns-sub-header">
+        <div class="sns-sub-header-inner">
+            <!-- Left: Hamburger Icon + OUR WORLD -->
+            <a href="#our-story" class="sns-sub-header-left">
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <line x1="0" y1="1" x2="16" y2="1"></line>
+                    <line x1="0" y1="5.5" x2="16" y2="5.5"></line>
+                    <line x1="0" y1="10" x2="16" y2="10"></line>
+                </svg>
+                <span>Our World</span>
+            </a>
+
+            <!-- Center: Shads N Shadow Emblem + Wordmark -->
+            <a href="index.html" class="sns-sub-header-center" aria-label="Shads N Shadow Home">
+                <img src="assets/logo.png" alt="Shads N Shadow Emblem">
+                <span class="sns-sub-header-wordmark">shads n shadow</span>
+            </a>
+
+            <!-- Right: SHOP -->
+            <a href="collections.html" class="sns-sub-header-right">
+                Shop
+            </a>
         </div>
     </div>
 
-    <!-- Main Header -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-
-            <a href="index.html" class="flex items-center gap-3 shrink-0">
-                <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
-                <div>
-                    <span class="block font-bold tracking-[0.2em] text-neutral-900 text-base leading-none">SHADS</span>
-                    <span class="block text-[8px] tracking-[0.3em] text-neutral-500 font-semibold uppercase mt-1">N SHADOW</span>
-                </div>
-            </a>
-
-            <div class="hidden md:flex flex-1 max-w-xl mx-4">
-                <div class="relative w-full">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-neutral-900 font-bold">
-                        <i class="fa-solid fa-search"></i>
-                    </span>
-                    <input type="text" placeholder="What can we help you find?" class="w-full bg-neutral-100 border border-transparent rounded-full py-2.5 pl-11 pr-4 text-sm text-neutral-800 placeholder-neutral-500 focus:outline-none focus:bg-white focus:border-neutral-300 transition-all">
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-6 shrink-0">
-                <div class="hidden lg:flex items-center space-x-2 text-xs font-semibold text-neutral-700 bg-neutral-100 py-1.5 px-3 rounded-full cursor-pointer hover:bg-neutral-200 transition-colors">
-                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-4 h-3 object-cover rounded-sm">
-                    <span>AED</span>
-                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
-                </div>
-                <button aria-label="Account" class="text-neutral-800 hover:text-black transition-colors text-lg">
-                    <i class="fa-regular fa-user"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="border-t border-neutral-100 hidden lg:block">
-            <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-center space-x-8 text-[11px] font-semibold tracking-wider uppercase text-neutral-700">
-
-               
-
-               
-                
-                <a href="index.html" class="hover:text-black transition-colors">Home</a>
-                                <a href="collections.html" class="hover:text-black transition-colors">Collections</a>
-                <a href="about.html" class="text-black border-b-2 border-neutral-900 pb-0.5 transition-colors">About Us</a>
-                <a href="contact.html" class="hover:text-black transition-colors">Contact Us</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Banner with Professional Fade In -->
-    <section id="about-top" class="relative h-[85vh] w-full overflow-hidden bg-neutral-950 flex items-end pb-16">
+    <!-- HERO BANNER -->
+    <section class="relative h-[82vh] w-full overflow-hidden bg-[#29231F] flex items-end pb-16">
         <div class="absolute inset-0">
-            <img src="assets\about us banner.png" alt="Shads N Shadow Architectural Living" class="w-full h-full object-cover scale-105 transition-transform duration-1000">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+            <img src="assets/about us banner.png" alt="Shads N Shadow Architectural Living" class="w-full h-full object-cover scale-105 transition-transform duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#29231F]/90 via-[#29231F]/40 to-transparent"></div>
         </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-8 lg:px-16 w-full text-white fade-in-section is-visible">
-             <h1 class="text-5xl sm:text-7xl font-serif font-normal tracking-tight mb-4 leading-none">Tailored Light, Built to Last</h1>
-            <p class="text-xs sm:text-sm text-neutral-200 max-w-xl leading-relaxed font-light mb-6">
-                From heat-blocking motorized blinds to architectural pergolas and custom interiors, we handle measurement, fabric curation, and precision installation across the UAE.
-            </p>
-            <div class="flex items-center space-x-6 text-xs font-medium tracking-wider uppercase">
-                 <a href="#how-we-work" class="underline underline-offset-4 hover:text-amber-400 transition-colors">How It Works</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 01 — Who We Are & What Problems We Solve -->
-    <section id="our-story" class="py-16 bg-white fade-in-section">
-        <div class="max-w-[90rem] mx-auto px-8 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-                <div class="lg:col-span-6">
-                    <h2 class="text-3xl sm:text-5xl font-serif font-normal text-neutral-900 tracking-tight leading-tight mb-6">
-                        Designed for Real Homes, Offices &amp; Clinics.
-                    </h2>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">
-                        Choosing window treatments or architectural partitions shouldn't mean guessing from tiny online swatches. Intense sunlight, glare, heat buildup, and acoustic privacy all demand the right material and mechanism for each specific room.
-                    </p>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-8">
-                        Our specialists bring full-size fabric books directly to your property, measure every window to the millimeter, and deliver custom-fitted solutions backed by reliable after-sales support.
-                    </p>
-
-                    <!-- Practical Customer Highlights -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-neutral-200 mb-8">
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-ruler-combined text-neutral-900 mt-1 text-sm"></i>
-                            <div>
-                                <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-900">Free On-Site Measurement</h3>
-                                <p class="text-xs text-neutral-500 mt-1">Exact laser sizing and fabric testing in your actual room lighting.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-sun text-neutral-900 mt-1 text-sm"></i>
-                            <div>
-                                <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-900">Thermal &amp; UV Protection</h3>
-                                <p class="text-xs text-neutral-500 mt-1">Solar-screen and blackout fabrics engineered to reduce indoor heat.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-wifi text-neutral-900 mt-1 text-sm"></i>
-                            <div>
-                                <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-900">Smart Motorization</h3>
-                                <p class="text-xs text-neutral-500 mt-1">App, remote, and voice-controlled tracks for effortless daily use.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-shield-halved text-neutral-900 mt-1 text-sm"></i>
-                            <div>
-                                <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-900">Residential &amp; Commercial</h3>
-                                <p class="text-xs text-neutral-500 mt-1">Villas, apartments, offices, and fire-retardant hospital curtains.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="contact.html" class="text-xs uppercase tracking-widest underline underline-offset-4 font-semibold text-neutral-900 hover:text-amber-600 transition-colors">
-                        Schedule a Free Consultation &rarr;
-                    </a>
-                </div>
-
-                <div class="lg:col-span-6">
-                    <div class="relative h-[440px] sm:h-[560px] overflow-hidden rounded-xl bg-neutral-100">
-                        <img src="assets\WALL PAPER WORKS.jfif" alt="Considered Interior Craftsmanship" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-   <!-- 02 — How It Works (Pinned Scroll with Perfect Spacing) -->
-    <section id="how-we-work" class="bg-neutral-50 border-y border-neutral-100 fade-in-section sns-pin-container">
-        <div class="sns-pinned-stage max-w-[90rem] mx-auto px-8 lg:px-16 w-full">
-            
-            <div class="max-w-3xl mb-8 pt-4">
-                 <h2 class="text-3xl sm:text-5xl font-serif font-normal text-neutral-900 tracking-tight mb-3">How We Bring Your Vision to Life</h2>
-                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    Scroll down to explore each step of our stress-free process.
-                </p>
-            </div>
-
-            <!-- Scroll Step Panels Container -->
-            <div class="relative h-[420px] sm:h-[460px] w-full mt-4">
-
-                <!-- STEP 01 PANEL -->
-                <div class="scroll-step-panel active-step" data-index="0">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-neutral-200/80 p-8 sm:p-12 rounded-2xl shadow-sm w-full">
-                        <div class="lg:col-span-6">
-                            <span class="text-xs font-semibold tracking-[0.2em] text-amber-600 block mb-3">STEP 01 OF 04</span>
-                            <h3 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-4">We Bring the Showroom to Your Door</h3>
-                            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6 font-light">
-                                Don't guess from tiny online pictures. Our expert brings physical fabric books, wooden blinds, and motorized curtain samples right to your room so you can test them in your actual lighting.
-                            </p>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-900 bg-neutral-100 px-3.5 py-2 rounded-md">100% Free Consultation</span>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <div class="step-image-wrap shadow-lg">
-                                <img src="assets\step1.png" alt="Fabric swatches and consultation" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 02 PANEL -->
-                <div class="scroll-step-panel" data-index="1">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-neutral-200/80 p-8 sm:p-12 rounded-2xl shadow-sm w-full">
-                        <div class="lg:col-span-6">
-                            <span class="text-xs font-semibold tracking-[0.2em] text-amber-600 block mb-3">STEP 02 OF 04</span>
-                            <h3 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-4">Exact Laser Measurement &amp; Clear Quote</h3>
-                            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6 font-light">
-                                We measure every window and corner down to the exact millimeter. Within 24 hours, you receive a transparent, itemized quotation in AED with zero hidden fees.
-                            </p>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-900 bg-neutral-100 px-3.5 py-2 rounded-md">Quote Ready in 24 Hours</span>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <div class="step-image-wrap shadow-lg">
-                                <img src="assets/step2.png" alt="Precision measurement and roller blinds" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 03 PANEL -->
-                <div class="scroll-step-panel" data-index="2">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-neutral-200/80 p-8 sm:p-12 rounded-2xl shadow-sm w-full">
-                        <div class="lg:col-span-6">
-                            <span class="text-xs font-semibold tracking-[0.2em] text-amber-600 block mb-3">STEP 03 OF 04</span>
-                            <h3 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-4">Custom Crafted Just for You</h3>
-                            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6 font-light">
-                                Every curtain, smart blind, glass partition, or outdoor pergola is tailor-made to your exact space and rigorously tested for buttery-smooth daily operation.
-                            </p>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-900 bg-neutral-100 px-3.5 py-2 rounded-md">Built to Last in UAE Climate</span>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <div class="step-image-wrap shadow-lg">
-                                <img src="assets/step3.png" alt="Custom pergola and shading fabrication" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 04 PANEL -->
-                <div class="scroll-step-panel" data-index="3">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-neutral-200/80 p-8 sm:p-12 rounded-2xl shadow-sm w-full">
-                        <div class="lg:col-span-6">
-                            <span class="text-xs font-semibold tracking-[0.2em] text-amber-600 block mb-3">STEP 04 OF 04</span>
-                            <h3 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-4">Spotless Installation &amp; Smart Setup</h3>
-                            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6 font-light">
-                                Our professional team installs and levels everything cleanly. We even program your motorized controls to your phone or remotes, leaving your space spotless and ready.
-                            </p>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-900 bg-neutral-100 px-3.5 py-2 rounded-md">Full Warranty &amp; Aftercare</span>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <div class="step-image-wrap shadow-lg">
-                                <img src="assets/step4.png" alt="Clean professional installation" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- 05 — Helpful Customer FAQs -->
-    <section id="faq" class="py-16 bg-white fade-in-section">
-        <div class="max-w-4xl mx-auto px-8 lg:px-16">
-            <div class="text-center mb-12">
-                 <h2 class="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 tracking-tight">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="divide-y divide-neutral-200 border-y border-neutral-200">
-                <details class="group py-5" name="faq-accordion" open>
-                    <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-medium text-neutral-900">
-                        <span>Do you offer free site visits and measurements?</span>
-                        <span class="text-xs text-neutral-500 font-bold group-open:hidden">+</span>
-                        <span class="text-xs text-neutral-500 font-bold hidden group-open:inline">×</span>
-                    </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                        Yes. Our design team visits your home, office, or site with physical fabric and hardware samples, takes exact measurements, and shares a no-obligation quote in AED.
-                    </p>
-                </details>
-
-                <details class="group py-5" name="faq-accordion">
-                    <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-medium text-neutral-900">
-                        <span>How long does fabrication and installation take?</span>
-                        <span class="text-xs text-neutral-500 font-bold group-open:hidden">+</span>
-                        <span class="text-xs text-neutral-500 font-bold hidden group-open:inline">×</span>
-                    </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                        Standard custom blinds and curtains are typically fabricated and installed within 5 to 7 working days after measurement confirmation. Architectural pergolas and custom glass partitions take 10 to 14 working days depending on site scope.
-                    </p>
-                </details>
-
-                <details class="group py-5" name="faq-accordion">
-                    <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-medium text-neutral-900">
-                        <span>Can I upgrade my blinds or curtains to motorized smart controls?</span>
-                        <span class="text-xs text-neutral-500 font-bold group-open:hidden">+</span>
-                        <span class="text-xs text-neutral-500 font-bold hidden group-open:inline">×</span>
-                    </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                        Absolutely. We offer quiet wired and rechargeable battery-powered motors compatible with wall switches, handheld remotes, mobile apps, and smart home voice assistants—even if you don't have pre-wired power points near your windows.
-                    </p>
-                </details>
-
-                <details class="group py-5" name="faq-accordion">
-                    <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-medium text-neutral-900">
-                        <span>How does the "Up to 20% Off on More Than Three Orders" offer work?</span>
-                        <span class="text-xs text-neutral-500 font-bold group-open:hidden">+</span>
-                        <span class="text-xs text-neutral-500 font-bold hidden group-open:inline">×</span>
-                    </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                        When you order three or more window treatments, curtains, or interior/exterior solutions in a single project, tiered bundle discounts of up to 20% are automatically applied to your quotation.
-                    </p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-<!-- CTA Section -->
-    <section id="inspiration-intro" class="inspiration-intro fade-in-section">
-        <div class="inspiration-intro__content">
-            <span class="inspiration-intro__eyebrow">
-                READY TO TRANSFORM YOUR SPACE?
+        <div class="relative z-10 max-w-[1460px] mx-auto px-[5%] w-full text-[#F5EFE6] fade-in-section is-visible">
+            <span class="inline-block text-[11px] font-bold tracking-[0.22em] uppercase text-[#D5B77D] mb-3">
+                BESPOKE SHADING &amp; ARCHITECTURAL INTERIORS
             </span>
-
-            <h2>
-                Book Your Free<br>
-                <span class="text-[#73634e]">Design Consultation</span>
-            </h2>
-
-            <a href="contact.html" class="inspiration-intro__button">
-                Get Free Quote
-            </a>
-        </div>
-
-        <a href="collections.html"
-           class="inspiration-intro__scroll"
-           aria-label="Scroll to collections">
-            <span></span>
-        </a>
-    </section>
-
-    <!-- Moving Brand Marquee (Custom copy for About Us) -->
-    <section class="sns-marquee" aria-label="Our service commitment">
-        <div class="sns-marquee__track">
-            <div class="sns-marquee__group">
-                <span>BESPOKE PRECISION</span><i></i>
-                <span>FREE ON-SITE CONSULTATION</span><i></i>
-                <span>SHADES • INTERIORS • EXTERIORS</span><i></i>
-                <span>TAILORED TO THE MILLIMETER</span><i></i>
-                <span>BUILT FOR EVERYDAY COMFORT</span><i></i>
-            </div>
-
-            <div class="sns-marquee__group" aria-hidden="true">
-                <span>BESPOKE PRECISION</span><i></i>
-                <span>FREE ON-SITE CONSULTATION</span><i></i>
-                <span>SHADES • INTERIORS • EXTERIORS</span><i></i>
-                <span>TAILORED TO THE MILLIMETER</span><i></i>
-                <span>BUILT FOR EVERYDAY COMFORT</span><i></i>
+            <h1 class="font-editorial text-5xl sm:text-7xl font-normal tracking-tight mb-5 leading-[1.02]">
+                Tailored Light, <em>Built to Last.</em>
+            </h1>
+            <p class="text-xs sm:text-sm text-[#E4D8C9] max-w-xl leading-relaxed font-normal mb-8">
+                From heat-blocking Somfy motorized blinds to architectural bioclimatic pergolas and custom interiors, we handle laser measurement, fabric curation, and precision installation across the UAE.
+            </p>
+            <div class="flex flex-wrap items-center gap-6 text-xs font-bold tracking-[0.12em] uppercase">
+                <a href="#how-we-work" class="bg-[#B96749] hover:bg-[#D5B77D] hover:text-[#29231F] text-white px-7 py-3.5 rounded-[3px] transition-all">
+                    Explore Our Process &darr;
+                </a>
+                <a href="collections.html" class="text-[#F5EFE6] hover:text-[#D5B77D] underline underline-offset-8 transition-colors">
+                    View All Collections &rarr;
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="sns-footer" style="background-color: #211f1c; color: #f8f3eb; border-top: 1px solid rgba(197, 167, 125, 0.2); padding: 5rem 2rem 2.5rem;">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-[#c5a77d]/20">
-            
-           <!-- Brand Column -->
-            <div class="space-y-4">
-                <a href="index.html" class="flex items-center gap-3">
-                    <img src="assets/logo.png" alt="Shads N Shadow Logo" class="h-10 w-10 object-contain rounded-lg">
+    <!-- UNIFIED DARK LUXURY FOOTER -->
+    <footer id="sns-footer" class="sns-footer">
+        <div class="sns-footer-container">
+            <div class="sns-footer-col sns-footer-brand">
+                <a href="index.html" class="sns-footer-logo">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo">
                     <div>
-                        <span class="block font-bold tracking-[0.2em] text-[#f8f3eb] text-base leading-none">SHADS</span>
-                        <span class="block text-[8px] tracking-[0.3em] text-[#a99c8b] font-semibold uppercase mt-1">N SHADOW</span>
+                        <span class="sns-f-name">SHADS</span>
+                        <span class="sns-f-sub">N SHADOW</span>
                     </div>
                 </a>
-                <p class="text-xs text-[#a99c8b] leading-relaxed max-w-xs font-light">
-                    Thoughtfully designed solutions for spaces that deserve something exceptional.
+                <p>
+                    Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.
                 </p>
             </div>
 
-            <!-- Explore Column -->
-            <div>
-                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Explore</h4>
-                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
-                    <li><a href="index.html" class="hover:text-[#c5a77d] transition-colors">Home</a></li>
-                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Collections</a></li>
-                    <li><a href="about.html" class="hover:text-[#c5a77d] transition-colors">About Us</a></li>
-                    <li><a href="contact.html" class="hover:text-[#c5a77d] transition-colors">Contact Us</a></li>
+            <div class="sns-footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Featured Collections</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
                 </ul>
             </div>
 
-            <!-- Our Divisions Column -->
-            <div>
-                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Our Divisions</h4>
-                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
-                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Shades &amp; Blinds</a></li>
-                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Interior Solutions</a></li>
-                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Exterior Solutions</a></li>
-                    <li><a href="collections.html" class="hover:text-[#c5a77d] transition-colors">Roof Windows</a></li>
+            <div class="sns-footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="collections.html?category=window-shades">Window Shades</a></li>
+                    <li><a href="collections.html?category=curtains">Curtains &amp; Drapery</a></li>
+                    <li><a href="collections.html?category=pergolas">Pergolas &amp; Awnings</a></li>
+                    <li><a href="collections.html?category=partitions">Office Work Stations</a></li>
                 </ul>
             </div>
 
-            <!-- Get in Touch Column -->
-            <div>
-                <h4 class="text-[11px] font-semibold tracking-[0.25em] text-[#c5a77d] uppercase mb-4">Get in Touch</h4>
-                <ul class="space-y-2.5 text-xs text-[#f8f3eb]/80">
-                    <li><a href="mailto:naveedsait06@gmail.com" class="hover:text-[#c5a77d] transition-colors">Email Us ↗</a></li>
-                    <li><a href="tel:+919493269315" class="hover:text-[#c5a77d] transition-colors">Call Us ↗</a></li>
-                    <li><a href="https://wa.me/919493269315" target="_blank" class="hover:text-[#c5a77d] transition-colors">WhatsApp ↗</a></li>
+            <div class="sns-footer-col">
+                <h4>Direct Contact</h4>
+                <ul>
+                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer">WhatsApp Consultation ↗</a></li>
                 </ul>
             </div>
-
         </div>
 
-        <!-- Footer Bottom Bar -->
-        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#a99c8b]">
-            <p>© <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
-            <a href="#about-top" class="hover:text-[#c5a77d] transition-colors mt-4 sm:mt-0 uppercase tracking-widest text-[10px]">Back to top ↑</a>
+        <div class="sns-footer-bottom">
+            <p>&copy; <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#about-top" class="sns-back-to-top">Back to top &uarr;</a>
         </div>
     </footer>
+
     <script src="script.js"></script>
     <script>
-        // Professional IntersectionObserver for natural, non-intrusive text/section fading
-        document.addEventListener("DOMContentLoaded", function () {
-            const observerOptions = {
-                root: null,
-                rootMargin: "0px 0px -60px 0px",
-                threshold: 0.1
-            };
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
 
-            const observer = new IntersectionObserver((entries, observer) => {
+        // IntersectionObserver for smooth fade-up reveals
+        document.addEventListener("DOMContentLoaded", function () {
+            const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add("is-visible");
-                        observer.unobserve(entry.target);
+                        obs.unobserve(entry.target);
                     }
                 });
-            }, observerOptions);
+            }, { rootMargin: "0px 0px -60px 0px", threshold: 0.1 });
 
             document.querySelectorAll(".fade-in-section").forEach(section => {
                 observer.observe(section);
             });
         });
+
+        // Champagne Gold & Burnt Copper Micro-Sparkle Click Effect
+        document.addEventListener("click", (e) => {
+            const ring1 = document.createElement("div");
+            ring1.className = "sns-luxury-ring";
+            ring1.style.left = `${e.clientX}px`;
+            ring1.style.top = `${e.clientY}px`;
+            document.body.appendChild(ring1);
+
+            const ring2 = document.createElement("div");
+            ring2.className = "sns-luxury-ring secondary";
+            ring2.style.left = `${e.clientX}px`;
+            ring2.style.top = `${e.clientY}px`;
+            document.body.appendChild(ring2);
+
+            for (let i = 0; i < 6; i++) {
+                const sparkle = document.createElement("div");
+                sparkle.className = "sns-luxury-sparkle";
+                sparkle.style.left = `${e.clientX}px`;
+                sparkle.style.top = `${e.clientY}px`;
+
+                const angle = (i * 60) + (Math.random() * 20 - 10);
+                const distance = 40 + Math.random() * 30;
+                sparkle.style.setProperty("--dx", Math.cos((angle * Math.PI) / 180) * distance + "px");
+                sparkle.style.setProperty("--dy", Math.sin((angle * Math.PI) / 180) * distance + "px");
+
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 600);
+            }
+
+            setTimeout(() => {
+                ring1.remove();
+                ring2.remove();
+            }, 700);
+        });
     </script>
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const container = document.querySelector(".sns-pin-container");
-        const panels = document.querySelectorAll(".scroll-step-panel");
-        const fills = [
-            document.getElementById("fill-0"),
-            document.getElementById("fill-1"),
-            document.getElementById("fill-2"),
-            document.getElementById("fill-3")
-        ];
-
-        window.addEventListener("scroll", function () {
-            if (!container) return;
-
-            const rect = container.getBoundingClientRect();
-            const containerHeight = container.offsetHeight - window.innerHeight;
-            
-            // Calculate exact scroll progress (0 to 1) inside the pinned container
-            let scrollProgress = -rect.top / containerHeight;
-            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
-
-            // Determine active step index (0, 1, 2, or 3)
-            let activeIndex = Math.floor(scrollProgress * 4);
-            if (activeIndex > 3) activeIndex = 3;
-
-            // Update visible panel
-            panels.forEach((panel, idx) => {
-                if (idx === activeIndex) {
-                    panel.classList.add("active-step");
-                } else {
-                    panel.classList.remove("active-step");
-                }
-            });
-
-            // Update progress bar fills
-            fills.forEach((fill, idx) => {
-                if (idx < activeIndex) {
-                    fill.style.width = "100%";
-                } else if (idx === activeIndex) {
-                    let stepFraction = (scrollProgress * 4) - activeIndex;
-                    fill.style.width = (stepFraction * 100) + "%";
-                } else {
-                    fill.style.width = "0%";
-                }
-            });
-        });
-    });
-</script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const container = document.querySelector(".sns-pin-container");
-        const panels = document.querySelectorAll(".scroll-step-panel");
-        const fills = [
-            document.getElementById("fill-0"),
-            document.getElementById("fill-1"),
-            document.getElementById("fill-2"),
-            document.getElementById("fill-3")
-        ];
-
-        window.addEventListener("scroll", function () {
-            if (!container) return;
-
-            const rect = container.getBoundingClientRect();
-            const containerHeight = container.offsetHeight - window.innerHeight;
-            
-            let scrollProgress = -rect.top / containerHeight;
-            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
-
-            let activeIndex = Math.floor(scrollProgress * 4);
-            if (activeIndex > 3) activeIndex = 3;
-
-            panels.forEach((panel, idx) => {
-                if (idx === activeIndex) {
-                    panel.classList.add("active-step");
-                } else {
-                    panel.classList.remove("active-step");
-                }
-            });
-
-            fills.forEach((fill, idx) => {
-                if (idx < activeIndex) {
-                    fill.style.width = "100%";
-                } else if (idx === activeIndex) {
-                    let stepFraction = (scrollProgress * 4) - activeIndex;
-                    fill.style.width = (stepFraction * 100) + "%";
-                } else {
-                    fill.style.width = "0%";
-                }
-            });
-        });
-    });
-</script>
 </body>
 </html>

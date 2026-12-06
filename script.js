@@ -1368,23 +1368,6 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach((el) => orderObserver.observe(el));
 });
 
-
-document.addEventListener("DOMContentLoaded", () => {
-    // Automatically map mega menu links to point to a separate product detail page
-    document.querySelectorAll(".sns-mega-panel a").forEach((anchor) => {
-        const href = anchor.getAttribute("href");
-        if (!href || href.startsWith("#") || href.includes("contact.html") || href.includes("about.html")) return;
-
-        const labelEl = anchor.querySelector("span") || anchor.querySelector("h4") || anchor;
-        const productName = labelEl.textContent.replace(/[→↗]/g, "").trim();
-
-        if (productName) {
-            const productSlug = productName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-            anchor.setAttribute("href", `product-detail.html?product=${productSlug}`);
-        }
-    });
-});
-
 document.addEventListener("DOMContentLoaded", () => {
     const mobToggle = document.getElementById("snsMobileToggle");
     const mobDrawer = document.getElementById("snsMobDrawer");
