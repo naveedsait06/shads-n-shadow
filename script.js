@@ -1384,3 +1384,60 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const mobToggle = document.getElementById("snsMobileToggle");
+    const mobDrawer = document.getElementById("snsMobDrawer");
+    const mobClose = document.getElementById("snsMobClose");
+    const mobBackdrop = document.getElementById("snsMobBackdrop");
+    const accBtns = document.querySelectorAll(".sns-mob-acc-btn");
+    const anchorLinks = document.querySelectorAll(".sns-mob-anchor");
+
+    if (!mobToggle || !mobDrawer) return;
+
+    function openMobileDrawer() {
+        mobDrawer.classList.add("is-open");
+        mobDrawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeMobileDrawer() {
+        mobDrawer.classList.remove("is-open");
+        mobDrawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    mobToggle.addEventListener("click", openMobileDrawer);
+    if (mobClose) mobClose.addEventListener("click", closeMobileDrawer);
+    if (mobBackdrop) mobBackdrop.addEventListener("click", closeMobileDrawer);
+
+    // Close drawer when clicking same-page anchor links
+    anchorLinks.forEach((link) => {
+        link.addEventListener("click", closeMobileDrawer);
+    });
+
+    // Expandable category accordions
+    accBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            const body = btn.nextElementSibling;
+
+            // Close other open accordions for neatness
+            accBtns.forEach((otherBtn) => {
+                if (otherBtn !== btn) {
+                    otherBtn.setAttribute("aria-expanded", "false");
+                    if (otherBtn.nextElementSibling) otherBtn.nextElementSibling.hidden = true;
+                }
+            });
+
+            btn.setAttribute("aria-expanded", String(!expanded));
+            if (body) body.hidden = expanded;
+        });
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobDrawer.classList.contains("is-open")) {
+            closeMobileDrawer();
+        }
+    });
+});

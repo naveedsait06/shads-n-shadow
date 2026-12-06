@@ -2560,3 +2560,329 @@ section.py-16.bg-white {
     display: block !important;
     /* Keep your existing position, opacity: 0, visibility: hidden rules */
 }
+
+/* ==========================================================
+   MOBILE NAVIGATION DRAWER & RESPONSIVE POLISH
+   ========================================================== */
+
+/* Mobile Drawer Base (Hidden on Desktop) */
+.sns-mob-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0.35s ease;
+}
+
+.sns-mob-drawer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sns-mob-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.65);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.sns-mob-drawer.is-open .sns-mob-backdrop {
+    opacity: 1;
+}
+
+.sns-mob-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(360px, 86vw);
+    background: #FFFFFF;
+    border-left: 1px solid #E4D8C9;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -18px 0 45px rgba(28, 25, 23, 0.22);
+}
+
+.sns-mob-drawer.is-open .sns-mob-panel {
+    transform: translateX(0);
+}
+
+.sns-mob-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #EAE4DC;
+}
+
+.sns-mob-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #29231F;
+}
+
+.sns-mob-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #E4D8C9;
+    background: #FAF8F5;
+    color: #29231F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sns-mob-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 20px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sns-mob-link,
+.sns-mob-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #F0EAE1;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #29231F;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sns-mob-acc-btn i {
+    font-size: 11px;
+    color: #B96749;
+    transition: transform 0.25s ease;
+}
+
+.sns-mob-acc-btn[aria-expanded="true"] i {
+    transform: rotate(45deg);
+}
+
+.sns-mob-acc-body {
+    padding: 6px 0 12px 12px;
+    border-bottom: 1px solid #F0EAE1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sns-mob-acc-body[hidden] {
+    display: none;
+}
+
+.sns-mob-acc-body a {
+    padding: 9px 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(41, 35, 31, 0.78);
+    text-decoration: none;
+}
+
+.sns-mob-acc-body a:active {
+    color: #B96749;
+}
+
+.sns-mob-foot {
+    padding: 16px 20px 22px;
+    border-top: 1px solid #EAE4DC;
+    background: #FAF8F5;
+}
+
+.sns-mob-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: #B96749;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+/* ==========================================================
+   TABLET & MOBILE BREAKPOINTS (<= 992px & <= 640px)
+   ========================================================== */
+@media (max-width: 992px) {
+    .sns-nav {
+        display: none !important;
+    }
+
+    .sns-mobile-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid #E4D8C9;
+        border-radius: 4px;
+        background: #FFFFFF;
+        color: #29231F;
+        font-size: 16px;
+    }
+
+    .sns-header-inner {
+        padding: 0 18px !important;
+        height: 72px !important;
+    }
+
+    .sns-header-actions .sns-quote-btn {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    /* 1. Hero Section Safe Mobile Viewport */
+    .sns-hero,
+    .sns-hero-slider {
+        height: 78svh !important;
+        min-height: 520px !important;
+    }
+
+    .sns-hero-title {
+        font-size: clamp(2.1rem, 8.5vw, 2.8rem) !important;
+        line-height: 1.15 !important;
+    }
+
+    /* 2. Featured Products Carousel */
+    .sns-featured {
+        padding: 36px 0 52px !important;
+    }
+
+    .sns-featured-header {
+        margin-bottom: 24px !important;
+        padding: 0 16px;
+    }
+
+    .sns-featured-title {
+        font-size: 1.85rem !important;
+        letter-spacing: 0.1em !important;
+    }
+
+    .sns-featured-track {
+        gap: 14px !important;
+    }
+
+    .sns-featured-card {
+        width: 210px !important;
+    }
+
+    .sns-featured-img {
+        height: 280px !important;
+    }
+
+    /* 3. Interactive Daylight Studio (Larger Thumb Handle & Stacked Controls) */
+    .sns-light-studio {
+        padding: 56px 18px 64px !important;
+    }
+
+    .sns-ls-header {
+        margin-bottom: 32px !important;
+    }
+
+    .sns-ls-viewport {
+        min-height: 310px !important;
+    }
+
+    .sns-ls-rail-thumb {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 13px !important;
+    }
+
+    .sns-ls-controls-panel {
+        padding: 20px 16px !important;
+    }
+
+    .sns-ls-metrics {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* 4. Our Process (Swipeable Horizontal Tab Bar) */
+    .sns-process-section {
+        padding: 40px 18px 64px !important;
+    }
+
+    .sns-process-nav {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 24px !important;
+        padding-bottom: 14px !important;
+        margin-bottom: 32px !important;
+    }
+
+    .sns-process-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sns-process-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 10.5px !important;
+    }
+
+    .sns-process-tab::after {
+        bottom: -15px !important;
+    }
+
+    .sns-process-img {
+        height: 240px !important;
+    }
+
+    /* 5. How Ordering Works */
+    .sns-order-section {
+        padding: 48px 18px 64px !important;
+    }
+
+    .sns-order-header {
+        margin-bottom: 36px !important;
+    }
+
+    .sns-order-card {
+        padding: 26px 22px !important;
+    }
+
+    /* 6. Footer */
+    .sns-footer {
+        padding: 52px 20px 28px !important;
+    }
+}

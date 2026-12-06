@@ -1762,6 +1762,85 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     </script>
-   
+   <!-- MOBILE NAVIGATION DRAWER -->
+<div class="sns-mob-drawer" id="snsMobDrawer" aria-hidden="true">
+    <div class="sns-mob-backdrop" id="snsMobBackdrop"></div>
+    <aside class="sns-mob-panel" aria-label="Mobile Navigation">
+        
+        <!-- Drawer Top Header -->
+        <div class="sns-mob-head">
+            <a href="index.html" class="sns-mob-brand">
+                <img src="assets/logo.png" alt="Shads N Shadow" width="32" height="32">
+                <span>SHADS N SHADOW</span>
+            </a>
+            <button type="button" class="sns-mob-close" id="snsMobClose" aria-label="Close mobile menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable Navigation Links & Accordions -->
+        <nav class="sns-mob-nav">
+            <a href="index.html" class="sns-mob-link">Home</a>
+
+            <!-- Accordion: Window Shades -->
+            <div class="sns-mob-acc">
+                <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
+                    <span>Window Shades &amp; Blinds</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="sns-mob-acc-body" hidden>
+                    <a href="product-detail.html?product=roller-blinds">Roller Blinds</a>
+                    <a href="product-detail.html?product=tailored-roman-blinds">Tailored Roman Blinds</a>
+                    <a href="product-detail.html?product=duette-honeycomb">Duette Honeycomb</a>
+                    <a href="product-detail.html?product=skylight-shades">Skylight Shades</a>
+                    <a href="product-detail.html?product=venetian-wood-blinds">Venetian Wood Blinds</a>
+                </div>
+            </div>
+
+            <!-- Accordion: Curtains & Drapes -->
+            <div class="sns-mob-acc">
+                <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
+                    <span>Curtains &amp; Drapes</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="sns-mob-acc-body" hidden>
+                    <a href="product-detail.html?product=motorized-curtains">Motorized Curtains</a>
+                    <a href="product-detail.html?product=double-height-curtains">Double-Height Curtains</a>
+                    <a href="product-detail.html?product=ripple-fold-sheers">Ripple Fold Sheers</a>
+                    <a href="product-detail.html?product=pinch-pleat-curtains">Pinch Pleat Curtains</a>
+                </div>
+            </div>
+
+            <!-- Accordion: Exterior & Fit-Outs -->
+            <div class="sns-mob-acc">
+                <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
+                    <span>Pergolas &amp; Fit-Outs</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="sns-mob-acc-body" hidden>
+                    <a href="product-detail.html?product=bioclimatic-pergolas">Bioclimatic Pergolas</a>
+                    <a href="product-detail.html?product=retractable-pergola">Retractable Pergola</a>
+                    <a href="product-detail.html?product=acoustic-glass-partitions">Acoustic Glass Partitions</a>
+                    <a href="product-detail.html?product=wall-wallpapers">Designer Wallpapers</a>
+                </div>
+            </div>
+
+            <a href="collections.html" class="sns-mob-link">All 22 Collections</a>
+            <a href="about.html" class="sns-mob-link">About Us</a>
+            <a href="#how-it-works" class="sns-mob-link sns-mob-anchor">How Ordering Works</a>
+            <a href="contact.html" class="sns-mob-link">Contact &amp; Showroom</a>
+        </nav>
+
+        <!-- Pinned Bottom WhatsApp & Currency Action -->
+        <div class="sns-mob-foot">
+            <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20book%20a%20free%20measurement."
+               target="_blank" rel="noopener noreferrer" class="sns-mob-wa">
+                <i class="fa-brands fa-whatsapp"></i> Get Free Quote
+            </a>
+        </div>
+
+    </aside>
+</div>
+
 </body>
 </html>
