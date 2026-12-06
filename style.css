@@ -2555,3 +2555,8 @@ section.py-16.bg-white {
         padding: 24px 20px;
     }
 }
+
+.sns-mega-panel {
+    display: block !important;
+    /* Keep your existing position, opacity: 0, visibility: hidden rules */
+}

@@ -5,6 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shads N Shadow | Custom Blinds, Shades, Pergolas &amp; Architectural Interiors UAE</title>
 
+    <!-- Anti-FOUC Critical First-Paint Shield -->
+<style>
+    /* Immediately hide dropdown mega-panels before external CSS/Tailwind loads */
+    .sns-mega-panel,
+    .sns-currency-menu {
+        display: none;
+    }
+
+    /* Smoothly fade in the page once stylesheets are parsed */
+    html.sns-loading body {
+        opacity: 0;
+    }
+    body {
+        opacity: 1;
+        transition: opacity 0.25s ease-out;
+    }
+</style>
+<script>
+    document.documentElement.classList.add('sns-loading');
+    window.addEventListener('DOMContentLoaded', function () {
+        requestAnimationFrame(function () {
+            document.documentElement.classList.remove('sns-loading');
+        });
+    });
+    // Fallback safety timer in case a slow network delays DOMContentLoaded
+    setTimeout(function () {
+        document.documentElement.classList.remove('sns-loading');
+    }, 600);
+</script>
+
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Clean, Modern Geometric Sans-Serif Typography (Plus Jakarta Sans) -->
