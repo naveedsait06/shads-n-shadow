@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Shads N Shadow UAE</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sns-espresso: #29231F;
+            --sns-ivory: #F5EFE6;
+            --sns-parchment: #FBF8F3;
+            --sns-copper: #B96749;
+            --sns-champagne: #D5B77D;
+            --sns-sand: #E4D8C9;
+            --sns-muted: #5C554C;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--sns-parchment);
+            color: var(--sns-espresso);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
+
+        /* Minimalist Sub-Header */
+        .sns-sub-header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--sns-sand);
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .sns-sub-header-inner {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .sns-sub-header-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            justify-self: start;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            text-decoration: none;
+        }
+
+        .sns-sub-header-left:hover { color: var(--sns-copper); }
+
+        .sns-sub-header-center {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-self: center;
+            text-decoration: none;
+            gap: 4px;
+        }
+
+        .sns-sub-header-center img {
+            height: 28px;
+            width: 28px;
+            object-fit: contain;
+        }
+
+        .sns-sub-header-wordmark {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--sns-copper);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .sns-sub-header-right {
+            justify-self: end;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .sns-sub-header-right:hover { color: var(--sns-copper); }
+
+        /* Full-Bleed Story Hero */
+        .sns-story-hero {
+            position: relative;
+            width: 100%;
+            height: 62vh;
+            min-height: 420px;
+            max-height: 640px;
+            overflow: hidden;
+            background-color: #29231F;
+        }
+
+        .sns-story-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sns-story-hero-caption {
+            position: absolute;
+            bottom: 32px;
+            left: 5%;
+            z-index: 10;
+            color: #F5EFE6;
+            max-width: 680px;
+        }
+
+        /* Sticky Section Sub-Nav */
+        .sns-anchor-bar {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--sns-sand);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: center;
+            gap: 44px;
+        }
+
+        .sns-anchor-link {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sns-muted);
+            text-decoration: none;
+            padding-bottom: 5px;
+            border-bottom: 1.5px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .sns-anchor-link:hover,
+        .sns-anchor-link.active {
+            color: var(--sns-espresso);
+            border-bottom-color: var(--sns-copper);
+        }
+
+        /* Decorative Edge Accents */
+        .sns-edge-leaf-right {
+            position: absolute;
+            right: -24px;
+            top: 40px;
+            width: 170px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .sns-edge-leaf-left {
+            position: absolute;
+            left: -24px;
+            top: 24px;
+            width: 150px;
+            opacity: 0.35;
+            transform: scaleX(-1);
+            pointer-events: none;
+        }
+
+        /* Multi-Image Asymmetric Collage */
+        .sns-collage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .sns-collage-stack {
+            display: grid;
+            grid-template-rows: 230px 230px;
+            gap: 20px;
+        }
+
+        .sns-collage-main {
+            height: 480px;
+            overflow: hidden;
+            border: 1px solid var(--sns-sand);
+            background: var(--sns-ivory);
+        }
+
+        .sns-collage-stack > div {
+            overflow: hidden;
+            border: 1px solid var(--sns-sand);
+            background: var(--sns-ivory);
+        }
+
+        .sns-collage-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sns-collage-grid img:hover { transform: scale(1.04); }
+
+        @media (max-width: 900px) {
+            .sns-collage-grid { grid-template-columns: 1fr; }
+            .sns-anchor-bar { gap: 20px; flex-wrap: wrap; }
+        }
+
+        /* Copper Editorial Banner Strip (Reference 6) */
+        .sns-copper-banner {
+            background-color: var(--sns-copper);
+            color: #F5EFE6;
+            padding: 56px 5%;
+            text-align: center;
+            border-top: 2px solid var(--sns-champagne);
+        }
+
+        .sns-newsletter-input-wrap {
+            max-width: 460px;
+            margin: 24px auto 0;
+            display: flex;
+            background: #FFFFFF;
+            padding: 4px;
+        }
+
+        .sns-newsletter-input-wrap input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--sns-espresso);
+        }
+
+        .sns-newsletter-input-wrap button {
+            background: var(--sns-espresso);
+            color: #F5EFE6;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.25s ease;
+        }
+
+        .sns-newsletter-input-wrap button:hover {
+            background: var(--sns-copper);
+        }
+
+        /* === SMOOTH SLIDE-UP SCROLL ANIMATION === */
+.sns-slide-up {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.sns-slide-up.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sns-slide-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Minimalist Sub-Header -->
+    <div class="sns-sub-header">
+        <div class="sns-sub-header-inner">
+            <a href="about.html" class="sns-sub-header-left">
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <line x1="0" y1="1" x2="16" y2="1"></line>
+                    <line x1="0" y1="5.5" x2="16" y2="5.5"></line>
+                    <line x1="0" y1="10" x2="16" y2="10"></line>
+                </svg>
+                <span>OUR WORLD</span>
+            </a>
+
+            <a href="index.html" class="sns-sub-header-center" aria-label="Shads N Shadow Home">
+                <img src="assets/logo.png" alt="Shads N Shadow Emblem">
+                <span class="sns-sub-header-wordmark">shads n shadow</span>
+            </a>
+
+            <a href="collections.html" class="sns-sub-header-right">
+                SHOP
+            </a>
+        </div>
+    </div>
+
+    <!-- Full-Bleed Architectural Hero -->
+    <section class="sns-story-hero">
+        <img src="assets/open.png" alt="Shads N Shadow Architectural Interiors">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#29231F]/80 via-[#29231F]/20 to-transparent"></div>
+        <div class="sns-story-hero-caption">
+            <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D5B77D] block mb-2">THE EXPERIENCE</span>
+            <h1 class="font-editorial text-4xl sm:text-6xl font-normal leading-tight">Comfort, Without Compromise.</h1>
+        </div>
+    </section>
+
+    <!-- Section Sub-Navigation -->
+    <nav class="sns-anchor-bar" aria-label="Our Story Sections">
+        <a href="#our-journey" class="sns-anchor-link active">OUR JOURNEY</a>
+        <a href="#milestones" class="sns-anchor-link">MILESTONES</a>
+        <a href="#craft-ethos" class="sns-anchor-link">CRAFT ETHOS</a>
+    </nav>
+
+    <!-- Intro Statement + Botanical Accent -->
+    <section id="our-journey" class="relative py-20 px-[5%] max-w-4xl mx-auto text-center">
+        <svg class="sns-edge-leaf-right" viewBox="0 0 160 220" fill="none" stroke="#B96749" stroke-width="1.2">
+            <path d="M140 10 C80 50, 40 120, 20 210"></path>
+            <path d="M95 55 C65 45, 45 55, 30 70"></path>
+            <path d="M72 105 C45 95, 25 108, 12 125"></path>
+            <path d="M50 155 C28 148, 14 158, 4 174"></path>
+        </svg>
+
+        <h2 class="font-editorial text-3xl sm:text-5xl font-normal text-[#29231F] leading-snug mb-6 sns-slide-up">
+    From private villas to quiet studios...<br>
+    A celebration of light, shade, and space
+</h2>
+<p class="text-sm sm:text-[15px] text-[#5C554C] leading-relaxed max-w-2xl mx-auto mb-10 sns-slide-up">
+    Shads N Shadow is an architectural shading and interior finishing studio across the UAE...
+</p>
+
+        <!-- Minimalist Architectural Crest Divider -->
+        <div class="flex items-center justify-center gap-4 max-w-xl mx-auto">
+            <span class="h-[1px] flex-1 bg-[#E4D8C9]"></span>
+            <span class="font-editorial italic text-lg text-[#B96749]">Shads N Shadow</span>
+            <span class="h-[1px] flex-1 bg-[#E4D8C9]"></span>
+        </div>
+    </section>
+
+    <!-- Asymmetric Collage + Story Block (Reference 3) -->
+    <section id="milestones" class="py-12 px-[5%] max-w-[1380px] mx-auto">
+        <div class="sns-collage-grid">
+            <div class="sns-collage-stack">
+                <div><img src="assets/consult1.jpg" alt="On-site swatch consultation"></div>
+                <div><img src="assets/detail.jpg" alt="Precision fabric tailoring"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-6 sns-collage-main">
+                    <img src="assets/home.jpg" alt="Architectural shading craftsmanship">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-[#29231F]">Born from Light &amp; Space</h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                        Shads N Shadow began with a clear conviction: living in the UAE shouldn't mean sacrificing natural light to harsh afternoon heat or settling for generic off-the-shelf window dressings.
+                    </p>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                        Instead of guessing from distant screens, we bring curated fabric books, solar weaves, and Somfy motorization samples straight to your home or site—measuring every opening to the millimetre and delivering seamless installation across residential and commercial spaces.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote & Portrait Split Block (Reference 4) -->
+    <section id="craft-ethos" class="relative py-24 px-[5%] max-w-[1280px] mx-auto">
+        <svg class="sns-edge-leaf-left" viewBox="0 0 160 220" fill="none" stroke="#B96749" stroke-width="1.2">
+            <path d="M140 10 C80 50, 40 120, 20 210"></path>
+            <path d="M95 55 C65 45, 45 55, 30 70"></path>
+            <path d="M72 105 C45 95, 25 108, 12 125"></path>
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5">
+                <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-[#29231F]">Our Craft Ethos</h3>
+                <blockquote class="font-editorial italic text-xl sm:text-2xl text-[#29231F] leading-relaxed border-l-2 border-[#B96749] pl-5">
+                    &ldquo;True luxury in a room is felt before it is seen—in the quiet glide of a shade, the softened warmth of midday light, and the calm of a space built to endure.&rdquo;
+                </blockquote>
+                <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                    Every project starts with listening to how you live and work. From thermal-insulating honeycomb shades and double-height ripplefold drapery to bioclimatic pergolas and acoustic partitions, each detail is engineered to balance everyday function with timeless restraint.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-5">
+                    <a href="our-approach.html" class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#B96749] hover:text-[#29231F] underline underline-offset-4">
+                        Explore Our Approach &rarr;
+                    </a>
+                    <a href="contact.html" class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#29231F] hover:text-[#B96749] underline underline-offset-4">
+                        Book Free Site Visit &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="h-[420px] sm:h-[480px] overflow-hidden border border-[#E4D8C9] bg-[#F5EFE6]">
+                    <img src="assets/consult3.jpg" alt="Architectural Villa Shading" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Newsletter Strip (Reference 6) -->
+    <section class="sns-copper-banner">
+        <div class="max-w-3xl mx-auto">
+            <h3 class="text-xs font-bold tracking-[0.22em] uppercase mb-2">BE IN THE KNOW</h3>
+            <p class="text-xs sm:text-sm text-[#F5EFE6]/90 leading-relaxed">
+                Receive updates on new architectural collections, seasonal shading offers, and private consultations across the UAE.
+            </p>
+            <form class="sns-newsletter-input-wrap" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing to Shads N Shadow.');">
+                <input type="email" placeholder="Enter Email Address" required aria-label="Email Address">
+                <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-chevron-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Unified Dark Luxury Footer -->
+    <footer id="sns-footer" class="sns-footer">
+        <div class="sns-footer-container">
+            <div class="sns-footer-col sns-footer-brand">
+                <a href="index.html" class="sns-footer-logo">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo">
+                    <div>
+                        <span class="sns-f-name">SHADS</span>
+                        <span class="sns-f-sub">N SHADOW</span>
+                    </div>
+                </a>
+                <p>
+                    Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.
+                </p>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Featured Collections</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="collections.html?category=window-shades">Window Shades</a></li>
+                    <li><a href="collections.html?category=curtains">Curtains &amp; Drapery</a></li>
+                    <li><a href="collections.html?category=pergolas">Pergolas &amp; Awnings</a></li>
+                    <li><a href="collections.html?category=partitions">Office Work Stations</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Direct Contact</h4>
+                <ul>
+                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer">WhatsApp Consultation ↗</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sns-footer-bottom">
+            <p>&copy; <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#our-journey" class="sns-back-to-top">Back to top &uarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
+    </script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Automatically mark key content elements inside main sections so you don't have to tag every single line manually
+    const targets = document.querySelectorAll(
+        "#our-journey h2, #our-journey p, #our-journey .flex, " +
+        "#milestones .sns-collage-stack > div, #milestones .sns-collage-main, #milestones h3, #milestones p, " +
+        "#craft-ethos h3, #craft-ethos blockquote, #craft-ethos p, #craft-ethos .pt-2, #craft-ethos .h-\\[420px\\], #craft-ethos .sm\\:h-\\[480px\\], " +
+        ".sns-copper-banner h3, .sns-copper-banner p, .sns-copper-banner form, " +
+        ".sns-slide-up"
+    );
+
+    targets.forEach((el, idx) => {
+        el.classList.add("sns-slide-up");
+        // Subtle stagger for items in the same group
+        const delay = (idx % 4) * 75;
+        el.style.transitionDelay = `${delay}ms`;
+    });
+
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+});
+</script>
+</body>
+</html>

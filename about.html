@@ -900,15 +900,15 @@
             </div>
             <!-- Slide 2 -->
             <div class="sns-ge-slide">
-                <img src="assets/Curtains - Ripplefold Main & Sheer 02.jpg" alt="Motorized Ripplefold Drapery">
+                <img src="assets/try2.jpg" alt="Motorized Ripplefold Drapery">
             </div>
             <!-- Slide 3 -->
             <div class="sns-ge-slide">
-                <img src="assets/BIOCLIMATIC PERGOLA 02.png" alt="Bioclimatic Outdoor Living">
+                <img src="assets/try3.jpg" alt="Bioclimatic Outdoor Living">
             </div>
             <!-- Slide 4 -->
             <div class="sns-ge-slide">
-                <img src="assets/GLASS PARTITIONS 03.jfif" alt="Acoustic Glass Partitions">
+                <img src="assets/banner4.png" alt="Acoustic Glass Partitions">
             </div>
         </div>
 
@@ -930,37 +930,45 @@
         <!-- Bottom 4-Column Story Tabs & Progress Bars (Sample Text) -->
         <div class="sns-ge-bottom-nav">
 
-            <!-- Column 01 -->
-            <div class="sns-ge-tab is-active" data-slide="0">
-                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-                <span class="sns-ge-cat">THE EXPERIENCE</span>
-                <h2 class="sns-ge-title">Comfort, Without Compromise</h2>
-                <a href="collections.html?category=window-shades" class="sns-ge-link">OUR STORY &rsaquo;</a>
-            </div>
+<!-- Column 01 -->
+<div class="sns-ge-tab is-active" data-slide="0" data-href="our-story.html" style="cursor: pointer;">
+    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+    <span class="sns-ge-cat">THE EXPERIENCE</span>
+    <h2 class="sns-ge-title">
+        <a href="our-story.html" style="color: inherit; text-decoration: none;">Comfort, Without Compromise</a>
+    </h2>
+    <a href="our-story.html" class="sns-ge-link">OUR STORY &rsaquo;</a>
+</div>
 
-            <!-- Column 02 -->
-            <div class="sns-ge-tab" data-slide="1">
-                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-                <span class="sns-ge-cat">THE DETAILS</span>
-                <h2 class="sns-ge-title">An Eye for the Unnoticed</h2>
-                <a href="collections.html?category=curtains" class="sns-ge-link">OUR APPROACH &rsaquo;</a>
-            </div>
+<!-- Column 02 -->
+<div class="sns-ge-tab" data-slide="1" data-href="our-approach.html" style="cursor: pointer;">
+    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+    <span class="sns-ge-cat">THE DETAILS</span>
+    <h2 class="sns-ge-title">
+        <a href="our-approach.html" style="color: inherit; text-decoration: none;">An Eye for the Unnoticed</a>
+    </h2>
+    <a href="our-approach.html" class="sns-ge-link">OUR APPROACH &rsaquo;</a>
+</div>
 
-            <!-- Column 03 -->
-            <div class="sns-ge-tab" data-slide="2">
-                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-                <span class="sns-ge-cat">THE ATMOSPHERE</span>
-                <h2 class="sns-ge-title">The Feeling of Being Home</h2>
-                <a href="collections.html?category=pergolas" class="sns-ge-link">EXPLORE MORE &rsaquo;</a>
-            </div>
+<!-- Column 03 -->
+<div class="sns-ge-tab" data-slide="2" data-href="explore-more.html" style="cursor: pointer;">
+    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+    <span class="sns-ge-cat">THE ATMOSPHERE</span>
+    <h2 class="sns-ge-title">
+        <a href="explore-more.html" style="color: inherit; text-decoration: none;">The Feeling of Being Home</a>
+    </h2>
+    <a href="explore-more.html" class="sns-ge-link">EXPLORE MORE &rsaquo;</a>
+</div>
 
-            <!-- Column 04 -->
-            <div class="sns-ge-tab" data-slide="3">
-                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-                <span class="sns-ge-cat">THE FINISHING TOUCH</span>
-                <h2 class="sns-ge-title">Nothing Left to Chance</h2>
-                <a href="collections.html?category=partitions" class="sns-ge-link">OUR CRAFT &rsaquo;</a>
-            </div>
+<!-- Column 04 -->
+<div class="sns-ge-tab" data-slide="3" data-href="our-craft.html" style="cursor: pointer;">
+    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+    <span class="sns-ge-cat">THE FINISHING TOUCH</span>
+    <h2 class="sns-ge-title">
+        <a href="our-craft.html" style="color: inherit; text-decoration: none;">Designed to Live With, Not Just Look At</a>
+    </h2>
+    <a href="our-craft.html" class="sns-ge-link">OUR CRAFT &rsaquo;</a>
+</div>
 
         </div>
     </section>
@@ -1162,11 +1170,19 @@
     }
 
     tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-            const target = parseInt(tab.dataset.slide, 10);
-            goToSlide(target);
-        });
+    tab.addEventListener("click", (e) => {
+        const href = tab.dataset.href;
+        const clickedLink = e.target.closest("a");
+
+        if (href && (clickedLink || tab.classList.contains("is-active"))) {
+            window.location.href = href;
+            return;
+        }
+
+        const target = parseInt(tab.dataset.slide, 10);
+        goToSlide(target);
     });
+});
 
     // Start initial timer
     restartAutoPlay();
