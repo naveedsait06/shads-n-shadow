@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | Shads N Shadow UAE</title>
+
+    <!-- Anti-FOUC Critical First-Paint Shield -->
+    <style>
+        .sns-mega-panel,
+        .sns-currency-menu {
+            display: none;
+        }
+
+        html.sns-loading body {
+            opacity: 0;
+        }
+
+        body {
+            opacity: 1;
+            transition: opacity 0.25s ease-out;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('sns-loading');
+        window.addEventListener('DOMContentLoaded', function () {
+            requestAnimationFrame(function () {
+                document.documentElement.classList.remove('sns-loading');
+            });
+        });
+        setTimeout(function () {
+            document.documentElement.classList.remove('sns-loading');
+        }, 600);
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sns-espresso: #29231F;
+            --sns-dark: #211f1c;
+            --sns-ivory: #F5EFE6;
+            --sns-parchment: #FBF8F3;
+            --sns-copper: #B96749;
+            --sns-champagne: #D5B77D;
+            --sns-sand: #E4D8C9;
+            --sns-muted: #5C554C;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--sns-parchment);
+            color: var(--sns-espresso);
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #B96749;
+            color: #F5EFE6;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            width: 100%;
+            padding: 11px 0;
+            border-bottom: 1px solid #D5B77D;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            gap: 60px;
+            will-change: transform;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-track span {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .announcement-bar:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Header & Mega Menu Styles */
+        .sns-header {
+            position: relative;
+            z-index: 1000;
+            background: rgba(245, 239, 230, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(41, 35, 31, 0.10);
+            transition: box-shadow 0.35s ease, background 0.35s ease;
+        }
+
+        .sns-header.scrolled {
+            box-shadow: 0 8px 30px rgba(41, 35, 31, 0.08);
+        }
+
+        .sns-header-inner {
+            max-width: 1500px;
+            height: 88px;
+            padding: 0 5%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            position: relative;
+        }
+
+        .sns-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .sns-brand-icon {
+            width: 47px;
+            height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid rgba(213, 183, 125, 0.65);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .sns-brand-icon img {
+            width: 27px;
+            height: 27px;
+            object-fit: contain;
+        }
+
+        .sns-brand:hover .sns-brand-icon {
+            border-color: var(--sns-copper);
+            transform: rotate(-8deg);
+        }
+
+        .sns-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .sns-brand-name {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 31px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            color: var(--sns-espresso);
+            line-height: 0.95;
+        }
+
+        .sns-brand-sub {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            color: var(--sns-copper);
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .sns-desktop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 2.3vw, 36px);
+            flex: 1;
+            height: 100%;
+        }
+
+        .sns-nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .sns-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--sns-espresso);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .sns-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--sns-copper);
+            transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .sns-nav-link:hover,
+        .sns-nav-link.active,
+        .sns-nav-item:hover .sns-nav-link {
+            color: var(--sns-copper);
+        }
+
+        .sns-nav-link:hover::after,
+        .sns-nav-link.active::after,
+        .sns-nav-item:hover .sns-nav-link::after {
+            width: 100%;
+        }
+
+        .sns-mega-panel {
+            position: fixed;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            top: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid var(--sns-sand);
+            border-bottom: 1px solid var(--sns-sand);
+            box-shadow: 0 24px 48px rgba(41, 35, 31, 0.09);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
+            z-index: 999;
+        }
+
+        .sns-nav-item:hover .sns-mega-panel {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .sns-mega-container {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 36px 5% 42px;
+        }
+
+        .sns-mega-6col {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr 1.15fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .sns-mega-5col {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1.1fr 1.1fr 1.1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .sns-mega-container h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            margin: 0 0 14px;
+        }
+
+        .sns-mega-feature-col {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-espresso);
+        }
+
+        .sns-mega-tall-img {
+            width: 100%;
+            height: 265px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-med-img {
+            display: block;
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-tall-img img,
+        .sns-mega-med-img img,
+        .sns-mega-mini-card img,
+        .sns-mega-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.3, 1);
+        }
+
+        .sns-mega-feature-col:hover .sns-mega-tall-img img,
+        .sns-mega-med-img:hover img,
+        .sns-mega-mini-card:hover img,
+        .sns-mega-visual-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .sns-mega-discover {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #5C554C;
+            transition: color 0.2s ease;
+        }
+
+        .sns-mega-feature-col:hover .sns-mega-discover,
+        .sns-mega-visual-card:hover span {
+            color: var(--sns-copper);
+        }
+
+        .sns-mega-stack-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sns-mega-stack-col h4 {
+            margin-bottom: 2px;
+        }
+
+        .sns-mega-mini-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-decoration: none;
+            color: #4A443D;
+            font-size: 11.5px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .sns-mega-mini-card img {
+            width: 100%;
+            height: 76px;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-mini-card:hover {
+            color: var(--sns-copper);
+        }
+
+        .sns-mega-links-col {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .sns-mega-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sns-mega-group a {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #5C554C;
+            text-decoration: none;
+            padding: 4.5px 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .sns-mega-group a:hover {
+            color: var(--sns-copper);
+            transform: translateX(3px);
+        }
+
+        .sns-mega-visual-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-espresso);
+        }
+
+        .sns-mega-portrait {
+            width: 100%;
+            height: 235px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-visual-card span {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #5C554C;
+            transition: color 0.2s ease;
+        }
+
+        .sns-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            flex-shrink: 0;
+        }
+
+        .sns-currency {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--sns-espresso);
+            text-decoration: none;
+        }
+
+        .sns-currency img {
+            width: 19px;
+            height: 14px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .sns-quote-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            background: var(--sns-copper);
+            color: #FFFFFF;
+            padding: 14px 21px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--sns-copper);
+            border-radius: 3px;
+            transition: all 0.35s ease;
+            white-space: nowrap;
+        }
+
+        .sns-quote-btn:hover {
+            background: var(--sns-espresso);
+            border-color: var(--sns-espresso);
+            transform: translateY(-2px);
+        }
+
+        .sns-mobile-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--sns-sand);
+            color: var(--sns-espresso);
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .sns-mobile-menu {
+            display: none;
+            background: var(--sns-ivory);
+            border-top: 1px solid var(--sns-sand);
+            padding: 15px 6% 25px;
+        }
+
+        .sns-mobile-menu.open {
+            display: block;
+        }
+
+        .sns-mobile-link {
+            display: block;
+            padding: 16px 0;
+            color: var(--sns-espresso);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--sns-sand);
+        }
+
+        .sns-mobile-quote {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1050px) {
+            .sns-desktop-nav { display: none; }
+            .sns-mobile-toggle { display: inline-flex; }
+        }
+
+        /* Hero Editorial Banner */
+        .sns-hiw-hero {
+            position: relative;
+            height: 56vh;
+            min-height: 400px;
+            max-height: 580px;
+            overflow: hidden;
+            background: var(--sns-espresso);
+        }
+
+        .sns-hiw-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.72);
+        }
+
+        .sns-hiw-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(41, 35, 31, 0.35) 0%,
+                rgba(41, 35, 31, 0.82) 100%
+            );
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5% 52px;
+        }
+
+        /* 4-Step Editorial Process Cards */
+        .sns-step-card {
+            position: relative;
+            background: #FFFFFF;
+            border: 1px solid rgba(213, 183, 125, 0.45);
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease;
+        }
+
+        .sns-step-card::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--sns-copper), var(--sns-champagne));
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sns-step-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--sns-champagne);
+            box-shadow: 0 22px 46px rgba(41, 35, 31, 0.08);
+        }
+
+        .sns-step-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .sns-step-num {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--sns-copper);
+        }
+
+        .sns-step-pill {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sns-muted);
+            background: var(--sns-ivory);
+            border: 1px solid var(--sns-sand);
+            padding: 6px 11px;
+        }
+
+        .sns-check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: var(--sns-muted);
+        }
+
+        .sns-check-list i {
+            color: var(--sns-copper);
+            font-size: 11px;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        /* Slide-Up Scroll Reveal */
+        .sns-slide-up {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .sns-slide-up.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-[#FBF8F3] text-[#29231F] selection:bg-[#B96749] selection:text-white">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="marquee-track">
+            <span>
+                <i class="fa-solid fa-tag text-[#D5B77D] mr-2"></i>UP TO 20% OFF ON ORDERS OF MORE THAN THREE ITEMS
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-solid fa-ruler-combined text-[#D5B77D] mr-2"></i>FREE ON-SITE LASER MEASUREMENT &amp; SWATCH TOUR ACROSS UAE
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-brands fa-whatsapp text-[#D5B77D] mr-2"></i>WHATSAPP US FOR INSTANT QUOTES ↗
+            </span>
+            <span aria-hidden="true">
+                <i class="fa-solid fa-tag text-[#D5B77D] mr-2"></i>UP TO 20% OFF ON ORDERS OF MORE THAN THREE ITEMS
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-solid fa-ruler-combined text-[#D5B77D] mr-2"></i>FREE ON-SITE LASER MEASUREMENT &amp; SWATCH TOUR ACROSS UAE
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                <i class="fa-brands fa-whatsapp text-[#D5B77D] mr-2"></i>WHATSAPP US FOR INSTANT QUOTES ↗
+            </span>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER WITH FULL-WIDTH MEGA MENUS -->
+    <header class="sns-header" id="snsHeader">
+        <div class="sns-header-inner">
+
+            <!-- BRAND LOGO -->
+            <a href="index.html" class="sns-brand" aria-label="Shads N Shadow Home">
+                <div class="sns-brand-icon">
+                    <img src="assets/logo.png" alt="" width="27" height="27">
+                </div>
+                <div class="sns-brand-text">
+                    <span class="sns-brand-name">SHADS</span>
+                    <span class="sns-brand-sub">N SHADOW</span>
+                </div>
+            </a>
+
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="sns-desktop-nav" aria-label="Main navigation">
+
+                <!-- 1. HOME DROPDOWN -->
+                <div class="sns-nav-item sns-dropdown-hover">
+                    <a href="index.html" class="sns-nav-link">
+                        Home <i class="fa-solid fa-chevron-down text-[8px] ml-1.5"></i>
+                    </a>
+                    <div class="sns-mega-panel">
+                        <div class="sns-mega-container sns-mega-6col">
+                            <a href="collections.html?category=pergolas" id="architecturalShadingLink" class="sns-mega-feature-col">
+                                <h4>ARCHITECTURAL SHADING</h4>
+                                <div class="sns-mega-tall-img">
+                                    <img src="assets/AWNINGS.png" alt="Architectural Shading">
+                                </div>
+                                <span class="sns-mega-discover">Discover &rarr;</span>
+                            </a>
+
+                            <div class="sns-mega-stack-col">
+                                <h4>FEATURED</h4>
+                                <a href="collections.html?category=window-shades" class="sns-mega-mini-card">
+                                    <img src="assets/Polycarbonate rolling shutters.png" alt="Solar Blinds">
+                                    <span>Roller Blinds</span>
+                                </a>
+                                <a href="collections.html?category=curtains" class="sns-mega-mini-card">
+                                    <img src="assets/Curtains - Ripplefold Main & Sheer 02.jpg" alt="Motorized Curtains">
+                                    <span>Motorized Curtains</span>
+                                </a>
+                                <a href="collections.html?category=pergolas" class="sns-mega-mini-card">
+                                    <img src="assets/BIOCLIMATIC PERGOLA 02.png" alt="Outdoor Pergolas">
+                                    <span>Bioclimatic Pergolas</span>
+                                </a>
+                            </div>
+
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>WINDOW SHADES</h4>
+                                    <a href="blinds-and-shades.html">Roller Blinds</a>
+                                    <a href="blinds-and-shades.html">Tailored Roman Blinds</a>
+                                    <a href="blinds-and-shades.html">Duette Honeycomb</a>
+                                    <a href="blinds-and-shades.html">Skylight Shades</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIORS</h4>
+                                    <a href="collections.html">Glass Partitions</a>
+                                    <a href="collections.html">Office Cabinets</a>
+                                    <a href="collections.html">Ceilings</a>
+                                    <a href="collections.html">Wall Panels</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>EXTERIORS</h4>
+                                    <a href="blinds-and-shades.html">Retractable Pergola</a>
+                                    <a href="blinds-and-shades.html">Car Park Shades</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>CURTAINS &amp; CABINETS</h4>
+                                    <a href="collections.html">Double-Height Curtains</a>
+                                    <a href="collections.html">Ripple Fold Sheers</a>
+                                    <a href="collections.html">Pinch Pleat Curtains</a>
+                                    <a href="collections.html">Shelfes &amp; Cabinets</a>
+                                    <a href="collections.html">Office Work Station</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIOR FIT-OUTS</h4>
+                                    <a href="collections.html">Acoustic Glass Partitions</a>
+                                    <a href="collections.html">Wall Paper Works</a>
+                                    <a href="collections.html">Wood Wall Panels</a>
+                                    <a href="collections.html">Carpet Flooring</a>
+                                    <a href="collections.html">Fabric Ceiling Pods</a>
+                                    <a href="collections.html">Gypsum Ceiling Works</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-stack-col">
+                                <h4>EXTERIOR LIVING</h4>
+                                <a href="collections.html?category=partitions" class="sns-mega-mini-card">
+                                    <img src="assets/OFFICE WORK STATIONS.png" alt="Office Work Stations">
+                                    <span>Office Work Stations</span>
+                                </a>
+                                <a href="collections.html?category=interiors" class="sns-mega-mini-card">
+                                    <img src="assets/WALL PAPER WORKS.png" alt="Wall Wallpapers">
+                                    <span>Wall Wallpapers</span>
+                                </a>
+                            </div>
+
+                            <div class="sns-mega-feature-col">
+                                <h4>CUSTOMIZED CRAFT</h4>
+                                <a href="collections.html?category=interiors" class="sns-mega-med-img">
+                                    <img src="assets/Curtains - Ripplefold Main & Sheer 02.jpg" alt="Bespoke Craft">
+                                </a>
+                                <div class="sns-mega-group mt-3">
+                                    <a href="collections.html?category=interiors">Fabric Baffel Ceiling</a>
+                                    <a href="collections.html?category=interiors">Gypsm Ceiling</a>
+                                    <a href="contact.html">Trade &amp; Architects</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>SHOWROOM &amp; SUPPORT</h4>
+                                    <a href="about.html#faq">FAQs &amp; Warranty</a>
+                                    <a href="contact.html">Book Consultation</a>
+                                    <a href="collections.html">Featured Collections</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. COLLECTIONS DROPDOWN -->
+                <div class="sns-nav-item sns-dropdown-hover">
+                    <a href="collections.html" class="sns-nav-link">
+                        Collections <i class="fa-solid fa-chevron-down text-[8px] ml-1.5"></i>
+                    </a>
+                    <div class="sns-mega-panel">
+                        <div class="sns-mega-container sns-mega-5col">
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>DIVISIONS</h4>
+                                    <a href="collections.html?category=window-shades">WINDOW SHADES</a>
+                                    <a href="collections.html?category=curtains">CURTAINS &amp; DRAPERY</a>
+                                    <a href="collections.html?category=pergolas">PERGOLAS &amp; AWNINGS</a>
+                                    <a href="collections.html?category=partitions">OFFICE WORK STATIONS</a>
+                                    <a href="collections.html?category=interiors">CEILINGS &amp; WALLS</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>PACKAGES</h4>
+                                    <a href="collections.html">Full Villa Bundle (20% Off)</a>
+                                    <a href="collections.html">Commercial Fit-Out</a>
+                                </div>
+                            </div>
+
+                            <a href="collections.html?category=curtains" class="sns-mega-visual-card">
+                                <h4>DRAPERY</h4>
+                                <div class="sns-mega-portrait"><img src="assets/Curtains - Ripplefold.jfif" alt="Drapery"></div>
+                                <span>Discover &rarr;</span>
+                            </a>
+
+                            <a href="collections.html?category=pergolas" class="sns-mega-visual-card">
+                                <h4>PERGOLAS</h4>
+                                <div class="sns-mega-portrait"><img src="assets/BIOCLIMATIC PERGOLA 01.jfif" alt="Pergolas"></div>
+                                <span>Explore &rarr;</span>
+                            </a>
+
+                            <a href="collections.html?category=partitions" class="sns-mega-visual-card">
+                                <h4>PARTITIONS</h4>
+                                <div class="sns-mega-portrait"><img src="assets/GLASS PARTITIONS 02.jfif" alt="Partitions"></div>
+                                <span>Discover &rarr;</span>
+                            </a>
+
+                            <a href="collections.html?category=interiors" class="sns-mega-visual-card">
+                                <h4>WOOD WORKS</h4>
+                                <div class="sns-mega-portrait"><img src="assets/VENETIAN BLINDS WOOD 01.png" alt="Wood Works"></div>
+                                <span>Explore &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ABOUT US DROPDOWN -->
+                <div class="sns-nav-item sns-dropdown-hover">
+                    <a href="about.html" class="sns-nav-link">
+                        About Us <i class="fa-solid fa-chevron-down text-[8px] ml-1.5"></i>
+                    </a>
+                    <div class="sns-mega-panel">
+                        <div class="sns-mega-container sns-mega-6col">
+                            <div class="sns-mega-feature-col">
+                                <h4>OUR WORLD</h4>
+                                <a href="story-detail.html?topic=our-brand-story" class="sns-mega-med-img mb-3">
+                                    <img src="assets/story.png" alt="About Shads N Shadow">
+                                </a>
+                                <div class="sns-mega-group">
+                                    <a href="story-detail.html?topic=our-brand-story">Our Brand Story</a>
+                                    <a href="story-detail.html?topic=milestones-and-growth">Milestones &amp; Growth</a>
+                                    <a href="story-detail.html?topic=architectural-portfolio">Architectural Portfolio</a>
+                                    <a href="story-detail.html?topic=iconic-uae-villas">Iconic UAE Villas</a>
+                                </div>
+                                <h4 class="mt-4">BRAND VALUES</h4>
+                                <div class="sns-mega-group">
+                                    <a href="story-detail.html?topic=precision-and-quality">Precision &amp; Quality</a>
+                                    <a href="story-detail.html?topic=sustainability-and-heat-control">Sustainability &amp; Heat Control</a>
+                                    <a href="story-detail.html?topic=somfy-smart-partnership">Somfy Smart Partnership</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>DESIGN PHILOSOPHY</h4>
+                                    <a href="story-detail.html?topic=minimalist-aesthetics">Minimalist Aesthetics</a>
+                                    <a href="story-detail.html?topic=thermal-efficiency">Thermal Efficiency</a>
+                                    <a href="story-detail.html?topic=custom-color-matching">Custom Color Matching</a>
+                                    <a href="story-detail.html?topic=bespoke-stitching">Bespoke Stitching</a>
+                                    <a href="story-detail.html?topic=acoustic-engineering">Acoustic Engineering</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-feature-col">
+                                <h4>SHOWROOM EXPERIENCE</h4>
+                                <a href="story-detail.html?topic=book-swatch-visit" class="sns-mega-tall-img">
+                                    <img src="assets/showroom.png" alt="Showroom Experience">
+                                </a>
+                                <div class="sns-mega-group mt-3">
+                                    <a href="story-detail.html?topic=book-swatch-visit">Book Swatch Visit</a>
+                                    <a href="story-detail.html?topic=free-site-measurement">Free Site Measurement</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-stack-col">
+                                <h4>PROJECT STORIES</h4>
+                                <a href="story-detail.html?topic=emirates-hills-villa-shading" class="sns-mega-mini-card">
+                                    <img src="assets/emirate.png" alt="Emirates Hills Villa">
+                                    <span>Emirates Hills Villa Shading</span>
+                                </a>
+                                <a href="story-detail.html?topic=downtown-penthouse-curtains" class="sns-mega-mini-card">
+                                    <img src="assets/penthouse.png" alt="Downtown Dubai Penthouse">
+                                    <span>Downtown Penthouse Curtains</span>
+                                </a>
+                                <a href="story-detail.html?topic=palm-jumeirah-bioclimatic-pergolas" class="sns-mega-mini-card">
+                                    <img src="assets/per.png" alt="Palm Jumeirah Pergola">
+                                    <span>Palm Jumeirah Bioclimatic Pergolas</span>
+                                </a>
+                            </div>
+
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4 class="text-xs font-bold mb-2">CLIENT GUIDES</h4>
+                                    <a href="story-detail.html?topic=shading-anita-lal-style" class="font-bold text-[#29231F]">Shading: Anita Lal Style</a>
+                                    <a href="story-detail.html?topic=choosing-motorized-tracks">Choosing Motorized Tracks</a>
+                                    <a href="story-detail.html?topic=blockout-vs-sunscreen-fabrics">Blockout vs Sunscreen Fabrics</a>
+                                    <a href="story-detail.html?topic=pergola-maintenance-guide">Pergola Maintenance Guide</a>
+                                    <a href="story-detail.html?topic=hosting-and-interior-styling">Hosting &amp; Interior Styling</a>
+                                    <a href="story-detail.html?topic=acoustic-partition-specs">Acoustic Partition Specs</a>
+                                    <a href="story-detail.html?topic=color-palettes-for-modern-villas">Color Palettes for Modern Villas</a>
+                                </div>
+                            </div>
+
+                            <div class="sns-mega-stack-col">
+                                <h4>FEATURED VIDEOS</h4>
+                                <a href="story-detail.html?topic=precision-stitching-and-fabric-craft" class="sns-mega-mini-card">
+                                    <img src="assets/precision.png" alt="Precision Stitching & Fabric Craft">
+                                    <span>Precision Stitching &amp; Fabric Craft</span>
+                                </a>
+                                <a href="story-detail.html?topic=somfy-smart-motorization-demo" class="sns-mega-mini-card">
+                                    <img src="assets/somfy.png" alt="Somfy Smart Motorization Demo">
+                                    <span>Somfy Smart Motorization Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="how-it-works.html" class="sns-nav-link active" aria-current="page">How It Works</a>
+                <a href="contact.html" class="sns-nav-link">Contact</a>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+            <div class="sns-header-actions">
+                <a href="#" class="sns-currency" aria-label="Currency: UAE Dirham">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="" width="19" height="14">
+                    <span>AED</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 8px;"></i>
+                </a>
+
+                <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20want%20to%20book%20a%20free%20measurement."
+                   target="_blank" rel="noopener noreferrer" class="sns-quote-btn">
+                    Get Free Quote <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+                <button class="sns-mobile-toggle" id="snsMobileToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- MOBILE NAVIGATION -->
+        <nav class="sns-mobile-menu" id="snsMobileMenu" aria-label="Mobile navigation" hidden>
+            <a href="index.html" class="sns-mobile-link">Home</a>
+            <a href="blinds-and-shades.html" class="sns-mobile-link">Blinds &amp; Shades</a>
+            <a href="collections.html" class="sns-mobile-link">All Collections</a>
+            <a href="how-it-works.html" class="sns-mobile-link">How It Works</a>
+            <a href="about.html" class="sns-mobile-link">About Us</a>
+            <a href="contact.html" class="sns-mobile-link">Contact Us</a>
+            <a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer" class="sns-quote-btn sns-mobile-quote">
+                Get Free Quote <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="sns-hiw-hero" aria-label="How It Works">
+        <img src="assets/wall 6.jpg" alt="Architectural Shading Process Across the UAE">
+        <div class="sns-hiw-hero-overlay">
+            <div class="max-w-[1320px] w-full mx-auto text-[#F5EFE6]">
+                <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">
+                    SIMPLE, HASSLE-FREE PROCESS
+                </span>
+                <h1 class="font-editorial text-4xl sm:text-6xl font-normal leading-tight">
+                    How It Works
+                </h1>
+                <p class="font-editorial italic text-xl sm:text-2xl text-[#E4D8C9] mt-2 max-w-2xl">
+                    From complimentary on-site swatch visits and laser measurements to clean installation across the UAE.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-Step Bespoke Process Grid -->
+    <section class="py-24 px-[5%] max-w-[1380px] mx-auto">
+        <div class="max-w-2xl mx-auto text-center mb-16 sns-slide-up">
+            <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-3">
+                STEP BY STEP
+            </span>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] leading-tight mb-4">
+                Thoughtful Execution at Every Stage
+            </h2>
+            <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                Whether you are dressing a single room or fitting out an entire villa or workspace, every step is clear and tailored to your schedule.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Step 01 -->
+            <article class="sns-step-card sns-slide-up">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="sns-step-num">01</span>
+                        <span class="sns-step-pill">CONSULTATION &amp; MEASUREMENT</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
+                        Free Site Visit &amp; Swatch Book Tour
+                    </h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                        We visit your residence, villa, or office with physical fabric sample books and shading options, taking exact laser measurements of every opening.
+                    </p>
+                </div>
+                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
+                    <li><i class="fa-solid fa-check"></i><span>Compare weaves, colors, and light control in your actual room light</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>Accurate laser measurement of window reveals, ceilings, and terraces</span></li>
+                </ul>
+            </article>
+
+            <!-- Step 02 -->
+            <article class="sns-step-card sns-slide-up">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="sns-step-num">02</span>
+                        <span class="sns-step-pill">TRANSPARENT QUOTE</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
+                        Clear Proposal &amp; Material Selection
+                    </h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                        Receive an itemized quotation tailored to your exact measurements and preferences, with guidance on fabrics, linings, and multi-item savings.
+                    </p>
+                </div>
+                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
+                    <li><i class="fa-solid fa-check"></i><span>Clear breakdown with no hidden charges</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>Up to 20% off on orders of more than three items</span></li>
+                </ul>
+            </article>
+
+            <!-- Step 03 -->
+            <article class="sns-step-card sns-slide-up">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="sns-step-num">03</span>
+                        <span class="sns-step-pill">CUSTOM FABRICATION</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
+                        Tailored Production to Exact Specs
+                    </h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                        Once confirmed, every shade, curtain fold, partition, or pergola component is crafted to your exact dimensions and inspected for clean finishing.
+                    </p>
+                </div>
+                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
+                    <li><i class="fa-solid fa-check"></i><span>Typically 7–10 working days for standard custom blinds and curtains</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>Typically 2–3 weeks for pergolas and custom interior fit-outs</span></li>
+                </ul>
+            </article>
+
+            <!-- Step 04 -->
+            <article class="sns-step-card sns-slide-up">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                        <span class="sns-step-num">04</span>
+                        <span class="sns-step-pill">INSTALLATION &amp; HANDOVER</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
+                        Clean Fitting &amp; Final Walkthrough
+                    </h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                        Our installation team mounts every fixture neatly, tests operation and alignment, tidies the space, and walks you through the finished result.
+                    </p>
+                </div>
+                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
+                    <li><i class="fa-solid fa-check"></i><span>Careful mounting and alignment across every room</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>Final walkthrough and ongoing support</span></li>
+                </ul>
+            </article>
+        </div>
+
+        <!-- Consultation CTA Strip -->
+        <div class="mt-16 bg-[#29231F] text-[#F5EFE6] p-10 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-[#D5B77D]/35 sns-slide-up">
+            <div class="max-w-xl">
+                <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">
+                    BOOK YOUR VISIT
+                </span>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-normal mb-2">
+                    Ready to Schedule Your Free Site Visit?
+                </h3>
+                <p class="text-xs sm:text-sm text-[#E4D8C9] leading-relaxed">
+                    Reach out on WhatsApp for quick quotes or submit your project details on our contact page.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20want%20to%20book%20a%20free%20measurement."
+                   target="_blank" rel="noopener noreferrer"
+                   class="bg-[#B96749] hover:bg-[#D5B77D] hover:text-[#29231F] text-white text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                    WhatsApp Consultation &rarr;
+                </a>
+                <a href="contact.html"
+                   class="border border-[#D5B77D]/50 hover:border-[#D5B77D] text-[#F5EFE6] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="mt-16 pt-10 border-t border-[#E4D8C9] flex items-center justify-between sns-slide-up">
+            <a href="index.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#5C554C] hover:text-[#29231F]">&larr; Back to Home</a>
+            <a href="about.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#B96749] hover:text-[#29231F]">Explore About Us &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Unified Dark Luxury Footer -->
+    <footer id="sns-footer" class="sns-footer">
+        <div class="sns-footer-container">
+            <div class="sns-footer-col sns-footer-brand">
+                <a href="index.html" class="sns-footer-logo">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo">
+                    <div>
+                        <span class="sns-f-name">SHADS</span>
+                        <span class="sns-f-sub">N SHADOW</span>
+                    </div>
+                </a>
+                <p>
+                    Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.
+                </p>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Featured Collections</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="blinds-and-shades.html">Blinds &amp; Shades</a></li>
+                    <li><a href="collections.html">Curtains &amp; Drapes</a></li>
+                    <li><a href="collections.html">Pergolas &amp; Exteriors</a></li>
+                    <li><a href="collections.html">Partitions &amp; Wood Works</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Direct Contact</h4>
+                <ul>
+                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer">WhatsApp Consultation ↗</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sns-footer-bottom">
+            <p>&copy; <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#top" class="sns-back-to-top">Back to top &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('snsHeader');
+            const toggle = document.getElementById('snsMobileToggle');
+            const menu = document.getElementById('snsMobileMenu');
+
+            const updateHeader = () => {
+                if (header) header.classList.toggle('scrolled', window.scrollY > 20);
+            };
+            updateHeader();
+            window.addEventListener('scroll', updateHeader, { passive: true });
+
+            if (toggle && menu) {
+                const closeMenu = () => {
+                    menu.classList.remove('open');
+                    menu.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                };
+
+                toggle.addEventListener('click', () => {
+                    const isOpen = !menu.hidden;
+                    if (isOpen) {
+                        closeMenu();
+                    } else {
+                        menu.hidden = false;
+                        menu.classList.add('open');
+                        toggle.setAttribute('aria-expanded', 'true');
+                        toggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    }
+                });
+
+                menu.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', closeMenu);
+                });
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.sns-slide-up').forEach((el, idx) => {
+                el.style.transitionDelay = `${(idx % 3) * 90}ms`;
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

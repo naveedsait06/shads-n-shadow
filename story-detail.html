@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our World | Shads N Shadow UAE</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sns-espresso: #29231F;
+            --sns-ivory: #F5EFE6;
+            --sns-parchment: #FBF8F3;
+            --sns-copper: #B96749;
+            --sns-champagne: #D5B77D;
+            --sns-sand: #E4D8C9;
+            --sns-muted: #5C554C;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--sns-parchment);
+            color: var(--sns-espresso);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
+
+        /* Minimalist Sub-Header */
+        .sns-sub-header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--sns-sand);
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .sns-sub-header-inner {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .sns-sub-header-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            justify-self: start;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            text-decoration: none;
+        }
+
+        .sns-sub-header-left:hover { color: var(--sns-copper); }
+
+        .sns-sub-header-center {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-self: center;
+            text-decoration: none;
+            gap: 4px;
+        }
+
+        .sns-sub-header-center img {
+            height: 28px;
+            width: 28px;
+            object-fit: contain;
+        }
+
+        .sns-sub-header-wordmark {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--sns-copper);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .sns-sub-header-right {
+            justify-self: end;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .sns-sub-header-right:hover { color: var(--sns-copper); }
+
+        /* Editorial Hero Banner */
+        .sns-topic-hero {
+            position: relative;
+            height: 54vh;
+            min-height: 380px;
+            max-height: 560px;
+            overflow: hidden;
+            background: var(--sns-espresso);
+        }
+
+        .sns-topic-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.76);
+        }
+
+        .sns-topic-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(41,35,31,0.25) 0%, rgba(41,35,31,0.78) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5% 48px;
+        }
+
+        .sns-topic-card {
+            background: #FFFFFF;
+            border: 1px solid var(--sns-sand);
+            padding: 32px;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .sns-topic-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--sns-champagne);
+        }
+
+        /* Slide-Up Scroll Reveal */
+        .sns-slide-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .sns-slide-up.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimalist Sub-Header -->
+    <div class="sns-sub-header">
+        <div class="sns-sub-header-inner">
+            <a href="about.html" class="sns-sub-header-left">
+                <span>&larr;</span>
+                <span>OUR WORLD</span>
+            </a>
+
+            <a href="index.html" class="sns-sub-header-center" aria-label="Shads N Shadow Home">
+                <img src="assets/logo.png" alt="Shads N Shadow Emblem">
+                <span class="sns-sub-header-wordmark">shads n shadow</span>
+            </a>
+
+            <a href="collections.html" class="sns-sub-header-right">
+                SHOP
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="sns-topic-hero">
+        <img id="topicHeroImg" src="assets/about us banner.png" alt="Shads N Shadow Editorial">
+        <div class="sns-topic-hero-overlay">
+            <div class="max-w-[1280px] w-full mx-auto text-[#F5EFE6]">
+                <span id="topicCategory" class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">
+                    OUR WORLD
+                </span>
+                <h1 id="topicTitle" class="font-editorial text-4xl sm:text-6xl font-normal leading-tight">
+                    Our Brand Story
+                </h1>
+                <p id="topicSubtitle" class="font-editorial italic text-xl sm:text-2xl text-[#E4D8C9] mt-2 max-w-2xl">
+                    Shaping light, warmth, and architectural calm across the Emirates.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Editorial Content -->
+    <main class="py-20 px-[5%] max-w-[1280px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Article Column -->
+            <div class="lg:col-span-8 space-y-6 sns-slide-up">
+                <blockquote id="topicQuote" class="font-editorial italic text-2xl sm:text-3xl text-[#29231F] leading-snug border-l-2 border-[#B96749] pl-6 py-1">
+                    &ldquo;Thoughtful shading does more than block the sun—it gives a room its quiet rhythm.&rdquo;
+                </blockquote>
+
+                <div id="topicParagraphs" class="space-y-5 text-sm sm:text-[15px] text-[#5C554C] leading-[1.9]"></div>
+
+                <div class="pt-6 flex flex-wrap gap-4">
+                    <a id="topicCtaPrimary" href="contact.html" class="bg-[#29231F] hover:bg-[#B96749] text-[#F5EFE6] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                        Book Free Swatch &amp; Site Visit &rarr;
+                    </a>
+                    <a href="collections.html" class="border border-[#E4D8C9] hover:border-[#29231F] text-[#29231F] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                        Explore Collections
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Highlights Sidebar -->
+            <aside class="lg:col-span-4 space-y-6 sns-slide-up">
+                <div class="sns-topic-card">
+                    <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#B96749] block mb-4">
+                        ATELIER HIGHLIGHTS
+                    </span>
+                    <ul id="topicHighlights" class="space-y-3.5 text-xs sm:text-[13px] text-[#29231F]"></ul>
+                </div>
+
+                <div class="sns-topic-card bg-[#F5EFE6]">
+                    <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#B96749] block mb-3">
+                        MORE IN THIS SECTION
+                    </span>
+                    <div id="topicRelatedLinks" class="flex flex-col gap-2.5 text-xs font-medium text-[#5C554C]"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Bottom Story Navigation -->
+        <div class="mt-20 pt-10 border-t border-[#E4D8C9] flex items-center justify-between sns-slide-up">
+            <a href="about.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#5C554C] hover:text-[#29231F]">&larr; Back to About Us</a>
+            <a href="our-story.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#B96749] hover:text-[#29231F]">Explore Full Story &rarr;</a>
+        </div>
+    </main>
+
+    <!-- Unified Dark Luxury Footer -->
+    <footer id="sns-footer" class="sns-footer">
+        <div class="sns-footer-container">
+            <div class="sns-footer-col sns-footer-brand">
+                <a href="index.html" class="sns-footer-logo">
+                    <img src="assets/logo.png" alt="Shads N Shadow Logo">
+                    <div>
+                        <span class="sns-f-name">SHADS</span>
+                        <span class="sns-f-sub">N SHADOW</span>
+                    </div>
+                </a>
+                <p>
+                    Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.
+                </p>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Featured Collections</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="collections.html?category=window-shades">Window Shades</a></li>
+                    <li><a href="collections.html?category=curtains">Curtains &amp; Drapery</a></li>
+                    <li><a href="collections.html?category=pergolas">Pergolas &amp; Awnings</a></li>
+                    <li><a href="collections.html?category=partitions">Office Work Stations</a></li>
+                </ul>
+            </div>
+
+            <div class="sns-footer-col">
+                <h4>Direct Contact</h4>
+                <ul>
+                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                    <li><a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer">WhatsApp Consultation ↗</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sns-footer-bottom">
+            <p>&copy; <span id="sns-footer-year"></span> SHADS N SHADOW. ALL RIGHTS RESERVED.</p>
+            <a href="#" class="sns-back-to-top">Back to top &uarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
+
+        const MENU_COLUMNS = {
+            "OUR WORLD": [
+                { slug: "our-brand-story", label: "Our Brand Story" },
+                { slug: "milestones-and-growth", label: "Milestones & Growth" },
+                { slug: "architectural-portfolio", label: "Architectural Portfolio" },
+                { slug: "iconic-uae-villas", label: "Iconic UAE Villas" },
+                { slug: "precision-and-quality", label: "Precision & Quality" },
+                { slug: "sustainability-and-heat-control", label: "Sustainability & Heat Control" },
+                { slug: "somfy-smart-partnership", label: "Somfy Smart Partnership" }
+            ],
+            "DESIGN PHILOSOPHY": [
+                { slug: "minimalist-aesthetics", label: "Minimalist Aesthetics" },
+                { slug: "thermal-efficiency", label: "Thermal Efficiency" },
+                { slug: "custom-color-matching", label: "Custom Color Matching" },
+                { slug: "bespoke-stitching", label: "Bespoke Stitching" },
+                { slug: "acoustic-engineering", label: "Acoustic Engineering" }
+            ],
+            "SHOWROOM EXPERIENCE": [
+                { slug: "book-swatch-visit", label: "Book Swatch Visit" },
+                { slug: "free-site-measurement", label: "Free Site Measurement" }
+            ],
+            "PROJECT STORIES": [
+                { slug: "emirates-hills-villa-shading", label: "Emirates Hills Villa Shading" },
+                { slug: "downtown-penthouse-curtains", label: "Downtown Penthouse Curtains" },
+                { slug: "palm-jumeirah-bioclimatic-pergolas", label: "Palm Jumeirah Bioclimatic Pergolas" }
+            ],
+            "CLIENT GUIDES": [
+                { slug: "shading-anita-lal-style", label: "Shading: Anita Lal Style" },
+                { slug: "choosing-motorized-tracks", label: "Choosing Motorized Tracks" },
+                { slug: "blockout-vs-sunscreen-fabrics", label: "Blockout vs Sunscreen Fabrics" },
+                { slug: "pergola-maintenance-guide", label: "Pergola Maintenance Guide" },
+                { slug: "hosting-and-interior-styling", label: "Hosting & Interior Styling" },
+                { slug: "acoustic-partition-specs", label: "Acoustic Partition Specs" },
+                { slug: "color-palettes-for-modern-villas", label: "Color Palettes for Modern Villas" }
+            ],
+            "FEATURED VIDEOS": [
+                { slug: "precision-stitching-and-fabric-craft", label: "Precision Stitching & Fabric Craft" },
+                { slug: "somfy-smart-motorization-demo", label: "Somfy Smart Motorization Demo" }
+            ]
+        };
+
+        const TOPICS = {
+            "our-brand-story": {
+                category: "OUR WORLD",
+                title: "Our Brand Story",
+                subtitle: "From dedicated workshop to bespoke architectural shading across the UAE.",
+                img: "assets/story.png",
+                quote: "Light should never overwhelm a room—it should be shaped with care and quiet poise.",
+                paragraphs: [
+                    "Shads N Shadow began with a clear goal: bring refined, made-to-measure window shades, curtains, partitions, and pergolas directly to homeowners and designers across the UAE.",
+                    "Rather than treating shading as an afterthought at the end of a fit-out, we work alongside your architecture so every fold, track, and louver feels intentional."
+                ],
+                highlights: ["Residential & commercial fit-outs across the UAE", "Custom fabric, solar, and outdoor solutions", "On-site consultations & laser measurements"]
+            },
+            "milestones-and-growth": {
+                category: "OUR WORLD",
+                title: "Milestones & Growth",
+                subtitle: "Expanding from custom window treatments to full architectural shading systems.",
+                img: "assets/showroom.png",
+                quote: "Every completed villa and studio has shaped how we measure, tailor, and deliver.",
+                paragraphs: [
+                    "Our growth has been guided by repeat architects, interior designers, and homeowners who value punctuality, clean finishes, and honest guidance.",
+                    "From tailored drapery and blinds to acoustic office partitions and bioclimatic pergolas, our capabilities have grown around what modern UAE spaces need most."
+                ],
+                highlights: ["Hundreds of bespoke openings tailored", "Expanding residential & commercial portfolio", "Dedicated installation & aftercare team"]
+            },
+            "architectural-portfolio": {
+                category: "OUR WORLD",
+                title: "Architectural Portfolio",
+                subtitle: "Selected interior and outdoor shading commissions across the Emirates.",
+                img: "assets/penthouse.png",
+                quote: "Clean lines, balanced proportions, and materials chosen for real daylight.",
+                paragraphs: [
+                    "Explore how our custom shades, ripplefold drapery, and outdoor structures integrate into contemporary villas, high-rise apartments, and collaborative studios.",
+                    "Each installation is planned around sightlines, ceiling geometry, and daily comfort."
+                ],
+                highlights: ["Double-height living & dining spaces", "Concealed ceiling pockets & tracks", "Indoor-outdoor terrace shading"]
+            },
+            "iconic-uae-villas": {
+                category: "OUR WORLD",
+                title: "Iconic UAE Villas",
+                subtitle: "Tailored light and heat control for spacious family homes.",
+                img: "assets/emirate.png",
+                quote: "Generous glass deserves generous, unhurried proportion.",
+                paragraphs: [
+                    "Large villa windows flood rooms with brightness while inviting midday heat. We layer sheer drapery, blockout linings, and precision shades to keep interiors cool and inviting.",
+                    "Every room is styled to balance privacy, natural light, and timeless warmth."
+                ],
+                highlights: ["Floor-to-ceiling villa window dressing", "Layered sheer & blockout combinations", "Custom matching to interior palettes"]
+            },
+            "precision-and-quality": {
+                category: "OUR WORLD • BRAND VALUES",
+                title: "Precision & Quality",
+                subtitle: "Measured to the millimetre and finished to last.",
+                img: "assets/precision.png",
+                quote: "Quality lives in straight hems, smooth glide, and zero guesswork.",
+                paragraphs: [
+                    "We never rely on approximate dimensions. Every opening is laser-measured on site and tailored to exact tolerances before installation.",
+                    "From stitching to hardware alignment, every step is checked so the finished result looks crisp from every angle."
+                ],
+                highlights: ["Digital laser site measurements", "Consistent pleat & hem alignment", "Durable hardware & clean finishes"]
+            },
+            "sustainability-and-heat-control": {
+                category: "OUR WORLD • BRAND VALUES",
+                title: "Sustainability & Heat Control",
+                subtitle: "Reducing solar heat gain while keeping interiors bright.",
+                img: "assets/about us banner.png",
+                quote: "Smart shading is one of the most natural ways to ease cooling demand.",
+                paragraphs: [
+                    "By filtering harsh sun before it warms glass and interior surfaces, solar fabrics and insulated shades help maintain comfortable indoor temperatures.",
+                    "Long-lasting materials also mean fewer replacements and less waste over the life of a space."
+                ],
+                highlights: ["Solar & thermal-conscious fabric options", "Reduced glare & afternoon heat buildup", "Long-wearing materials built for longevity"]
+            },
+            "somfy-smart-partnership": {
+                category: "OUR WORLD • BRAND VALUES",
+                title: "Somfy Smart Partnership",
+                subtitle: "Smooth, reliable automated motion for modern living.",
+                img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg",
+                quote: "Effortless movement at the touch of a button or scheduled scene.",
+                paragraphs: [
+                    "Pairing our custom shades and curtains with Somfy motorization brings quiet, dependable automation to tall windows and hard-to-reach openings.",
+                    "Enjoy consistent daily scenes that adapt to morning light, afternoon sun, and evening privacy."
+                ],
+                highlights: ["Quiet motorized shades & drapery", "Ideal for tall or multi-window spaces", "Seamless integration with smart scenes"]
+            },
+            "minimalist-aesthetics": {
+                category: "DESIGN PHILOSOPHY",
+                title: "Minimalist Aesthetics",
+                subtitle: "Calm, uncluttered lines that let architecture breathe.",
+                img: "assets/story.png",
+                quote: "Less visual noise means a calmer, more spacious room.",
+                paragraphs: [
+                    "Our minimalist approach strips away heavy pelmets and fussy trim in favor of clean pleats, flush profiles, and warm natural tones.",
+                    "The result frames your view and furniture without competing for attention."
+                ],
+                highlights: ["Clean, modern silhouettes", "Neutral & earthy architectural tones", "Uncluttered window & ceiling lines"]
+            },
+            "thermal-efficiency": {
+                category: "DESIGN PHILOSOPHY",
+                title: "Thermal Efficiency",
+                subtitle: "Keeping interiors comfortable through bright UAE afternoons.",
+                img: "assets/emirate.png",
+                quote: "Comfort starts with moderating heat before it settles indoors.",
+                paragraphs: [
+                    "We help you choose weaves, linings, and outdoor shades suited to how each facade faces the sun.",
+                    "Enjoy bright rooms without harsh glare or uncomfortable hot spots."
+                ],
+                highlights: ["Facade-aware fabric guidance", "Glare reduction for screens & living areas", "Year-round indoor comfort"]
+            },
+            "custom-color-matching": {
+                category: "DESIGN PHILOSOPHY",
+                title: "Custom Color Matching",
+                subtitle: "Harmonic tones paired with your stone, wood, and walls.",
+                img: "assets/showroom.png",
+                quote: "The right shade of ivory, sand, or taupe ties an entire room together.",
+                paragraphs: [
+                    "During your consultation, we test swatches beside your flooring, cabinetry, and wall finishes so undertones match seamlessly.",
+                    "Avoid clashing whites or flat greys with curated warm and neutral options."
+                ],
+                highlights: ["On-site palette pairing", "Warm ivories, sands, taupes & charcoals", "Tested under natural & indoor lighting"]
+            },
+            "bespoke-stitching": {
+                category: "DESIGN PHILOSOPHY",
+                title: "Bespoke Stitching",
+                subtitle: "Tailored hems, headings, and fullness for graceful drape.",
+                img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg",
+                quote: "A well-stitched curtain hangs like tailored couture.",
+                paragraphs: [
+                    "Every curtain pair is crafted to your exact drop and fullness so folds fall evenly from top to bottom.",
+                    "Clean seams and balanced weights give fabrics a natural, fluid movement."
+                ],
+                highlights: ["Custom fullness & drop lengths", "Neat hems & tailored headings", "Crisp, balanced fabric drape"]
+            },
+            "acoustic-engineering": {
+                category: "DESIGN PHILOSOPHY",
+                title: "Acoustic Engineering",
+                subtitle: "Softer soundscapes for offices, studios, and open homes.",
+                img: "assets/penthouse.png",
+                quote: "Quiet spaces help people focus, converse, and unwind.",
+                paragraphs: [
+                    "Hard floors, glass walls, and high ceilings can bounce sound and create echo. Acoustic partitions and heavy textiles help absorb excess noise.",
+                    "Ideal for home offices, meeting rooms, and lively family spaces."
+                ],
+                highlights: ["Acoustic partitions for workspaces", "Echo softening in open interiors", "Privacy & focus without heavy walls"]
+            },
+            "book-swatch-visit": {
+                category: "SHOWROOM EXPERIENCE",
+                title: "Book Swatch Visit",
+                subtitle: "See and feel fabrics directly inside your home or project site.",
+                img: "assets/showroom.png",
+                quote: "The best way to choose a fabric is right beside the window it will dress.",
+                paragraphs: [
+                    "Book a convenient visit and we will bring curated sample books across curtains, blinds, and shading materials to your location.",
+                    "Compare textures, light filtering, and colors in real time with expert guidance."
+                ],
+                highlights: ["Convenient on-site swatch presentation", "Personalized fabric & style advice", "Fast, transparent quoting"]
+            },
+            "free-site-measurement": {
+                category: "SHOWROOM EXPERIENCE",
+                title: "Free Site Measurement",
+                subtitle: "Accurate laser measurements before you commit.",
+                img: "assets/precision.png",
+                quote: "Accurate numbers from day one prevent costly fitting mistakes.",
+                paragraphs: [
+                    "Our team measures window widths, heights, recesses, and mounting clearances so every piece is made to fit cleanly.",
+                    "Get clear recommendations tailored to your exact space."
+                ],
+                highlights: ["Complimentary site measurement", "Exact recess & clearance checks", "Clear guidance on installation options"]
+            },
+            "emirates-hills-villa-shading": {
+                category: "PROJECT STORIES",
+                title: "Emirates Hills Villa Shading",
+                subtitle: "Layered light control for expansive family living spaces.",
+                img: "assets/emirate.png",
+                quote: "Softening generous glass while keeping the villa warm and welcoming.",
+                paragraphs: [
+                    "Designed for open living areas and private suites, this project pairs airy sheers with tailored shading for day-to-night comfort.",
+                    "Each window was custom-fitted to complement the villa's architectural lines."
+                ],
+                highlights: ["Villa living & bedroom shading", "Balanced daylight & privacy", "Custom-fitted hardware & drapery"]
+            },
+            "downtown-penthouse-curtains": {
+                category: "PROJECT STORIES",
+                title: "Downtown Penthouse Curtains",
+                subtitle: "Full-height drapery framing city views with quiet elegance.",
+                img: "assets/penthouse.png",
+                quote: "Tall skyline glass paired with flowing vertical lines.",
+                paragraphs: [
+                    "High-rise glazing calls for drapery that handles height gracefully while softening bright reflections.",
+                    "Tailored lengths and refined textures bring warmth to modern urban living."
+                ],
+                highlights: ["Full-height penthouse drapery", "Glare & reflection management", "Refined modern finish"]
+            },
+            "palm-jumeirah-bioclimatic-pergolas": {
+                category: "PROJECT STORIES",
+                title: "Palm Jumeirah Bioclimatic Pergolas",
+                subtitle: "Outdoor shading crafted for coastal breezes and sunny terraces.",
+                img: "assets/per.png",
+                quote: "Turn open terraces into comfortable retreats all year round.",
+                paragraphs: [
+                    "Outdoor pergolas and awnings let you adjust shade and airflow as conditions change throughout the day.",
+                    "Built for outdoor durability so gardens, patios, and lounges stay usable and inviting."
+                ],
+                highlights: ["Outdoor terrace & patio shading", "Adjustable sun & airflow comfort", "Weather-ready outdoor construction"]
+            },
+            "shading-anita-lal-style": {
+                category: "CLIENT GUIDES",
+                title: "Shading: Anita Lal Style",
+                subtitle: "Warm, soulful storytelling meets natural texture and restraint.",
+                img: "assets/about us banner.png",
+                quote: "A home feels richest when craft, memory, and calm come together.",
+                paragraphs: [
+                    "Inspired by warm, editorial interiors where every detail feels collected and purposeful rather than mass-produced.",
+                    "Focus on natural warmth, layered textures, and spaces that feel deeply personal."
+                ],
+                highlights: ["Editorial, warm-toned styling", "Layered textures over loud trends", "Calm, inviting atmosphere"]
+            },
+            "choosing-motorized-tracks": {
+                category: "CLIENT GUIDES",
+                title: "Choosing Motorized Tracks",
+                subtitle: "What to consider before automating curtains and shades.",
+                img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg",
+                quote: "Plan power, track type, and daily routines early for effortless results.",
+                paragraphs: [
+                    "Motorized tracks are ideal for wide spans, high ceilings, and daily schedules—whether you prefer remote, wall switch, or app control.",
+                    "We help you match motor strength and track layout to your curtain weight and window dimensions."
+                ],
+                highlights: ["Best for tall or wide windows", "Smooth, consistent daily operation", "Planned around your room layout"]
+            },
+            "blockout-vs-sunscreen-fabrics": {
+                category: "CLIENT GUIDES",
+                title: "Blockout vs Sunscreen Fabrics",
+                subtitle: "How to choose between room darkening and view-through solar weaves.",
+                img: "assets/story.png",
+                quote: "Bedrooms need restful darkness; living rooms often want filtered views.",
+                paragraphs: [
+                    "Blockout fabrics are ideal for bedrooms and media spaces where light control and privacy come first.",
+                    "Sunscreen or sheer fabrics cut glare and heat while letting you enjoy daylight and outside views."
+                ],
+                highlights: ["Blockout for sleep & privacy", "Sunscreen for glare & view", "Many homes layer both together"]
+            },
+            "pergola-maintenance-guide": {
+                category: "CLIENT GUIDES",
+                title: "Pergola Maintenance Guide",
+                subtitle: "Simple care habits to keep outdoor shading looking sharp.",
+                img: "assets/per.png",
+                quote: "Light seasonal care keeps outdoor structures smooth and clean.",
+                paragraphs: [
+                    "Occasional rinsing, clearing dust or leaves from channels, and checking moving parts help outdoor shading stay in top shape.",
+                    "Simple routine care protects finishes against dust, sun, and coastal air."
+                ],
+                highlights: ["Routine dust & debris clearing", "Gentle cleaning of surfaces", "Periodic check of moving louvers"]
+            },
+            "hosting-and-interior-styling": {
+                category: "CLIENT GUIDES",
+                title: "Hosting & Interior Styling",
+                subtitle: "Setting the right light and mood when guests arrive.",
+                img: "assets/penthouse.png",
+                quote: "Great hosting starts with how comfortable your space feels the moment guests walk in.",
+                paragraphs: [
+                    "Adjusting shades and drapery before gatherings softens harsh daylight, reduces glare, and frames dining and lounge areas warmly.",
+                    "Small lighting and fabric adjustments make entertaining feel effortless."
+                ],
+                highlights: ["Warm, welcoming room transitions", "Balanced light for day & evening hosts", "Cohesive living & dining flow"]
+            },
+            "acoustic-partition-specs": {
+                category: "CLIENT GUIDES",
+                title: "Acoustic Partition Specs",
+                subtitle: "Planning partitions for quiet focus and clean office layouts.",
+                img: "assets/showroom.png",
+                quote: "Smart partitions divide space without cutting off light or style.",
+                paragraphs: [
+                    "When planning office work stations or quiet study zones, consider sound absorption, privacy levels, and floor plan flexibility.",
+                    "We tailor partition layout and finishes to suit how your team works."
+                ],
+                highlights: ["Designed for focus & privacy", "Clean office & studio integration", "Tailored to workspace layouts"]
+            },
+            "color-palettes-for-modern-villas": {
+                category: "CLIENT GUIDES",
+                title: "Color Palettes for Modern Villas",
+                subtitle: "Timeless tones that pair naturally with modern UAE architecture.",
+                img: "assets/emirate.png",
+                quote: "Warm neutrals age gracefully alongside stone, wood, and sunlight.",
+                paragraphs: [
+                    "Soft ivories, warm sand, stone grey, and rich bronze or espresso accents create a calm foundation that adapts easily as decor evolves.",
+                    "Sample fabrics in your actual lighting before finalizing your palette."
+                ],
+                highlights: ["Timeless warm & neutral tones", "Pairs well with stone & timber", "Easy to style across rooms"]
+            },
+            "precision-stitching-and-fabric-craft": {
+                category: "FEATURED VIDEOS",
+                title: "Precision Stitching & Fabric Craft",
+                subtitle: "A closer look at tailoring, pleats, and material care.",
+                img: "assets/precision.png",
+                quote: "Craft shows up close—in every seam, fold, and measured edge.",
+                paragraphs: [
+                    "See how careful measuring, fabric selection, and tailored finishing come together in every custom piece we produce.",
+                    "Want to see samples in person? Book a swatch visit with our team."
+                ],
+                highlights: ["Closer look at custom tailoring", "Careful attention to fabric & finish", "Available to inspect on swatch visits"]
+            },
+            "somfy-smart-motorization-demo": {
+                category: "FEATURED VIDEOS",
+                title: "Somfy Smart Motorization Demo",
+                subtitle: "See smooth motorized shading in action.",
+                img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg",
+                quote: "Clean operation for everyday convenience across modern spaces.",
+                paragraphs: [
+                    "Discover how motorized curtains and shades glide smoothly for daily comfort, privacy, and sun management.",
+                    "Ask our team during your site visit which motorized options fit your windows best."
+                ],
+                highlights: ["Smooth motorized movement", "Ideal for daily routines & tall windows", "Tailored to your setup"]
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get("topic") || "our-brand-story";
+            const data = TOPICS[slug] || TOPICS["our-brand-story"];
+
+            document.title = `${data.title} | Shads N Shadow UAE`;
+            document.getElementById("topicHeroImg").src = data.img;
+            document.getElementById("topicHeroImg").alt = data.title;
+            document.getElementById("topicCategory").textContent = data.category;
+            document.getElementById("topicTitle").textContent = data.title;
+            document.getElementById("topicSubtitle").textContent = data.subtitle;
+            document.getElementById("topicQuote").innerHTML = `&ldquo;${data.quote}&rdquo;`;
+
+            document.getElementById("topicParagraphs").innerHTML = data.paragraphs
+                .map((p) => `<p>${p}</p>`)
+                .join("");
+
+            document.getElementById("topicHighlights").innerHTML = data.highlights
+                .map((h) => `<li class="flex items-start gap-2.5"><span class="text-[#B96749] font-bold">&bull;</span><span>${h}</span></li>`)
+                .join("");
+
+            // Find matching mega-menu column for related links
+            let relatedList = MENU_COLUMNS["OUR WORLD"];
+            for (const [colName, items] of Object.entries(MENU_COLUMNS)) {
+                if (items.some((item) => item.slug === slug)) {
+                    relatedList = items;
+                    break;
+                }
+            }
+
+            document.getElementById("topicRelatedLinks").innerHTML = relatedList
+                .filter((item) => item.slug !== slug)
+                .slice(0, 5)
+                .map((item) => `<a href="story-detail.html?topic=${item.slug}" class="hover:text-[#B96749] transition-colors">&rarr; ${item.label}</a>`)
+                .join("");
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-revealed");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+            document.querySelectorAll(".sns-slide-up").forEach((el, idx) => {
+                el.style.transitionDelay = `${(idx % 3) * 90}ms`;
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -753,6 +753,130 @@
             0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
             100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
         }
+
+        /* === ABOUT US PAGE: EDITORIAL SECTIONS BELOW HERO === */
+.sns-about-chapter-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--sns-sand);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--sns-espresso);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+}
+
+.sns-about-chapter-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sns-copper), var(--sns-champagne));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 5;
+}
+
+.sns-about-chapter-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--sns-champagne);
+    box-shadow: 0 24px 48px rgba(41, 35, 31, 0.08);
+}
+
+.sns-about-chapter-card:hover::after {
+    transform: scaleX(1);
+}
+
+.sns-about-chapter-img {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    background: var(--sns-ivory);
+}
+
+.sns-about-chapter-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sns-about-chapter-card:hover .sns-about-chapter-img img {
+    transform: scale(1.05);
+}
+
+.sns-about-chapter-num {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 3;
+    background: rgba(41, 35, 31, 0.82);
+    backdrop-filter: blur(8px);
+    color: var(--sns-champagne);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    padding: 6px 12px;
+    border: 1px solid rgba(213, 183, 125, 0.35);
+}
+
+.sns-process-step {
+    position: relative;
+    padding: 36px 30px;
+    background: #FFFFFF;
+    border: 1px solid var(--sns-sand);
+    transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.sns-process-step:hover {
+    border-color: var(--sns-champagne);
+    transform: translateY(-4px);
+}
+
+.sns-copper-banner {
+    background-color: var(--sns-copper);
+    color: #F5EFE6;
+    padding: 60px 5%;
+    text-align: center;
+    border-top: 2px solid var(--sns-champagne);
+}
+
+.sns-newsletter-input-wrap {
+    max-width: 460px;
+    margin: 24px auto 0;
+    display: flex;
+    background: #FFFFFF;
+    padding: 4px;
+}
+
+.sns-newsletter-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--sns-espresso);
+}
+
+.sns-newsletter-input-wrap button {
+    background: var(--sns-espresso);
+    color: #F5EFE6;
+    border: none;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.25s ease;
+}
+
+.sns-newsletter-input-wrap button:hover {
+    background: var(--sns-copper);
+}
     </style>
 </head>
 
@@ -811,79 +935,95 @@
 
             <div class="sns-fs-content">
                 <div class="sns-mega-container sns-mega-6col" style="max-width: 100%; padding: 0;">
+
+                    <!-- Col 1: Our World & Brand Values -->
                     <div class="sns-mega-feature-col">
                         <h4>OUR WORLD</h4>
-                        <a href="about.html" class="sns-mega-med-img mb-3">
+                        <a href="story-detail.html?topic=our-brand-story" class="sns-mega-med-img mb-3">
                             <img src="assets/story.png" alt="About Shads N Shadow">
                         </a>
                         <div class="sns-mega-group">
-                            <a href="about.html#our-story">Our Brand Story</a>
-                            <a href="about.html#how-we-work">Milestones &amp; Process</a>
-                            <a href="collections.html">Architectural Portfolio</a>
-                            <a href="about.html#faq">FAQs &amp; Warranty</a>
+                            <a href="story-detail.html?topic=our-brand-story">Our Brand Story</a>
+                            <a href="story-detail.html?topic=milestones-and-growth">Milestones &amp; Growth</a>
+                            <a href="story-detail.html?topic=architectural-portfolio">Architectural Portfolio</a>
+                            <a href="story-detail.html?topic=iconic-uae-villas">Iconic UAE Villas</a>
+                        </div>
+                        <h4 class="mt-4">BRAND VALUES</h4>
+                        <div class="sns-mega-group">
+                            <a href="story-detail.html?topic=precision-and-quality">Precision &amp; Quality</a>
+                            <a href="story-detail.html?topic=sustainability-and-heat-control">Sustainability &amp; Heat Control</a>
+                            <a href="story-detail.html?topic=somfy-smart-partnership">Somfy Smart Partnership</a>
                         </div>
                     </div>
 
+                    <!-- Col 2: Design Philosophy -->
                     <div class="sns-mega-links-col">
                         <div class="sns-mega-group">
                             <h4>DESIGN PHILOSOPHY</h4>
-                            <a href="about.html#our-story">Minimalist Aesthetics</a>
-                            <a href="about.html#our-story">Thermal Efficiency</a>
-                            <a href="about.html#our-story">Custom Color Matching</a>
-                            <a href="about.html#our-story">Bespoke Stitching</a>
-                            <a href="about.html#our-story">Acoustic Engineering</a>
+                            <a href="story-detail.html?topic=minimalist-aesthetics">Minimalist Aesthetics</a>
+                            <a href="story-detail.html?topic=thermal-efficiency">Thermal Efficiency</a>
+                            <a href="story-detail.html?topic=custom-color-matching">Custom Color Matching</a>
+                            <a href="story-detail.html?topic=bespoke-stitching">Bespoke Stitching</a>
+                            <a href="story-detail.html?topic=acoustic-engineering">Acoustic Engineering</a>
                         </div>
                     </div>
 
+                    <!-- Col 3: Showroom Experience -->
                     <div class="sns-mega-feature-col">
                         <h4>SHOWROOM EXPERIENCE</h4>
-                        <div class="sns-mega-med-img" style="height: 155px;">
+                        <a href="story-detail.html?topic=book-swatch-visit" class="sns-mega-med-img" style="height: 155px;">
                             <img src="assets/showroom.png" alt="Showroom Experience">
-                        </div>
+                        </a>
                         <div class="sns-mega-group mt-3">
-                            <a href="contact.html">Book Swatch Visit</a>
-                            <a href="about.html#how-we-work">Free Site Measurement</a>
+                            <a href="story-detail.html?topic=book-swatch-visit">Book Swatch Visit</a>
+                            <a href="story-detail.html?topic=free-site-measurement">Free Site Measurement</a>
                         </div>
                     </div>
 
+                    <!-- Col 4: Project Stories -->
                     <div class="sns-mega-stack-col">
                         <h4>PROJECT STORIES</h4>
-                        <a href="collections.html" class="sns-mega-mini-card">
+                        <a href="story-detail.html?topic=emirates-hills-villa-shading" class="sns-mega-mini-card">
                             <img src="assets/emirate.png" alt="Emirates Hills Villa">
                             <span>Emirates Hills Villa Shading</span>
                         </a>
-                        <a href="collections.html" class="sns-mega-mini-card">
+                        <a href="story-detail.html?topic=downtown-penthouse-curtains" class="sns-mega-mini-card">
                             <img src="assets/penthouse.png" alt="Downtown Dubai Penthouse">
                             <span>Downtown Penthouse Curtains</span>
                         </a>
-                        <a href="collections.html" class="sns-mega-mini-card">
+                        <a href="story-detail.html?topic=palm-jumeirah-bioclimatic-pergolas" class="sns-mega-mini-card">
                             <img src="assets/per.png" alt="Palm Jumeirah Pergola">
                             <span>Palm Jumeirah Bioclimatic Pergolas</span>
                         </a>
                     </div>
 
+                    <!-- Col 5: Client Guides -->
                     <div class="sns-mega-links-col">
                         <div class="sns-mega-group">
                             <h4>CLIENT GUIDES</h4>
-                            <a href="collections.html?category=window-shades" class="font-semibold text-[#29231F]">Architectural Shading Guide</a>
-                            <a href="collections.html?category=curtains">Choosing Motorized Tracks</a>
-                            <a href="collections.html?category=window-shades">Blockout vs Sunscreen Fabrics</a>
-                            <a href="collections.html?category=pergolas">Pergola Maintenance Guide</a>
-                            <a href="contact.html">Hosting &amp; Interior Styling</a>
+                            <a href="story-detail.html?topic=shading-anita-lal-style" class="font-semibold text-[#29231F]">Shading: Anita Lal Style</a>
+                            <a href="story-detail.html?topic=choosing-motorized-tracks">Choosing Motorized Tracks</a>
+                            <a href="story-detail.html?topic=blockout-vs-sunscreen-fabrics">Blockout vs Sunscreen Fabrics</a>
+                            <a href="story-detail.html?topic=pergola-maintenance-guide">Pergola Maintenance Guide</a>
+                            <a href="story-detail.html?topic=hosting-and-interior-styling">Hosting &amp; Interior Styling</a>
+                            <a href="story-detail.html?topic=acoustic-partition-specs">Acoustic Partition Specs</a>
+                            <a href="story-detail.html?topic=color-palettes-for-modern-villas">Color Palettes for Modern Villas</a>
                         </div>
                     </div>
 
+                    <!-- Col 6: Featured Videos -->
                     <div class="sns-mega-stack-col">
                         <h4>FEATURED VIDEOS</h4>
-                        <a href="index.html" class="sns-mega-mini-card">
+                        <a href="story-detail.html?topic=precision-stitching-and-fabric-craft" class="sns-mega-mini-card">
                             <img src="assets/precision.png" alt="Stitching Craft">
                             <span>Precision Stitching &amp; Fabric Craft</span>
                         </a>
-                        <a href="index.html" class="sns-mega-mini-card">
+                        <a href="story-detail.html?topic=somfy-smart-motorization-demo" class="sns-mega-mini-card">
                             <img src="assets/somfy.png" alt="Motorization Demo">
                             <span>Somfy Smart Motorization Demo</span>
                         </a>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -970,6 +1110,191 @@
     <a href="our-craft.html" class="sns-ge-link">OUR CRAFT &rsaquo;</a>
 </div>
 
+        </div>
+    </section>
+
+    <!-- SECTION 2: BRAND MANIFESTO & PHILOSOPHY -->
+    <section id="our-story" class="py-24 px-[5%] bg-[#FBF8F3] border-b border-[#E4D8C9]">
+        <div class="max-w-3xl mx-auto text-center fade-in-section">
+            <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-4">
+                OUR WORLD &bull; SHADS N SHADOW UAE
+            </span>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] leading-[1.15] mb-6">
+                Sculpting Daylight into Calm,<br>
+                <em>Tailored for the Way You Live.</em>
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#5C554C] leading-[1.85] mb-10">
+                In a region defined by brilliant sun and open architectural glass, true comfort lies in balance. We design and tailor custom window shades, double-height drapery, acoustic partitions, and outdoor bioclimatic pergolas—bringing tactile warmth, thermal calm, and effortless proportion to private residences and workspaces across the Emirates.
+            </p>
+
+            <div class="flex items-center justify-center gap-4 max-w-md mx-auto">
+                <span class="h-[1px] flex-1 bg-[#D5B77D]/60"></span>
+                <span class="font-editorial italic text-lg text-[#B96749]">Measured to the Millimetre</span>
+                <span class="h-[1px] flex-1 bg-[#D5B77D]/60"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: FOUR CHAPTERS OF OUR WORLD (LINKS TO DEDICATED PAGES) -->
+    <section class="py-24 px-[5%] bg-white border-b border-[#E4D8C9]">
+        <div class="max-w-[1380px] mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 fade-in-section">
+                <div>
+                    <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-2">
+                        EXPLORE THE STORIES
+                    </span>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F]">
+                        Four Pillars of Our Atelier
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-[13.5px] text-[#5C554C] max-w-md leading-relaxed">
+                    Step inside the philosophy, hidden architectural details, spatial atmosphere, and bespoke craft behind every installation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Chapter 01 -->
+                <a href="our-story.html" class="sns-about-chapter-card fade-in-section">
+                    <div class="sns-about-chapter-img">
+                        <img src="assets/01.jpg" alt="Comfort, Without Compromise">
+                    </div>
+                    <div class="p-8 sm:p-9">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE EXPERIENCE</span>
+                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">Comfort, Without Compromise</h3>
+                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                            How a dedicated workshop grew into an architectural partner shaping light, thermal ease, and serene interiors across the UAE.
+                        </p>
+                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
+                            Read Our Story &rarr;
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Chapter 02 -->
+                <a href="our-approach.html" class="sns-about-chapter-card fade-in-section">
+                    <div class="sns-about-chapter-img">
+                         <img src="assets/02.jpg" alt="An Eye for the Unnoticed">
+                    </div>
+                    <div class="p-8 sm:p-9">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE DETAILS</span>
+                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">An Eye for the Unnoticed</h3>
+                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                            Explore concealed tracks, dual-layer light filtering, and how layered textiles transform a room from morning to night.
+                        </p>
+                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
+                            Explore Our Approach &rarr;
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Chapter 03 -->
+                <a href="explore-more.html" class="sns-about-chapter-card fade-in-section">
+                    <div class="sns-about-chapter-img">
+                         <img src="assets/03.png" alt="The Feeling of Being Home">
+                    </div>
+                    <div class="p-8 sm:p-9">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE ATMOSPHERE</span>
+                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">The Feeling of Being Home</h3>
+                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                            Reflections on softening midday glare, blurring indoor-outdoor thresholds, and creating spaces that hold an unhurried mood.
+                        </p>
+                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
+                            Read Atmosphere Notes &rarr;
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Chapter 04 -->
+                <a href="our-craft.html" class="sns-about-chapter-card fade-in-section">
+                    <div class="sns-about-chapter-img">
+                         <img src="assets/04.jpg" alt="Designed to Live With, Not Just Look At">
+                    </div>
+                    <div class="p-8 sm:p-9">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE FINISHING TOUCH</span>
+                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">Designed to Live With, Not Just Look At</h3>
+                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
+                            A closer look at fabric weight, edge tailoring, and enduring finishes crafted to stay relevant long after trends pass.
+                        </p>
+                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
+                            Discover Our Craft &rarr;
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: HOW WE WORK (THE BESPOKE JOURNEY) -->
+    <section id="how-we-work" class="py-24 px-[5%] bg-[#F5EFE6]/70 border-b border-[#E4D8C9]">
+        <div class="max-w-[1380px] mx-auto">
+            <div class="max-w-2xl mx-auto text-center mb-16 fade-in-section">
+                <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-3">THE ATELIER PROCESS</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] mb-4">
+                    From First Swatch to Final Install
+                </h2>
+                <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                    Every opening is treated individually—bringing curated materials to your space before crafting to exact architectural tolerances.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="sns-process-step fade-in-section">
+                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">I.</span>
+                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">On-Site Swatch Tour</h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                        We visit your residence or workspace with full-scale weave books so you can evaluate texture, opacity, and tone under your own natural daylight.
+                    </p>
+                </div>
+
+                <div class="sns-process-step fade-in-section">
+                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">II.</span>
+                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">Laser Calibration &amp; Tailoring</h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                        Each window recess, ceiling pocket, and pergola span is digitally mapped, then custom-stitched and assembled in our workshop.
+                    </p>
+                </div>
+
+                <div class="sns-process-step fade-in-section">
+                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">III.</span>
+                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">White-Glove Installation</h3>
+                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
+                        Our installation team fits, steams, and calibrates every shade, curtain fold, and partition—leaving your space spotless and composed.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Private Consultation Callout -->
+            <div class="mt-16 bg-[#29231F] text-[#F5EFE6] p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-[#D5B77D]/30 fade-in-section">
+                <div class="max-w-xl">
+                    <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">COMPLIMENTARY CONSULTATION</span>
+                    <h3 class="font-editorial text-3xl sm:text-4xl font-normal mb-2">Experience the Materials in Your Own Space</h3>
+                    <p class="text-xs sm:text-sm text-[#E4D8C9] leading-relaxed">
+                        Schedule a private on-site swatch visit and laser measurement anywhere across the UAE.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="contact.html" class="bg-[#B96749] hover:bg-[#D5B77D] hover:text-[#29231F] text-white text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                        Book Swatch Visit &rarr;
+                    </a>
+                    <a href="collections.html" class="border border-[#D5B77D]/50 hover:border-[#D5B77D] text-[#F5EFE6] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
+                        Browse Collections
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: BURNT COPPER EDITORIAL NEWSLETTER STRIP -->
+    <section class="sns-copper-banner">
+        <div class="max-w-3xl mx-auto">
+            <h3 class="text-xs font-bold tracking-[0.22em] uppercase mb-2">BE IN THE KNOW</h3>
+            <p class="text-xs sm:text-sm text-[#F5EFE6]/90 leading-relaxed">
+                Receive updates on new architectural collections, seasonal shading lookbooks, and private consultations across the UAE.
+            </p>
+            <form class="sns-newsletter-input-wrap" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing to Shads N Shadow.');">
+                <input type="email" placeholder="Enter Email Address" required aria-label="Email Address">
+                <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-chevron-right"></i></button>
+            </form>
         </div>
     </section>
 
