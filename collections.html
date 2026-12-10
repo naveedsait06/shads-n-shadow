@@ -718,15 +718,41 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
     const categoryParam = (params.get("category") || "").toLowerCase();
-    if (!categoryParam) return;
+    const itemParam = (params.get("item") || "").toLowerCase();
 
+    if (!categoryParam && !itemParam) return;
+
+    const searchWords = itemParam
+        .replace(/-/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 2);
+
+    // Works with product cards that carry data-category, data-name, or text inside .product-card / article
     const cards = Array.from(document.querySelectorAll("[data-category], .sns-product-card, .product-card, article"));
     if (!cards.length) return;
 
+    let matchCount = 0;
     cards.forEach((card) => {
         const cardCat = (card.dataset.category || "").toLowerCase();
-        card.style.display = (!cardCat || cardCat.includes(categoryParam)) ? "" : "none";
+        const cardText = (card.dataset.name || card.textContent || "").toLowerCase();
+
+        const catOk = !categoryParam || !cardCat || cardCat.includes(categoryParam);
+        const itemOk = !searchWords.length || searchWords.some((word) => cardText.includes(word));
+
+        const show = catOk && itemOk;
+        card.style.display = show ? "" : "none";
+        if (show) matchCount++;
     });
+
+    // If no card matched an exact keyword, fall back to showing the category so the page isn't blank
+    if (matchCount === 0 && categoryParam) {
+        cards.forEach((card) => {
+            const cardCat = (card.dataset.category || "").toLowerCase();
+            if (!cardCat || cardCat.includes(categoryParam)) {
+                card.style.display = "";
+            }
+        });
+    }
 });
 </script>  
 <style>
