@@ -23,6 +23,32 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+        /* Theme Typography Override */
+body, p, a, span, button, input, select, textarea, li, .sns-nav-link, .sns-brand-sub {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.sns-brand-name,
+.font-editorial,
+.sns-journey h1,
+.sns-journey h2,
+.sns-journey h3,
+.journey-hero h1,
+.journey-section-heading h2,
+.journey-moment-caption h3,
+.journey-details-intro h2,
+.journey-solutions-heading h2,
+.journey-solution-title h3,
+.journey-finale-content h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-weight: 400;
+}
+
+.sns-journey h1 em,
+.sns-journey h2 em {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-style: italic;
+}
     </style>
     <script>
         document.documentElement.classList.add('sns-loading');
@@ -44,6 +70,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="how-it-works.css">
 
     <style>
         :root {
@@ -529,114 +556,176 @@
             .sns-mobile-toggle { display: inline-flex; }
         }
 
-        /* Hero Editorial Banner */
-        .sns-hiw-hero {
-            position: relative;
-            height: 56vh;
-            min-height: 400px;
-            max-height: 580px;
-            overflow: hidden;
-            background: var(--sns-espresso);
-        }
-
-        .sns-hiw-hero img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.72);
-        }
-
-        .sns-hiw-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(41, 35, 31, 0.35) 0%,
-                rgba(41, 35, 31, 0.82) 100%
-            );
-            display: flex;
-            align-items: flex-end;
-            padding: 0 5% 52px;
-        }
-
-        /* 4-Step Editorial Process Cards */
-        .sns-step-card {
+        /* === INTERACTIVE CURVED FLOW STAGE === */
+        .sns-flow-stage {
             position: relative;
             background: #FFFFFF;
-            border: 1px solid rgba(213, 183, 125, 0.45);
-            padding: 36px 32px;
+            border: 1px solid var(--sns-sand);
+            border-radius: 16px;
+            padding: 56px 36px 48px;
+            box-shadow: 0 20px 50px rgba(41, 35, 31, 0.05);
+            overflow: hidden;
+        }
+
+        .sns-flow-svg {
+            position: absolute;
+            top: 96px;
+            left: 14%;
+            width: 72%;
+            height: 110px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sns-flow-dash {
+            stroke: #C8B8A3;
+            stroke-width: 2;
+            stroke-dasharray: 5 7;
+            fill: none;
+            animation: dashFlow 18s linear infinite;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -120; }
+        }
+
+        .sns-flow-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .sns-flow-node {
+            text-align: center;
+            cursor: pointer;
+            padding: 16px 14px 20px;
+            border-radius: 12px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+        }
+
+        .sns-flow-node:hover {
+            transform: translateY(-5px);
+            background: rgba(245, 239, 230, 0.55);
+        }
+
+        .sns-flow-node.is-active {
+            background: #FBF8F3;
+            box-shadow: 0 12px 28px rgba(41, 35, 31, 0.06);
+        }
+
+        .sns-visual-stack {
+            position: relative;
+            height: 152px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.35s ease;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
         }
 
-        .sns-step-card::after {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--sns-copper), var(--sns-champagne));
-            transform: scaleX(0);
-            transform-origin: left center;
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .sns-step-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--sns-champagne);
-            box-shadow: 0 22px 46px rgba(41, 35, 31, 0.08);
-        }
-
-        .sns-step-card:hover::after {
-            transform: scaleX(1);
-        }
-
-        .sns-step-num {
-            font-family: 'Cormorant Garamond', Georgia, serif !important;
-            font-size: 3rem;
-            font-weight: 400;
-            line-height: 1;
-            color: var(--sns-copper);
-        }
-
-        .sns-step-pill {
-            font-size: 9.5px;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--sns-muted);
-            background: var(--sns-ivory);
+        .sns-mini-card {
+            background: #FFFFFF;
             border: 1px solid var(--sns-sand);
-            padding: 6px 11px;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(41, 35, 31, 0.07);
+            padding: 10px 14px;
+            width: 175px;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .sns-check-list li {
+        .sns-flow-node:hover .sns-mini-card,
+        .sns-flow-node.is-active .sns-mini-card {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .sns-copper-pill {
+            margin-top: 8px;
+            background: linear-gradient(135deg, #B96749, #9E5237);
+            color: #F5EFE6;
+            border-radius: 10px;
+            padding: 10px 16px;
+            width: 190px;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
-            font-size: 12.5px;
-            line-height: 1.65;
-            color: var(--sns-muted);
+            box-shadow: 0 12px 26px rgba(185, 103, 73, 0.28);
+            animation: gentleFloat 4.2s ease-in-out infinite;
         }
 
-        .sns-check-list i {
-            color: var(--sns-copper);
+        .sns-copper-card-lg {
+            background: linear-gradient(145deg, #B96749 0%, #8F472E 100%);
+            color: #F5EFE6;
+            border-radius: 14px;
+            padding: 14px 18px;
+            width: 170px;
+            box-shadow: 0 16px 32px rgba(185, 103, 73, 0.3);
+            position: relative;
+            animation: gentleFloat 4.8s ease-in-out infinite reverse;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .sns-floating-tag {
+            position: absolute;
+            right: 12%;
+            bottom: 18px;
+            background: #FFFFFF;
+            color: var(--sns-espresso);
+            border: 1px solid var(--sns-champagne);
+            border-radius: 8px;
+            padding: 6px 10px;
             font-size: 11px;
-            margin-top: 5px;
-            flex-shrink: 0;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(41, 35, 31, 0.1);
+        }
+
+        .sns-step-badge {
+            position: absolute;
+            top: -8px;
+            right: 18%;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--sns-espresso);
+            color: var(--sns-champagne);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 8px 18px rgba(41, 35, 31, 0.18);
+        }
+
+        /* Interactive Spotlight Drawer Below the 3 Nodes */
+        .sns-spotlight-box {
+            margin-top: 32px;
+            background: #F5EFE6;
+            border: 1px solid var(--sns-sand);
+            border-radius: 12px;
+            padding: 24px 28px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .sns-flow-svg { display: none; }
+            .sns-flow-grid { grid-template-columns: 1fr; gap: 20px; }
+            .sns-spotlight-box { grid-template-columns: 1fr; }
         }
 
         /* Slide-Up Scroll Reveal */
         .sns-slide-up {
             opacity: 0;
-            transform: translateY(34px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
 
@@ -718,49 +807,47 @@
                                 </a>
                             </div>
 
-                            <!-- Col 3: Multi-Group Text Lists -->
-                        <div class="sns-mega-links-col">
-                            <div class="sns-mega-group">
-                                <h4>WINDOW SHADES</h4>
-                                <a href="collections.html?category=window-shades">Roller Blinds</a>
-                                <a href="collections.html?category=window-shades">Tailored Roman Blinds</a>
-                                <a href="collections.html?category=window-shades">Duette Honeycomb</a>
-                                <a href="collections.html?category=window-shades">Skylight Shades</a>
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>WINDOW SHADES</h4>
+                                    <a href="collections.html?category=window-shades">Roller Blinds</a>
+                                    <a href="collections.html?category=window-shades">Tailored Roman Blinds</a>
+                                    <a href="collections.html?category=window-shades">Duette Honeycomb</a>
+                                    <a href="collections.html?category=window-shades">Skylight Shades</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIORS</h4>
+                                    <a href="collections.html?category=partitions">Glass Partitions</a>
+                                    <a href="collections.html?category=interiors">Office Cabinets</a>
+                                    <a href="collections.html?category=interiors">Ceilings</a>
+                                    <a href="collections.html?category=interiors">Wall Panels</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>EXTERIORS</h4>
+                                    <a href="collections.html?category=pergolas">Retractable Pergola</a>
+                                    <a href="collections.html?category=pergolas">Car Park Shades</a>
+                                </div>
                             </div>
-                            <div class="sns-mega-group">
-                                <h4>INTERIORS</h4>
-                                <a href="collections.html?category=partitions">Glass Partitions</a>
-                                <a href="collections.html?category=interiors">Office Cabinets</a>
-                                <a href="collections.html?category=interiors">Ceilings</a>
-                                <a href="collections.html?category=interiors">Wall Panels</a>
-                            </div>
-                            <div class="sns-mega-group">
-                                <h4>EXTERIORS</h4>
-                                <a href="collections.html?category=pergolas">Retractable Pergola</a>
-                                <a href="collections.html?category=pergolas">Car Park Shades</a>
-                            </div>
-                        </div>
 
-                        <!-- Col 4: Multi-Group Text Lists -->
-                        <div class="sns-mega-links-col">
-                            <div class="sns-mega-group">
-                                <h4>CURTAINS &amp; CABINETS</h4>
-                                <a href="collections.html?category=curtains">Double-Height Curtains</a>
-                                <a href="collections.html?category=curtains">Ripple Fold Sheers</a>
-                                <a href="collections.html?category=curtains">Pinch Pleat Curtains</a>
-                                <a href="collections.html?category=interiors">Shelfes &amp; Cabinets</a>
-                                <a href="collections.html?category=partitions">Office Work Station</a>
+                            <div class="sns-mega-links-col">
+                                <div class="sns-mega-group">
+                                    <h4>CURTAINS &amp; CABINETS</h4>
+                                    <a href="collections.html?category=curtains">Double-Height Curtains</a>
+                                    <a href="collections.html?category=curtains">Ripple Fold Sheers</a>
+                                    <a href="collections.html?category=curtains">Pinch Pleat Curtains</a>
+                                    <a href="collections.html?category=interiors">Shelfes &amp; Cabinets</a>
+                                    <a href="collections.html?category=partitions">Office Work Station</a>
+                                </div>
+                                <div class="sns-mega-group">
+                                    <h4>INTERIOR FIT-OUTS</h4>
+                                    <a href="collections.html?category=partitions">Acoustic Glass Partitions</a>
+                                    <a href="collections.html?category=interiors">Wall Paper Works</a>
+                                    <a href="collections.html?category=interiors">Wood Wall Panels</a>
+                                    <a href="collections.html?category=interiors">Carpet Flooring</a>
+                                    <a href="collections.html?category=interiors">Fabric Ceiling Pods</a>
+                                    <a href="collections.html?category=interiors">Gypsum Ceiling Works</a>
+                                </div>
                             </div>
-                            <div class="sns-mega-group">
-                                <h4>INTERIOR FIT-OUTS</h4>
-                                <a href="collections.html?category=partitions">Acoustic Glass Partitions</a>
-                                <a href="collections.html?category=interiors">Wall Paper Works</a>
-                                <a href="collections.html?category=interiors">Wood Wall Panels</a>
-                                <a href="collections.html?category=interiors">Carpet Flooring</a>
-                                <a href="collections.html?category=interiors">Fabric Ceiling Pods</a>
-                                <a href="collections.html?category=interiors">Gypsum Ceiling Works</a>
-                            </div>
-                        </div>
 
                             <div class="sns-mega-stack-col">
                                 <h4>EXTERIOR LIVING</h4>
@@ -965,7 +1052,7 @@
         <!-- MOBILE NAVIGATION -->
         <nav class="sns-mobile-menu" id="snsMobileMenu" aria-label="Mobile navigation" hidden>
             <a href="index.html" class="sns-mobile-link">Home</a>
-            <a href="blinds-and-shades.html" class="sns-mobile-link">Blinds &amp; Shades</a>
+            <a href="collections.html?category=window-shades" class="sns-mobile-link">Blinds &amp; Shades</a>
             <a href="collections.html" class="sns-mobile-link">All Collections</a>
             <a href="how-it-works.html" class="sns-mobile-link">How It Works</a>
             <a href="about.html" class="sns-mobile-link">About Us</a>
@@ -976,154 +1063,224 @@
         </nav>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="sns-hiw-hero" aria-label="How It Works">
-        <img src="assets/wall 6.jpg" alt="Architectural Shading Process Across the UAE">
-        <div class="sns-hiw-hero-overlay">
-            <div class="max-w-[1320px] w-full mx-auto text-[#F5EFE6]">
-                <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">
-                    SIMPLE, HASSLE-FREE PROCESS
-                </span>
-                <h1 class="font-editorial text-4xl sm:text-6xl font-normal leading-tight">
-                    How It Works
-                </h1>
-                <p class="font-editorial italic text-xl sm:text-2xl text-[#E4D8C9] mt-2 max-w-2xl">
-                    From complimentary on-site swatch visits and laser measurements to clean installation across the UAE.
-                </p>
+    
+
+<main class="sns-journey" id="top">
+
+    <!-- 01 / EDITORIAL HERO -->
+    <section class="journey-hero">
+        <img
+            class="journey-hero-image"
+            src="assets/how it.jpg"
+            alt="Elegant layered curtains in a refined interior"
+        >
+        <div class="journey-hero-shade"></div>
+
+        <div class="journey-hero-content">
+             <h1>
+                From imagination<br>
+                <em>to atmosphere.</em>
+            </h1>
+            <p>A considered journey. A space that feels entirely yours.</p>
+            <a href="#journey-process" class="journey-hero-link">
+             </a>
+        </div>
+
+     </section>
+
+
+    <!-- 02 / THREE MOMENTS -->
+    <section class="journey-process" id="journey-process">
+
+        <div class="journey-section-heading">
+            <span class="journey-eyebrow dark">A SIMPLE JOURNEY</span>
+            <h2>Three moments.<br><em>One beautiful outcome.</em></h2>
+        </div>
+
+        <div class="journey-moments">
+
+            <article class="journey-moment">
+                <div class="journey-moment-image">
+                    <img src="assets/discover.jpg" alt="Interior material and design consultation">
+                </div>
+                <div class="journey-moment-caption">
+                    <span>THE BEGINNING</span>
+                    <h3>Discover</h3>
+                    <p>Tell us what you have in mind.</p>
+                </div>
+            </article>
+
+            <article class="journey-moment journey-moment-offset">
+                <div class="journey-moment-image">
+                    <img src="assets/create.jpg" alt="Detailed craftsmanship and material selection">
+                </div>
+                <div class="journey-moment-caption">
+                    <span>THE CRAFT</span>
+                    <h3>Create</h3>
+                    <p>Every detail, considered.</p>
+                </div>
+            </article>
+
+            <article class="journey-moment">
+                <div class="journey-moment-image">
+                    <img src="assets/expe.jpg" alt="Completed architectural outdoor space">
+                </div>
+                <div class="journey-moment-caption">
+                    <span>THE TRANSFORMATION</span>
+                    <h3>Experience</h3>
+                    <p>Made to feel like yours.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- 03 / INTERACTIVE DETAILS -->
+    <section class="journey-details">
+
+        <div class="journey-details-intro">
+            <span class="journey-eyebrow dark">BEHIND EVERY DETAIL</span>
+            <h2>It's the little things<br>that make <em>the difference.</em></h2>
+        </div>
+
+        <div class="journey-detail-layout">
+
+            <div class="journey-detail-image">
+                <img
+                    id="journeyDetailImage"
+                    src="assets/materials.jpg"
+                    alt="Close-up of carefully selected curtain fabric"
+                >
+            </div>
+
+            <div class="journey-detail-content">
+
+                <button class="journey-detail-tab is-active"
+                        type="button"
+                        data-detail="materials"
+                        aria-pressed="true">
+                    <span>01</span>
+                    <span>Materials</span>
+                    <span class="journey-tab-symbol">+</span>
+                </button>
+
+                <div class="journey-detail-description is-open" id="detail-materials">
+                    Fabrics, finishes and textures selected around your space.
+                </div>
+
+                <button class="journey-detail-tab"
+                        type="button"
+                        data-detail="measurements"
+                        aria-pressed="false">
+                    <span>02</span>
+                    <span>Measurements</span>
+                    <span class="journey-tab-symbol">+</span>
+                </button>
+
+                <div class="journey-detail-description" id="detail-measurements">
+                    Careful site measurements help us plan a precise fit.
+                </div>
+
+                <button class="journey-detail-tab"
+                        type="button"
+                        data-detail="finishing"
+                        aria-pressed="false">
+                    <span>03</span>
+                    <span>Finishing</span>
+                    <span class="journey-tab-symbol">+</span>
+                </button>
+
+                <div class="journey-detail-description" id="detail-finishing">
+                    Installation, alignment and the final finishing touches.
+                </div>
+
+                <a href="contact.html" class="journey-text-link">
+                    LET'S TALK ABOUT YOUR SPACE <span>↗</span>
+                </a>
+
             </div>
         </div>
     </section>
 
-    <!-- 4-Step Bespoke Process Grid -->
-    <section class="py-24 px-[5%] max-w-[1380px] mx-auto">
-        <div class="max-w-2xl mx-auto text-center mb-16 sns-slide-up">
-            <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-3">
-                STEP BY STEP
-            </span>
-            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] leading-tight mb-4">
-                Thoughtful Execution at Every Stage
-            </h2>
-            <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
-                Whether you are dressing a single room or fitting out an entire villa or workspace, every step is clear and tailored to your schedule.
-            </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Step 01 -->
-            <article class="sns-step-card sns-slide-up">
-                <div>
-                    <div class="flex items-center justify-between gap-4 mb-6">
-                        <span class="sns-step-num">01</span>
-                        <span class="sns-step-pill">CONSULTATION &amp; MEASUREMENT</span>
-                    </div>
-                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
-                        Free Site Visit &amp; Swatch Book Tour
-                    </h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                        We visit your residence, villa, or office with physical fabric sample books and shading options, taking exact laser measurements of every opening.
-                    </p>
-                </div>
-                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
-                    <li><i class="fa-solid fa-check"></i><span>Compare weaves, colors, and light control in your actual room light</span></li>
-                    <li><i class="fa-solid fa-check"></i><span>Accurate laser measurement of window reveals, ceilings, and terraces</span></li>
-                </ul>
-            </article>
+    <!-- 04 / WHAT WE TRANSFORM -->
+    <section class="journey-solutions">
 
-            <!-- Step 02 -->
-            <article class="sns-step-card sns-slide-up">
-                <div>
-                    <div class="flex items-center justify-between gap-4 mb-6">
-                        <span class="sns-step-num">02</span>
-                        <span class="sns-step-pill">TRANSPARENT QUOTE</span>
-                    </div>
-                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
-                        Clear Proposal &amp; Material Selection
-                    </h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                        Receive an itemized quotation tailored to your exact measurements and preferences, with guidance on fabrics, linings, and multi-item savings.
-                    </p>
-                </div>
-                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
-                    <li><i class="fa-solid fa-check"></i><span>Clear breakdown with no hidden charges</span></li>
-                    <li><i class="fa-solid fa-check"></i><span>Up to 20% off on orders of more than three items</span></li>
-                </ul>
-            </article>
-
-            <!-- Step 03 -->
-            <article class="sns-step-card sns-slide-up">
-                <div>
-                    <div class="flex items-center justify-between gap-4 mb-6">
-                        <span class="sns-step-num">03</span>
-                        <span class="sns-step-pill">CUSTOM FABRICATION</span>
-                    </div>
-                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
-                        Tailored Production to Exact Specs
-                    </h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                        Once confirmed, every shade, curtain fold, partition, or pergola component is crafted to your exact dimensions and inspected for clean finishing.
-                    </p>
-                </div>
-                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
-                    <li><i class="fa-solid fa-check"></i><span>Typically 7–10 working days for standard custom blinds and curtains</span></li>
-                    <li><i class="fa-solid fa-check"></i><span>Typically 2–3 weeks for pergolas and custom interior fit-outs</span></li>
-                </ul>
-            </article>
-
-            <!-- Step 04 -->
-            <article class="sns-step-card sns-slide-up">
-                <div>
-                    <div class="flex items-center justify-between gap-4 mb-6">
-                        <span class="sns-step-num">04</span>
-                        <span class="sns-step-pill">INSTALLATION &amp; HANDOVER</span>
-                    </div>
-                    <h3 class="font-editorial text-2xl sm:text-3xl text-[#29231F] mb-3">
-                        Clean Fitting &amp; Final Walkthrough
-                    </h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                        Our installation team mounts every fixture neatly, tests operation and alignment, tidies the space, and walks you through the finished result.
-                    </p>
-                </div>
-                <ul class="sns-check-list space-y-2 pt-4 border-t border-[#E4D8C9]">
-                    <li><i class="fa-solid fa-check"></i><span>Careful mounting and alignment across every room</span></li>
-                    <li><i class="fa-solid fa-check"></i><span>Final walkthrough and ongoing support</span></li>
-                </ul>
-            </article>
-        </div>
-
-        <!-- Consultation CTA Strip -->
-        <div class="mt-16 bg-[#29231F] text-[#F5EFE6] p-10 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-[#D5B77D]/35 sns-slide-up">
-            <div class="max-w-xl">
-                <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">
-                    BOOK YOUR VISIT
-                </span>
-                <h3 class="font-editorial text-3xl sm:text-4xl font-normal mb-2">
-                    Ready to Schedule Your Free Site Visit?
-                </h3>
-                <p class="text-xs sm:text-sm text-[#E4D8C9] leading-relaxed">
-                    Reach out on WhatsApp for quick quotes or submit your project details on our contact page.
-                </p>
+        <div class="journey-solutions-heading">
+            <div>
+                <span class="journey-eyebrow dark">EXPLORE THE POSSIBILITIES</span>
+                <h2>Different spaces.<br><em>Different possibilities.</em></h2>
             </div>
-            <div class="flex flex-wrap items-center gap-4">
-                <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20want%20to%20book%20a%20free%20measurement."
-                   target="_blank" rel="noopener noreferrer"
-                   class="bg-[#B96749] hover:bg-[#D5B77D] hover:text-[#29231F] text-white text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
-                    WhatsApp Consultation &rarr;
-                </a>
-                <a href="contact.html"
-                   class="border border-[#D5B77D]/50 hover:border-[#D5B77D] text-[#F5EFE6] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
-                    Contact Us
-                </a>
-            </div>
+            <a href="collections.html" class="journey-text-link">
+                VIEW ALL COLLECTIONS ↗
+            </a>
         </div>
 
-        <!-- Bottom Navigation -->
-        <div class="mt-16 pt-10 border-t border-[#E4D8C9] flex items-center justify-between sns-slide-up">
-            <a href="index.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#5C554C] hover:text-[#29231F]">&larr; Back to Home</a>
-            <a href="about.html" class="text-xs font-bold tracking-[0.16em] uppercase text-[#B96749] hover:text-[#29231F]">Explore About Us &rarr;</a>
+        <div class="journey-solution-grid">
+
+            <a href="collections.html?category=curtains" class="journey-solution-card">
+                <img src="assets/Curtains - Ripplefold.jfif" alt="Curtains and drapery">
+                <span class="journey-solution-number">01 / SOFT LAYERS</span>
+                <div class="journey-solution-title">
+                    <h3>Curtains &amp; Drapery</h3>
+                    <span>↗</span>
+                </div>
+            </a>
+
+            <a href="collections.html?category=window-shades" class="journey-solution-card">
+                <img src="assets/VENETIAN BLINDS WOOD 01.png" alt="Window blinds and shades">
+                <span class="journey-solution-number">02 / LIGHT CONTROL</span>
+                <div class="journey-solution-title">
+                    <h3>Blinds &amp; Shades</h3>
+                    <span>↗</span>
+                </div>
+            </a>
+
+            <a href="collections.html?category=partitions" class="journey-solution-card">
+                <img src="assets/GLASS PARTITIONS 02.jfif" alt="Interior glass partitions">
+                <span class="journey-solution-number">03 / INTERIOR SPACES</span>
+                <div class="journey-solution-title">
+                    <h3>Interior Solutions</h3>
+                    <span>↗</span>
+                </div>
+            </a>
+
+            <a href="collections.html?category=pergolas" class="journey-solution-card">
+                <img src="assets/BIOCLIMATIC PERGOLA 01.jfif" alt="Architectural pergola">
+                <span class="journey-solution-number">04 / OPEN AIR LIVING</span>
+                <div class="journey-solution-title">
+                    <h3>Exterior Solutions</h3>
+                    <span>↗</span>
+                </div>
+            </a>
+
         </div>
     </section>
 
-    <!-- Unified Dark Luxury Footer -->
+
+    <!-- 05 / FINAL INVITATION -->
+    <section class="journey-finale">
+        <img src="assets/ban.jpg" alt="Architectural outdoor living space">
+        <div class="journey-finale-overlay"></div>
+
+        <div class="journey-finale-content">
+            <span class="journey-eyebrow">YOUR SPACE, YOUR STORY</span>
+            <h2>Let's make room<br><em>for something beautiful.</em></h2>
+            <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20discuss%20a%20project."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="journey-finale-button">
+                START A CONVERSATION <span>↗</span>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+
+
+    <!-- UNIFIED DARK LUXURY FOOTER -->
     <footer id="sns-footer" class="sns-footer">
         <div class="sns-footer-container">
             <div class="sns-footer-col sns-footer-brand">
@@ -1152,10 +1309,10 @@
             <div class="sns-footer-col">
                 <h4>Departments</h4>
                 <ul>
-                    <li><a href="blinds-and-shades.html">Blinds &amp; Shades</a></li>
-                    <li><a href="collections.html">Curtains &amp; Drapes</a></li>
-                    <li><a href="collections.html">Pergolas &amp; Exteriors</a></li>
-                    <li><a href="collections.html">Partitions &amp; Wood Works</a></li>
+                    <li><a href="collections.html?category=window-shades">Blinds &amp; Shades</a></li>
+                    <li><a href="collections.html?category=curtains">Curtains &amp; Drapes</a></li>
+                    <li><a href="collections.html?category=pergolas">Pergolas &amp; Exteriors</a></li>
+                    <li><a href="collections.html?category=partitions">Partitions &amp; Wood Works</a></li>
                 </ul>
             </div>
 
@@ -1175,7 +1332,8 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    
+<script src="script.js"></script>
     <script>
         document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
 
@@ -1215,20 +1373,59 @@
                 });
             }
 
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-revealed');
-                        obs.unobserve(entry.target);
+            const detailTabs = document.querySelectorAll('.journey-detail-tab');
+            const detailDescriptions = document.querySelectorAll('.journey-detail-description');
+            const detailImage = document.getElementById('journeyDetailImage');
+
+            const detailContent = {
+                materials: {
+                    image: 'assets/materials.jpg',
+                    alt: 'Curtain fabric and material selection'
+                },
+                measurements: {
+                    image: 'assets/measure.jpg',
+                    alt: 'Planning and consultation for a space'
+                },
+                finishing: {
+                    image: 'assets/fini.jpg',
+                    alt: 'Craftsmanship and finishing details'
+                }
+            };
+
+            detailTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const selected = tab.dataset.detail;
+                    const content = detailContent[selected];
+
+                    detailTabs.forEach((item) => {
+                        item.classList.remove('is-active');
+                        item.setAttribute('aria-pressed', 'false');
+                    });
+
+                    detailDescriptions.forEach((item) => {
+                        item.classList.remove('is-open');
+                    });
+
+                    tab.classList.add('is-active');
+                    tab.setAttribute('aria-pressed', 'true');
+
+                    const description = document.getElementById('detail-' + selected);
+                    if (description) description.classList.add('is-open');
+
+                    if (content && detailImage) {
+                        detailImage.style.opacity = '0';
+                        setTimeout(() => {
+                            detailImage.src = content.image;
+                            detailImage.alt = content.alt;
+                            detailImage.style.opacity = '1';
+                        }, 180);
                     }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-            document.querySelectorAll('.sns-slide-up').forEach((el, idx) => {
-                el.style.transitionDelay = `${(idx % 3) * 90}ms`;
-                observer.observe(el);
             });
         });
     </script>
+</body>
+</html>
+
 </body>
 </html>
