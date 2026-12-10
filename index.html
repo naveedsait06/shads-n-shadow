@@ -261,8 +261,6 @@
 </div>
 
                     <!-- Col 3: Multi-Group Text Lists -->
-                    <div class="sns-mega-links-col">
-                        <!-- Col 3: Multi-Group Text Lists -->
                         <div class="sns-mega-links-col">
                             <div class="sns-mega-group">
                                 <h4>WINDOW SHADES</h4>
@@ -678,15 +676,18 @@ document.addEventListener('DOMContentLoaded', () => {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: clamp(22px, 2.5vw, 38px) !important;
-    flex: 1;
+    gap: 32px !important;
+    flex: 1 1 auto !important;
     height: 100%;
+    min-width: 0;
 }
 
 .sns-nav-item {
     height: 100%;
-    display: flex;
-    align-items: center;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
 }
 
 .sns-nav-link {
