@@ -2466,5 +2466,104 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 </script>
+<!-- FLOATING WHATSAPP WIDGET ("MESSAGE US") -->
+<div class="sns-wa-float" aria-label="Chat with us on WhatsApp">
+    <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20chat%20with%20your%20team."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="sns-wa-bubble">
+        Message us
+    </a>
+
+    <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20chat%20with%20your%20team."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="sns-wa-circle"
+       aria-label="Message us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+</div>
+
+<style>
+.sns-wa-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9990;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sns-wa-bubble {
+    position: relative;
+    background-color: #FFFFFF;
+    color: #29231F;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(41, 35, 31, 0.14);
+    border: 1px solid rgba(41, 35, 31, 0.06);
+    white-space: nowrap;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sns-wa-bubble::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    transform: translateY(-50%);
+    border-width: 6px 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent transparent #FFFFFF;
+}
+
+.sns-wa-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #34B749;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(24, 92, 36, 0.28);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    flex-shrink: 0;
+}
+
+.sns-wa-float:hover .sns-wa-bubble {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(41, 35, 31, 0.18);
+}
+
+.sns-wa-float:hover .sns-wa-circle {
+    transform: scale(1.06);
+    background-color: #2CA841;
+}
+
+@media (max-width: 600px) {
+    .sns-wa-float {
+        right: 16px;
+        bottom: 16px;
+        gap: 10px;
+    }
+    .sns-wa-bubble {
+        font-size: 12.5px;
+        padding: 8px 13px;
+    }
+    .sns-wa-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+}
+</style>
 </body>
 </html>

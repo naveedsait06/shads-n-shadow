@@ -12,180 +12,180 @@
         body { opacity: 1; transition: opacity 0.25s ease-out; }
 
         /* === GOOD EARTH STYLE 4-SLIDE PROGRESS HERO CAROUSEL === */
-.sns-ge-hero {
-    position: relative;
-    width: 100%;
-    height: calc(100vh - 76px);
-    min-height: 560px;
-    max-height: 820px;
-    overflow: hidden;
-    background-color: #29231F;
-}
+        .sns-ge-hero {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 76px);
+            min-height: 560px;
+            max-height: 820px;
+            overflow: hidden;
+            background-color: #29231F;
+        }
 
-/* Sliding Track (Moves Right to Left) */
-.sns-ge-track {
-    display: flex;
-    width: 400%;
-    height: 100%;
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
+        /* Sliding Track (Moves Right to Left) */
+        .sns-ge-track {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
 
-.sns-ge-slide {
-    position: relative;
-    width: 25%;
-    height: 100%;
-    flex-shrink: 0;
-    overflow: hidden;
-}
+        .sns-ge-slide {
+            position: relative;
+            width: 25%;
+            height: 100%;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
 
-.sns-ge-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.04);
-    transition: transform 6s ease-out;
-}
+        .sns-ge-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.04);
+            transition: transform 6s ease-out;
+        }
 
-.sns-ge-slide.is-active img {
-    transform: scale(1);
-}
+        .sns-ge-slide.is-active img {
+            transform: scale(1);
+        }
 
-/* Subtle Bottom Vignette for Crisp White Text Readability */
-.sns-ge-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(24, 20, 17, 0.82) 0%,
-        rgba(24, 20, 17, 0.32) 45%,
-        rgba(24, 20, 17, 0.12) 100%
-    );
-    pointer-events: none;
-}
+        /* Subtle Bottom Vignette for Crisp White Text Readability */
+        .sns-ge-vignette {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(24, 20, 17, 0.82) 0%,
+                rgba(24, 20, 17, 0.32) 45%,
+                rgba(24, 20, 17, 0.12) 100%
+            );
+            pointer-events: none;
+        }
 
-/* Left & Right Minimal Chevron Arrows */
-.sns-ge-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 20;
-    width: 48px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    color: rgba(245, 239, 230, 0.85);
-    cursor: pointer;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
+        /* Left & Right Minimal Chevron Arrows */
+        .sns-ge-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 48px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: rgba(245, 239, 230, 0.85);
+            cursor: pointer;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
 
-.sns-ge-arrow:hover {
-    color: #D5B77D;
-    transform: translateY(-50%) scale(1.1);
-}
+        .sns-ge-arrow:hover {
+            color: #D5B77D;
+            transform: translateY(-50%) scale(1.1);
+        }
 
-.sns-ge-prev { left: 16px; }
-.sns-ge-next { right: 16px; }
+        .sns-ge-prev { left: 16px; }
+        .sns-ge-next { right: 16px; }
 
-/* Bottom 4-Column Overlay Navigation & Progress Bars */
-.sns-ge-bottom-nav {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    max-width: 1460px;
-    margin: 0 auto;
-    padding: 0 5% 44px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-}
+        /* Bottom 4-Column Overlay Navigation & Progress Bars */
+        .sns-ge-bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 0 5% 44px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
 
-.sns-ge-tab {
-    cursor: pointer;
-    text-align: left;
-    opacity: 0.68;
-    transition: opacity 0.35s ease;
-}
+        .sns-ge-tab {
+            cursor: pointer;
+            text-align: left;
+            opacity: 0.68;
+            transition: opacity 0.35s ease;
+        }
 
-.sns-ge-tab:hover,
-.sns-ge-tab.is-active {
-    opacity: 1;
-}
+        .sns-ge-tab:hover,
+        .sns-ge-tab.is-active {
+            opacity: 1;
+        }
 
-/* Thin Progress Line at Top of Each Column */
-.sns-ge-bar-track {
-    width: 100%;
-    height: 2px;
-    background: rgba(245, 239, 230, 0.28);
-    margin-bottom: 16px;
-    overflow: hidden;
-    position: relative;
-}
+        /* Thin Progress Line at Top of Each Column */
+        .sns-ge-bar-track {
+            width: 100%;
+            height: 2px;
+            background: rgba(245, 239, 230, 0.28);
+            margin-bottom: 16px;
+            overflow: hidden;
+            position: relative;
+        }
 
-.sns-ge-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: #FFFFFF;
-}
+        .sns-ge-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #FFFFFF;
+        }
 
-.sns-ge-tab.is-active .sns-ge-bar-fill {
-    animation: snsProgressFill 5.5s linear forwards;
-}
+        .sns-ge-tab.is-active .sns-ge-bar-fill {
+            animation: snsProgressFill 5.5s linear forwards;
+        }
 
-@keyframes snsProgressFill {
-    from { width: 0%; }
-    to { width: 100%; }
-}
+        @keyframes snsProgressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
 
-.sns-ge-cat {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #E4D8C9;
-    margin-bottom: 8px;
-}
+        .sns-ge-cat {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #E4D8C9;
+            margin-bottom: 8px;
+        }
 
-.sns-ge-title {
-    font-family: 'Cormorant Garamond', Georgia, serif !important;
-    font-size: clamp(1.25rem, 1.75vw, 1.65rem);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.25;
-    color: #FFFFFF;
-    margin: 0 0 12px;
-}
+        .sns-ge-title {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.25;
+            color: #FFFFFF;
+            margin: 0 0 12px;
+        }
 
-.sns-ge-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #F5EFE6;
-    text-decoration: none;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
+        .sns-ge-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #F5EFE6;
+            text-decoration: none;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
 
-.sns-ge-tab:hover .sns-ge-link {
-    color: #D5B77D;
-}
+        .sns-ge-tab:hover .sns-ge-link {
+            color: #D5B77D;
+        }
 
-@media (max-width: 900px) {
-    .sns-ge-bottom-nav {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        padding-bottom: 28px;
-    }
-}
+        @media (max-width: 900px) {
+            .sns-ge-bottom-nav {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                padding-bottom: 28px;
+            }
+        }
     </style>
     <script>
         document.documentElement.classList.add('sns-loading');
@@ -223,7 +223,7 @@
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #ffffff;
+            background-color: #FBF8F3;
             color: var(--sns-espresso);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -231,240 +231,6 @@
 
         .font-editorial {
             font-family: 'Cormorant Garamond', Georgia, serif !important;
-        }
-
-        /* Announcement Bar */
-        .announcement-bar {
-            background-color: #B96749;
-            color: #F5EFE6;
-            font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            width: 100%;
-            padding: 11px 0;
-            border-bottom: 1px solid #D5B77D;
-        }
-
-        .marquee-track {
-            display: inline-flex;
-            gap: 60px;
-            will-change: transform;
-            animation: marqueeScroll 28s linear infinite;
-        }
-
-        .marquee-track span {
-            display: inline-flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        .announcement-bar:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* Header & Mega Menu Styles */
-        .sns-header {
-            position: relative;
-            z-index: 1000;
-            background: rgba(245, 239, 230, 0.97);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(41, 35, 31, 0.10);
-            transition: box-shadow 0.35s ease;
-        }
-
-        .sns-header.scrolled {
-            box-shadow: 0 8px 30px rgba(41, 35, 31, 0.08);
-        }
-
-        .sns-header-inner {
-            max-width: 1500px;
-            height: 88px;
-            padding: 0 5%;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 35px;
-            position: relative;
-        }
-
-        .sns-brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 13px;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .sns-brand-icon {
-            width: 47px;
-            height: 47px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #FFFFFF;
-            border: 1px solid rgba(213, 183, 125, 0.65);
-            border-radius: 50%;
-            transition: all 0.4s ease;
-        }
-
-        .sns-brand-icon img {
-            width: 27px;
-            height: 27px;
-            object-fit: contain;
-        }
-
-        .sns-brand:hover .sns-brand-icon {
-            border-color: var(--sns-copper);
-            transform: rotate(-8deg);
-        }
-
-        .sns-brand-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1;
-        }
-
-        .sns-brand-name {
-            font-family: 'Cormorant Garamond', serif !important;
-            font-size: 31px;
-            font-weight: 600;
-            letter-spacing: 0.13em;
-            color: var(--sns-espresso);
-            line-height: 0.95;
-        }
-
-        .sns-brand-sub {
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 0.32em;
-            color: var(--sns-copper);
-            margin-top: 7px;
-            text-transform: uppercase;
-        }
-
-        .sns-desktop-nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(18px, 2.3vw, 36px);
-            flex: 1;
-            height: 100%;
-        }
-
-        .sns-nav-item {
-            height: 100%;
-            display: flex;
-            align-items: center;
-        }
-
-        .sns-nav-link {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            padding: 12px 0;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: var(--sns-espresso);
-            white-space: nowrap;
-            transition: color 0.3s ease;
-        }
-
-        .sns-nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 0;
-            width: 0;
-            height: 1.5px;
-            background: var(--sns-copper);
-            transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
-        }
-
-        .sns-nav-link:hover,
-        .sns-nav-link.active,
-        .sns-nav-item:hover .sns-nav-link {
-            color: var(--sns-copper);
-        }
-
-        .sns-nav-link:hover::after,
-        .sns-nav-link.active::after,
-        .sns-nav-item:hover .sns-nav-link::after {
-            width: 100%;
-        }
-
-        .sns-header-actions {
-            display: flex;
-            align-items: center;
-            gap: 19px;
-            flex-shrink: 0;
-        }
-
-        .sns-currency {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--sns-espresso);
-            text-decoration: none;
-        }
-
-        .sns-quote-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 11px;
-            background: var(--sns-copper);
-            color: #FFFFFF;
-            padding: 14px 21px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.10em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border: 1px solid var(--sns-copper);
-            border-radius: 3px;
-            transition: all 0.35s ease;
-            white-space: nowrap;
-        }
-
-        .sns-quote-btn:hover {
-            background: var(--sns-espresso);
-            border-color: var(--sns-espresso);
-            transform: translateY(-2px);
-        }
-
-        .sns-mobile-toggle {
-            display: none;
-            width: 43px;
-            height: 43px;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            border: 1px solid var(--sns-sand);
-            color: var(--sns-espresso);
-            font-size: 17px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 1050px) {
-            .sns-desktop-nav { display: none; }
-            .sns-mobile-toggle { display: inline-flex; }
         }
 
         /* === GOOD EARTH STYLE MINIMALIST SUB-HEADER === */
@@ -546,7 +312,7 @@
             color: var(--sns-copper);
         }
 
-        /* === FULL-SCREEN OVERLAY MEGA PANEL (Good Earth Style) === */
+        /* === FULL-SCREEN OVERLAY MEGA PANEL === */
         .sns-dropdown-fullscreen {
             position: static;
         }
@@ -554,7 +320,7 @@
         .sns-fullscreen-panel {
             position: fixed;
             inset: 0;
-            top: 0; /* Starts right from top of screen */
+            top: 0;
             width: 100vw;
             height: 100vh;
             background: #FFFFFF;
@@ -574,12 +340,11 @@
             pointer-events: auto;
         }
 
-        /* Top Bar inside Fullscreen Panel */
         .sns-fs-topbar {
-            background-color:rgba(245, 239, 230, 0.97);
+            background-color: rgba(245, 239, 230, 0.97);
             border-bottom: 1px solid rgba(41, 35, 31, 0.10);
             backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 16px 5%;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -710,8 +475,8 @@
         /* Scroll Reveal Utility */
         .fade-in-section {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .fade-in-section.is-visible {
@@ -758,171 +523,505 @@
             100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
         }
 
-        /* === ABOUT US PAGE: EDITORIAL SECTIONS BELOW HERO === */
-.sns-about-chapter-card {
-    position: relative;
-    background: #FFFFFF;
-    border: 1px solid var(--sns-sand);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: var(--sns-espresso);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.4s ease;
-}
+        /* === REFERENCE-EXACT LAYOUT STYLES === */
+        .sns-about-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
 
-.sns-about-chapter-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--sns-copper), var(--sns-champagne));
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 5;
-}
+        /* 1. Our story in moments (Dotted timeline + wide photo below) */
+        .sns-moments-section {
+            padding: 64px 0 56px;
+            background: #FBF8F3;
+        }
 
-.sns-about-chapter-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--sns-champagne);
-    box-shadow: 0 24px 48px rgba(41, 35, 31, 0.08);
-}
+        .sns-serif-title {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: clamp(2.1rem, 3.1vw, 2.75rem);
+            font-weight: 500;
+            line-height: 1.15;
+            color: #29231F;
+            margin: 0 0 28px;
+        }
 
-.sns-about-chapter-card:hover::after {
-    transform: scaleX(1);
-}
+        .sns-serif-title em {
+            font-style: italic;
+            color: #B96749;
+        }
 
-.sns-about-chapter-img {
-    position: relative;
-    height: 310px;
-    overflow: hidden;
-    background: var(--sns-ivory);
-}
+        .sns-timeline {
+            position: relative;
+        }
 
-.sns-about-chapter-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
+        .sns-timeline-row {
+            position: relative;
+            padding-left: 34px;
+            padding-bottom: 26px;
+        }
 
-.sns-about-chapter-card:hover .sns-about-chapter-img img {
-    transform: scale(1.05);
-}
+        .sns-timeline-row:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 15px;
+            bottom: 0;
+            width: 1px;
+            border-left: 1px dotted #C8B59E;
+        }
 
-.sns-about-chapter-num {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    z-index: 3;
-    background: rgba(41, 35, 31, 0.82);
-    backdrop-filter: blur(8px);
-    color: var(--sns-champagne);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    padding: 6px 12px;
-    border: 1px solid rgba(213, 183, 125, 0.35);
-}
+        .sns-timeline-ring {
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid #B96749;
+            background: #FBF8F3;
+        }
 
-.sns-process-step {
-    position: relative;
-    padding: 36px 30px;
-    background: #FFFFFF;
-    border: 1px solid var(--sns-sand);
-    transition: border-color 0.35s ease, transform 0.35s ease;
-}
+        .sns-timeline-year {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: 22px;
+            font-weight: 500;
+            color: #B96749;
+            line-height: 1.2;
+            margin: 0 0 4px;
+        }
 
-.sns-process-step:hover {
-    border-color: var(--sns-champagne);
-    transform: translateY(-4px);
-}
+        .sns-timeline-sub {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #29231F;
+            margin: 0 0 4px;
+        }
 
-.sns-copper-banner {
-    background-color: var(--sns-copper);
-    color: #F5EFE6;
-    padding: 60px 5%;
-    text-align: center;
-    border-top: 2px solid var(--sns-champagne);
-}
+        .sns-timeline-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #5C554C;
+            margin: 0;
+        }
 
-.sns-newsletter-input-wrap {
-    max-width: 460px;
-    margin: 24px auto 0;
-    display: flex;
-    background: #FFFFFF;
-    padding: 4px;
-}
+        .sns-moments-photo {
+            margin-top: 20px;
+            border: 1px solid #E4D8C9;
+            background: #F5EFE6;
+            overflow: hidden;
+        }
 
-.sns-newsletter-input-wrap input {
-    flex: 1;
-    border: none;
-    outline: none;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: var(--sns-espresso);
-}
+        .sns-moments-photo img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            display: block;
+        }
 
-.sns-newsletter-input-wrap button {
-    background: var(--sns-espresso);
-    color: #F5EFE6;
-    border: none;
-    padding: 0 20px;
-    cursor: pointer;
-    font-size: 13px;
-    transition: background 0.25s ease;
-}
+        /* 2. The family / team behind it (3-column portraits + name, role, bio below) */
+        .sns-team-section {
+            padding: 52px 0 64px;
+            background: #F5EFE6;
+            border-top: 1px solid #E4D8C9;
+            border-bottom: 1px solid #E4D8C9;
+        }
 
-.sns-newsletter-input-wrap button:hover {
-    background: var(--sns-copper);
-}
+        .sns-team-lead {
+            font-size: 13.5px;
+            color: #5C554C;
+            margin: -18px 0 28px;
+        }
+
+        .sns-team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .sns-member-photo {
+            aspect-ratio: 1 / 1.08;
+            background: #E8DFD1;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .sns-member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sns-member-name {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: 22px;
+            font-weight: 500;
+            color: #29231F;
+            margin: 0 0 2px;
+            line-height: 1.2;
+        }
+
+        .sns-member-role {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7A7167;
+            margin: 0 0 8px;
+        }
+
+        .sns-member-bio {
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #5C554C;
+            margin: 0;
+        }
+
+        @media (max-width: 780px) {
+            .sns-team-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .sns-moments-photo img {
+                height: 300px;
+            }
+        }
+
+        /* 3. Where we find things (Large photo + 2 short lines + collage grid) */
+        .sns-find-section {
+            padding: 64px 0 64px;
+            background: #FBF8F3;
+        }
+
+        .sns-find-hero-img {
+            border: 1px solid #E4D8C9;
+            background: #F5EFE6;
+            overflow: hidden;
+        }
+
+        .sns-find-hero-img img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sns-find-lines {
+            margin: 18px 0 22px;
+        }
+
+        .sns-find-lines p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #5C554C;
+            margin: 0 0 4px;
+        }
+
+        .sns-collage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .sns-collage-cell {
+            aspect-ratio: 4 / 3;
+            background: #F5EFE6;
+            overflow: hidden;
+        }
+
+        .sns-collage-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 780px) {
+            .sns-find-hero-img img {
+                height: 280px;
+            }
+            .sns-collage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 4. Stats row + How we look after you (3 columns + underlined link) */
+        .sns-care-section {
+            padding: 0 0 68px;
+            background: #F5EFE6;
+            border-top: 1px solid #E4D8C9;
+        }
+
+        .sns-metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 38px 0;
+            border-bottom: 1px solid #DFD2C2;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .sns-metric-val {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: clamp(2rem, 3vw, 2.65rem);
+            font-weight: 500;
+            color: #29231F;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .sns-metric-lbl {
+            font-size: 12px;
+            color: #6E655B;
+        }
+
+        .sns-care-heading {
+            padding-top: 44px;
+            margin-bottom: 28px;
+        }
+
+        .sns-care-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .sns-care-col i {
+            font-size: 16px;
+            color: #29231F;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .sns-care-col h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #29231F;
+            margin: 0 0 6px;
+        }
+
+        .sns-care-col p {
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #5C554C;
+            margin: 0;
+        }
+
+        .sns-care-link {
+            display: inline-block;
+            margin-top: 22px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #29231F;
+            text-decoration: underline;
+        }
+
+        .sns-care-link:hover {
+            color: #B96749;
+        }
+
+        @media (max-width: 780px) {
+            .sns-metrics-bar,
+            .sns-care-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 5. Centered Full-Width Banner ("Find a piece that feels like home") */
+        .sns-banner-cta {
+            position: relative;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #29231F;
+            overflow: hidden;
+        }
+
+        .sns-banner-cta img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.46;
+        }
+
+        .sns-banner-cta-inner {
+            position: relative;
+            z-index: 2;
+            padding: 56px 5%;
+            max-width: 620px;
+            color: #FFFFFF;
+        }
+
+        .sns-banner-cta-inner h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
+            font-weight: 500;
+            color: #FFFFFF;
+            margin: 0 0 8px;
+        }
+
+        .sns-banner-cta-inner h2 em {
+            font-style: italic;
+            color: #E4D8C9;
+        }
+
+        .sns-banner-cta-inner p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0 0 20px;
+        }
+
+        .sns-banner-white-btn {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #29231F;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .sns-banner-white-btn:hover {
+            background: #F5EFE6;
+        }
+
+        .sns-banner-sublink {
+            display: block;
+            margin-top: 12px;
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: underline;
+        }
+
+        .sns-banner-sublink:hover {
+            color: #D5B77D;
+        }
+
+        /* === FLOATING WHATSAPP WIDGET ("MESSAGE US") === */
+        .sns-wa-float {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 9990;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sns-wa-bubble {
+            position: relative;
+            background-color: #FFFFFF;
+            color: #29231F;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            box-shadow: 0 6px 22px rgba(41, 35, 31, 0.14);
+            border: 1px solid rgba(41, 35, 31, 0.06);
+            white-space: nowrap;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .sns-wa-bubble::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            transform: translateY(-50%);
+            border-width: 6px 0 6px 6px;
+            border-style: solid;
+            border-color: transparent transparent transparent #FFFFFF;
+        }
+
+        .sns-wa-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #34B749;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(24, 92, 36, 0.28);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+            flex-shrink: 0;
+        }
+
+        .sns-wa-float:hover .sns-wa-bubble {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(41, 35, 31, 0.18);
+        }
+
+        .sns-wa-float:hover .sns-wa-circle {
+            transform: scale(1.06);
+            background-color: #2CA841;
+        }
+
+        @media (max-width: 600px) {
+            .sns-wa-float {
+                right: 16px;
+                bottom: 16px;
+                gap: 10px;
+            }
+            .sns-wa-bubble {
+                font-size: 12.5px;
+                padding: 8px 13px;
+            }
+            .sns-wa-circle {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
-    
 
-<body id="about-top" class="bg-white text-[#29231F] selection:bg-[#B96749] selection:text-white">
-    
-    <!-- FIRST SECTION: GOOD EARTH STYLE MINIMALIST EDITORIAL SUB-HEADER -->
+<body id="about-top" class="bg-[#FBF8F3] text-[#29231F] selection:bg-[#B96749] selection:text-white">
+
+    <!-- GOOD EARTH STYLE MINIMALIST EDITORIAL SUB-HEADER (EXACT AS IS) -->
     <div class="sns-sub-header sns-dropdown-fullscreen" id="ourWorldContainer">
         <div class="sns-sub-header-inner">
-            <!-- Left: Separate Hamburger Button (toggles menu) + OUR WORLD Link (opens about.html) -->
-<div class="sns-sub-header-left" style="cursor: default;">
-    <button type="button" id="ourWorldToggle" aria-label="Toggle Our World Menu" aria-expanded="false"
-            style="background: none; border: none; padding: 4px; cursor: pointer; display: inline-flex; align-items: center; color: inherit;">
-        <span id="hamburgerIcon">
-            <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.3">
-                <line x1="0" y1="1" x2="16" y2="1"></line>
-                <line x1="0" y1="5.5" x2="16" y2="5.5"></line>
-                <line x1="0" y1="10" x2="16" y2="10"></line>
-            </svg>
-        </span>
-        <span id="closeIcon" style="display: none; font-size: 16px; font-weight: 400; line-height: 1;">&times;</span>
-    </button>
+            <div class="sns-sub-header-left" style="cursor: default;">
+                <button type="button" id="ourWorldToggle" aria-label="Toggle Our World Menu" aria-expanded="false"
+                        style="background: none; border: none; padding: 4px; cursor: pointer; display: inline-flex; align-items: center; color: inherit;">
+                    <span id="hamburgerIcon">
+                        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.3">
+                            <line x1="0" y1="1" x2="16" y2="1"></line>
+                            <line x1="0" y1="5.5" x2="16" y2="5.5"></line>
+                            <line x1="0" y1="10" x2="16" y2="10"></line>
+                        </svg>
+                    </span>
+                    <span id="closeIcon" style="display: none; font-size: 16px; font-weight: 400; line-height: 1;">&times;</span>
+                </button>
 
-    <a href="about.html" style="text-decoration: none; color: inherit; transition: color 0.3s ease;"
-       onmouseover="this.style.color='#B96749'" onmouseout="this.style.color='inherit'">
-        OUR WORLD
-    </a>
-</div>
+                <a href="about.html" style="text-decoration: none; color: inherit; transition: color 0.3s ease;"
+                   onmouseover="this.style.color='#B96749'" onmouseout="this.style.color='inherit'">
+                    OUR WORLD
+                </a>
+            </div>
 
-            <!-- Center: Shads N Shadow Emblem + Wordmark -->
             <a href="index.html" class="sns-sub-header-center" aria-label="Shads N Shadow Home">
                 <img src="assets/logo.png" alt="Shads N Shadow Emblem">
                 <span class="sns-sub-header-wordmark">shads n shadow</span>
             </a>
 
-            <!-- Right: SHOP -->
             <a href="collections.html" class="sns-sub-header-right">
                 Shop
             </a>
         </div>
 
-        <!-- FULL-SCREEN OVERLAY MEGA PANEL -->
         <div class="sns-fullscreen-panel">
             <div class="sns-fs-topbar">
                 <button type="button" id="ourWorldCloseBtn" class="sns-fs-close">
@@ -941,7 +1040,6 @@
             <div class="sns-fs-content">
                 <div class="sns-mega-container sns-mega-6col" style="max-width: 100%; padding: 0;">
 
-                    <!-- Col 1: Our World & Brand Values -->
                     <div class="sns-mega-feature-col">
                         <h4>OUR WORLD</h4>
                         <a href="story-detail.html?topic=our-brand-story" class="sns-mega-med-img mb-3">
@@ -961,7 +1059,6 @@
                         </div>
                     </div>
 
-                    <!-- Col 2: Design Philosophy -->
                     <div class="sns-mega-links-col">
                         <div class="sns-mega-group">
                             <h4>DESIGN PHILOSOPHY</h4>
@@ -973,7 +1070,6 @@
                         </div>
                     </div>
 
-                    <!-- Col 3: Showroom Experience -->
                     <div class="sns-mega-feature-col">
                         <h4>SHOWROOM EXPERIENCE</h4>
                         <a href="story-detail.html?topic=book-swatch-visit" class="sns-mega-med-img" style="height: 155px;">
@@ -985,7 +1081,6 @@
                         </div>
                     </div>
 
-                    <!-- Col 4: Project Stories -->
                     <div class="sns-mega-stack-col">
                         <h4>PROJECT STORIES</h4>
                         <a href="story-detail.html?topic=emirates-hills-villa-shading" class="sns-mega-mini-card">
@@ -1002,7 +1097,6 @@
                         </a>
                     </div>
 
-                    <!-- Col 5: Client Guides -->
                     <div class="sns-mega-links-col">
                         <div class="sns-mega-group">
                             <h4>CLIENT GUIDES</h4>
@@ -1016,7 +1110,6 @@
                         </div>
                     </div>
 
-                    <!-- Col 6: Featured Videos -->
                     <div class="sns-mega-stack-col">
                         <h4>FEATURED VIDEOS</h4>
                         <a href="story-detail.html?topic=precision-stitching-and-fabric-craft" class="sns-mega-mini-card">
@@ -1034,24 +1127,19 @@
         </div>
     </div>
 
-    <!-- HERO SECTION: 4-SLIDE PROGRESS CAROUSEL -->
+    <!-- HERO SECTION: 4-SLIDE PROGRESS CAROUSEL (EXACT AS IS) -->
     <section class="sns-ge-hero" id="snsAboutHero" aria-label="Featured Brand Stories">
 
-        <!-- Sliding Image Track (Moves Right to Left) -->
         <div class="sns-ge-track" id="snsGeTrack">
-            <!-- Slide 1 -->
             <div class="sns-ge-slide is-active">
                 <img src="assets/try1.jpg" alt="Bespoke Architectural Shading">
             </div>
-            <!-- Slide 2 -->
             <div class="sns-ge-slide">
                 <img src="assets/try2.jpg" alt="Motorized Ripplefold Drapery">
             </div>
-            <!-- Slide 3 -->
             <div class="sns-ge-slide">
                 <img src="assets/try3.jpg" alt="Bioclimatic Outdoor Living">
             </div>
-            <!-- Slide 4 -->
             <div class="sns-ge-slide">
                 <img src="assets/banner4.png" alt="Acoustic Glass Partitions">
             </div>
@@ -1059,7 +1147,6 @@
 
         <div class="sns-ge-vignette"></div>
 
-        <!-- Left & Right Navigation Arrows -->
         <button type="button" class="sns-ge-arrow sns-ge-prev" id="snsGePrev" aria-label="Previous slide">
             <svg width="18" height="32" viewBox="0 0 18 32" fill="none" stroke="currentColor" stroke-width="1.3">
                 <polyline points="16 2 2 16 16 30"></polyline>
@@ -1072,234 +1159,219 @@
             </svg>
         </button>
 
-        <!-- Bottom 4-Column Story Tabs & Progress Bars (Sample Text) -->
         <div class="sns-ge-bottom-nav">
 
-<!-- Column 01 -->
-<div class="sns-ge-tab is-active" data-slide="0" data-href="our-story.html" style="cursor: pointer;">
-    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-    <span class="sns-ge-cat">THE EXPERIENCE</span>
-    <h2 class="sns-ge-title">
-        <a href="our-story.html" style="color: inherit; text-decoration: none;">Comfort, Without Compromise</a>
-    </h2>
-    <a href="our-story.html" class="sns-ge-link">OUR STORY &rsaquo;</a>
-</div>
-
-<!-- Column 02 -->
-<div class="sns-ge-tab" data-slide="1" data-href="our-approach.html" style="cursor: pointer;">
-    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-    <span class="sns-ge-cat">THE DETAILS</span>
-    <h2 class="sns-ge-title">
-        <a href="our-approach.html" style="color: inherit; text-decoration: none;">An Eye for the Unnoticed</a>
-    </h2>
-    <a href="our-approach.html" class="sns-ge-link">OUR APPROACH &rsaquo;</a>
-</div>
-
-<!-- Column 03 -->
-<div class="sns-ge-tab" data-slide="2" data-href="explore-more.html" style="cursor: pointer;">
-    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-    <span class="sns-ge-cat">THE ATMOSPHERE</span>
-    <h2 class="sns-ge-title">
-        <a href="explore-more.html" style="color: inherit; text-decoration: none;">The Feeling of Being Home</a>
-    </h2>
-    <a href="explore-more.html" class="sns-ge-link">EXPLORE MORE &rsaquo;</a>
-</div>
-
-<!-- Column 04 -->
-<div class="sns-ge-tab" data-slide="3" data-href="our-craft.html" style="cursor: pointer;">
-    <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
-    <span class="sns-ge-cat">THE FINISHING TOUCH</span>
-    <h2 class="sns-ge-title">
-        <a href="our-craft.html" style="color: inherit; text-decoration: none;">Designed to Live With, Not Just Look At</a>
-    </h2>
-    <a href="our-craft.html" class="sns-ge-link">OUR CRAFT &rsaquo;</a>
-</div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 2: BRAND MANIFESTO & PHILOSOPHY -->
-    <section id="our-story" class="py-24 px-[5%] bg-[#FBF8F3] border-b border-[#E4D8C9]">
-        <div class="max-w-3xl mx-auto text-center fade-in-section">
-            <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-4">
-                OUR WORLD &bull; SHADS N SHADOW UAE
-            </span>
-            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] leading-[1.15] mb-6">
-                Sculpting Daylight into Calm,<br>
-                <em>Tailored for the Way You Live.</em>
-            </h2>
-            <p class="text-sm sm:text-[15px] text-[#5C554C] leading-[1.85] mb-10">
-                In a region defined by brilliant sun and open architectural glass, true comfort lies in balance. We design and tailor custom window shades, double-height drapery, acoustic partitions, and outdoor bioclimatic pergolas—bringing tactile warmth, thermal calm, and effortless proportion to private residences and workspaces across the Emirates.
-            </p>
-
-            <div class="flex items-center justify-center gap-4 max-w-md mx-auto">
-                <span class="h-[1px] flex-1 bg-[#D5B77D]/60"></span>
-                <span class="font-editorial italic text-lg text-[#B96749]">Measured to the Millimetre</span>
-                <span class="h-[1px] flex-1 bg-[#D5B77D]/60"></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: FOUR CHAPTERS OF OUR WORLD (LINKS TO DEDICATED PAGES) -->
-    <section class="py-24 px-[5%] bg-white border-b border-[#E4D8C9]">
-        <div class="max-w-[1380px] mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 fade-in-section">
-                <div>
-                    <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-2">
-                        EXPLORE THE STORIES
-                    </span>
-                    <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F]">
-                        Four Pillars of Our Atelier
-                    </h2>
-                </div>
-                <p class="text-xs sm:text-[13.5px] text-[#5C554C] max-w-md leading-relaxed">
-                    Step inside the philosophy, hidden architectural details, spatial atmosphere, and bespoke craft behind every installation.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <!-- Chapter 01 -->
-                <a href="our-story.html" class="sns-about-chapter-card fade-in-section">
-                    <div class="sns-about-chapter-img">
-                        <img src="assets/01.jpg" alt="Comfort, Without Compromise">
-                    </div>
-                    <div class="p-8 sm:p-9">
-                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE EXPERIENCE</span>
-                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">Comfort, Without Compromise</h3>
-                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                            How a dedicated workshop grew into an architectural partner shaping light, thermal ease, and serene interiors across the UAE.
-                        </p>
-                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
-                            Read Our Story &rarr;
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Chapter 02 -->
-                <a href="our-approach.html" class="sns-about-chapter-card fade-in-section">
-                    <div class="sns-about-chapter-img">
-                         <img src="assets/02.jpg" alt="An Eye for the Unnoticed">
-                    </div>
-                    <div class="p-8 sm:p-9">
-                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE DETAILS</span>
-                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">An Eye for the Unnoticed</h3>
-                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                            Explore concealed tracks, dual-layer light filtering, and how layered textiles transform a room from morning to night.
-                        </p>
-                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
-                            Explore Our Approach &rarr;
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Chapter 03 -->
-                <a href="explore-more.html" class="sns-about-chapter-card fade-in-section">
-                    <div class="sns-about-chapter-img">
-                         <img src="assets/03.png" alt="The Feeling of Being Home">
-                    </div>
-                    <div class="p-8 sm:p-9">
-                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE ATMOSPHERE</span>
-                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">The Feeling of Being Home</h3>
-                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                            Reflections on softening midday glare, blurring indoor-outdoor thresholds, and creating spaces that hold an unhurried mood.
-                        </p>
-                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
-                            Read Atmosphere Notes &rarr;
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Chapter 04 -->
-                <a href="our-craft.html" class="sns-about-chapter-card fade-in-section">
-                    <div class="sns-about-chapter-img">
-                         <img src="assets/04.jpg" alt="Designed to Live With, Not Just Look At">
-                    </div>
-                    <div class="p-8 sm:p-9">
-                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B96749] block mb-1.5">THE FINISHING TOUCH</span>
-                        <h3 class="font-editorial text-3xl text-[#29231F] mb-3">Designed to Live With, Not Just Look At</h3>
-                        <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed mb-5">
-                            A closer look at fabric weight, edge tailoring, and enduring finishes crafted to stay relevant long after trends pass.
-                        </p>
-                        <span class="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#29231F]">
-                            Discover Our Craft &rarr;
-                        </span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: HOW WE WORK (THE BESPOKE JOURNEY) -->
-    <section id="how-we-work" class="py-24 px-[5%] bg-[#F5EFE6]/70 border-b border-[#E4D8C9]">
-        <div class="max-w-[1380px] mx-auto">
-            <div class="max-w-2xl mx-auto text-center mb-16 fade-in-section">
-                <span class="text-[10.5px] font-bold tracking-[0.24em] uppercase text-[#B96749] block mb-3">THE ATELIER PROCESS</span>
-                <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#29231F] mb-4">
-                    From First Swatch to Final Install
+            <div class="sns-ge-tab is-active" data-slide="0" data-href="our-story.html" style="cursor: pointer;">
+                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+                <span class="sns-ge-cat">THE EXPERIENCE</span>
+                <h2 class="sns-ge-title">
+                    <a href="our-story.html" style="color: inherit; text-decoration: none;">Comfort, Without Compromise</a>
                 </h2>
-                <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
-                    Every opening is treated individually—bringing curated materials to your space before crafting to exact architectural tolerances.
-                </p>
+                <a href="our-story.html" class="sns-ge-link">OUR STORY &rsaquo;</a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="sns-process-step fade-in-section">
-                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">I.</span>
-                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">On-Site Swatch Tour</h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
-                        We visit your residence or workspace with full-scale weave books so you can evaluate texture, opacity, and tone under your own natural daylight.
-                    </p>
+            <div class="sns-ge-tab" data-slide="1" data-href="our-approach.html" style="cursor: pointer;">
+                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+                <span class="sns-ge-cat">THE DETAILS</span>
+                <h2 class="sns-ge-title">
+                    <a href="our-approach.html" style="color: inherit; text-decoration: none;">An Eye for the Unnoticed</a>
+                </h2>
+                <a href="our-approach.html" class="sns-ge-link">OUR APPROACH &rsaquo;</a>
+            </div>
+
+            <div class="sns-ge-tab" data-slide="2" data-href="explore-more.html" style="cursor: pointer;">
+                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+                <span class="sns-ge-cat">THE ATMOSPHERE</span>
+                <h2 class="sns-ge-title">
+                    <a href="explore-more.html" style="color: inherit; text-decoration: none;">The Feeling of Being Home</a>
+                </h2>
+                <a href="explore-more.html" class="sns-ge-link">EXPLORE MORE &rsaquo;</a>
+            </div>
+
+            <div class="sns-ge-tab" data-slide="3" data-href="our-craft.html" style="cursor: pointer;">
+                <div class="sns-ge-bar-track"><div class="sns-ge-bar-fill"></div></div>
+                <span class="sns-ge-cat">THE FINISHING TOUCH</span>
+                <h2 class="sns-ge-title">
+                    <a href="our-craft.html" style="color: inherit; text-decoration: none;">Designed to Live With, Not Just Look At</a>
+                </h2>
+                <a href="our-craft.html" class="sns-ge-link">OUR CRAFT &rsaquo;</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 1. OUR STORY IN MOMENTS (Matches image_021162.png & image_022b05.jpg) -->
+    <section id="our-story" class="sns-moments-section">
+        <div class="sns-about-container fade-in-section">
+            <h2 class="sns-serif-title">Our story in <em>moments</em></h2>
+
+            <div class="sns-timeline">
+                <div class="sns-timeline-row">
+                    <span class="sns-timeline-ring" aria-hidden="true"></span>
+                    <h3 class="sns-timeline-year">The Beginning</h3>
+                    <p class="sns-timeline-sub">Where the art of light takes shape.</p>
+                    <p class="sns-timeline-desc">
+                        SHADS N SHADOW began with a vision to transform everyday spaces through thoughtfully designed window treatments and tailored shading solutions.                    </p>
                 </div>
 
-                <div class="sns-process-step fade-in-section">
-                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">II.</span>
-                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">Laser Calibration &amp; Tailoring</h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
-                        Each window recess, ceiling pocket, and pergola span is digitally mapped, then custom-stitched and assembled in our workshop.
-                    </p>
+                <div class="sns-timeline-row">
+                    <span class="sns-timeline-ring" aria-hidden="true"></span>
+                    <h3 class="sns-timeline-year">Growing Our Craft</h3>
+                    <p class="sns-timeline-sub">Beyond curtains and blinds</p>
+                    <p class="sns-timeline-desc">
+                        Our expertise expanded across ripplefold drapery, sheer curtains, blackout solutions and innovative window shading, bringing greater comfort and control to modern interiors.                    </p>
                 </div>
 
-                <div class="sns-process-step fade-in-section">
-                    <span class="font-editorial text-4xl text-[#B96749]/45 block mb-4">III.</span>
-                    <h3 class="font-editorial text-2xl text-[#29231F] mb-3">White-Glove Installation</h3>
-                    <p class="text-xs sm:text-[13.5px] text-[#5C554C] leading-relaxed">
-                        Our installation team fits, steams, and calibrates every shade, curtain fold, and partition—leaving your space spotless and composed.
+                <div class="sns-timeline-row">
+                    <span class="sns-timeline-ring" aria-hidden="true"></span>
+                    <h3 class="sns-timeline-year">Beyond the Window</h3>
+                    <p class="sns-timeline-sub">Expanding into complete spaces</p>
+                    <p class="sns-timeline-desc">
+                        We extended our work into interior and exterior solutions, including acoustic glass partitions, bespoke ceilings and architectural pergolas.                    </p>
+                </div>
+
+                <div class="sns-timeline-row">
+                    <span class="sns-timeline-ring" aria-hidden="true"></span>
+                    <h3 class="sns-timeline-year">Today</h3>
+                    <p class="sns-timeline-sub">Thoughtfully designed. Carefully executed.</p>
+                    <p class="sns-timeline-desc">
+                       We continue to bring together design, craftsmanship and functional innovation to shape distinctive residential and commercial spaces across the UAE.
                     </p>
                 </div>
             </div>
 
-            <!-- Private Consultation Callout -->
-            <div class="mt-16 bg-[#29231F] text-[#F5EFE6] p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-[#D5B77D]/30 fade-in-section">
-                <div class="max-w-xl">
-                    <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-[#D5B77D] block mb-2">COMPLIMENTARY CONSULTATION</span>
-                    <h3 class="font-editorial text-3xl sm:text-4xl font-normal mb-2">Experience the Materials in Your Own Space</h3>
-                    <p class="text-xs sm:text-sm text-[#E4D8C9] leading-relaxed">
-                        Schedule a private on-site swatch visit and laser measurement anywhere across the UAE.
+            <div class="sns-moments-photo">
+                <img src="assets/time.jpg" alt="Shads N Shadow Studio & Swatch Consultation">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. THE TEAM / PEOPLE BEHIND IT (Matches image_0211bb.jpg & image_021464.jpg) -->
+    <section id="the-team" class="sns-team-section">
+        <div class="sns-about-container fade-in-section">
+            <h2 class="sns-serif-title" style="margin-bottom: 22px;">The people <em>behind it</em></h2>
+            <p class="sns-team-lead">A hands-on team dedicated to calm light, clean finishes, and spaces built to last.</p>
+
+            <div class="sns-team-grid">
+                <div>
+                    <div class="sns-member-photo">
+                        <img src="assets/story.png" alt="Design & Swatch Direction">
+                    </div>
+                    <h3 class="sns-member-name">Design &amp; Swatches</h3>
+                    <p class="sns-member-role">TEXTILES &amp; LIGHT</p>
+                    <p class="sns-member-bio">
+                        Curates linen sheers, blockout weaves, honeycomb cells, and timber finishes tailored to UAE daylight.
                     </p>
                 </div>
-                <div class="flex flex-wrap items-center gap-4">
-                    <a href="contact.html" class="bg-[#B96749] hover:bg-[#D5B77D] hover:text-[#29231F] text-white text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
-                        Book Swatch Visit &rarr;
-                    </a>
-                    <a href="collections.html" class="border border-[#D5B77D]/50 hover:border-[#D5B77D] text-[#F5EFE6] text-[11px] font-bold tracking-[0.16em] uppercase px-7 py-4 transition-colors">
-                        Browse Collections
-                    </a>
+
+                <div>
+                    <div class="sns-member-photo">
+                        <img src="assets/precision.png" alt="Site Measurement & Tailoring">
+                    </div>
+                    <h3 class="sns-member-name">Measurement &amp; Craft</h3>
+                    <p class="sns-member-role">BESPOKE TAILORING</p>
+                    <p class="sns-member-bio">
+                        Measures every window recess, ceiling track, and outdoor span so each piece fits cleanly on site.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="sns-member-photo">
+                        <img src="assets/somfy.png" alt="Installation & Smart Shading">
+                    </div>
+                    <h3 class="sns-member-name">Installation &amp; Motion</h3>
+                    <p class="sns-member-role">PROJECT EXECUTION</p>
+                    <p class="sns-member-bio">
+                        Handles neat fitting, motorized calibration, and architectural detailing across homes and offices.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 5: BURNT COPPER EDITORIAL NEWSLETTER STRIP -->
-    <section class="sns-copper-banner">
-        <div class="max-w-3xl mx-auto">
-            <h3 class="text-xs font-bold tracking-[0.22em] uppercase mb-2">BE IN THE KNOW</h3>
-            <p class="text-xs sm:text-sm text-[#F5EFE6]/90 leading-relaxed">
-                Receive updates on new architectural collections, seasonal shading lookbooks, and private consultations across the UAE.
-            </p>
-            <form class="sns-newsletter-input-wrap" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing to Shads N Shadow.');">
-                <input type="email" placeholder="Enter Email Address" required aria-label="Email Address">
-                <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-chevron-right"></i></button>
-            </form>
+    <!-- 3. WHERE WE FIND THINGS (Matches image_021483.jpg & image_02149f.jpg) -->
+    <section class="sns-find-section">
+        <div class="sns-about-container fade-in-section">
+            <h2 class="sns-serif-title">Where we find <em>things</em></h2>
+
+            <div class="sns-find-hero-img">
+                <img src="assets/emirate.png" alt="Architectural Villa & Daylight Inspiration">
+            </div>
+
+            <div class="sns-find-lines">
+                <p>We draw from calm desert-modern interiors, warm natural woods, soft diffused daylight, and clean architectural lines that keep rooms cool and uncrowded.</p>
+                <p>Every material is chosen to pair naturally with stone, oak, plaster, and glass across modern villas and workspaces.</p>
+            </div>
+
+            <div class="sns-collage-grid">
+                <div class="sns-collage-cell">
+                    <img src="assets/Curtains - Ripplefold.jfif" alt="Ripplefold Drapery Weave">
+                </div>
+                <div class="sns-collage-cell">
+                    <img src="assets/HONEY COMB BLINDS.png" alt="Honeycomb Cellular Shade">
+                </div>
+                <div class="sns-collage-cell">
+                    <img src="assets/VENETIAN BLINDS WOOD 01.png" alt="Timber Slats">
+                </div>
+                <div class="sns-collage-cell">
+                    <img src="assets/BIOCLIMATIC PERGOLA 01.jfif" alt="Outdoor Pergola Structure">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. METRICS BAR + HOW WE LOOK AFTER YOU (Matches image_0214c5.png) -->
+    <section class="sns-care-section">
+        <div class="sns-about-container fade-in-section">
+            <div class="sns-metrics-bar">
+                <div>
+                    <div class="sns-metric-val">7 Emirates</div>
+                    <div class="sns-metric-lbl">On-site measurement &amp; fitting</div>
+                </div>
+                <div>
+                    <div class="sns-metric-val">33+ Systems</div>
+                    <div class="sns-metric-lbl">Blinds, curtains, pergolas &amp; interiors</div>
+                </div>
+                <div>
+                    <div class="sns-metric-val">100% Custom</div>
+                    <div class="sns-metric-lbl">Tailored to your exact opening</div>
+                </div>
+            </div>
+
+            <h2 class="sns-serif-title sns-care-heading">How we look <em>after you</em></h2>
+
+            <div class="sns-care-grid">
+                <div class="sns-care-col">
+                    <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+                    <h3>Measured on site</h3>
+                    <p>We check real opening dimensions and fabric swatches in your space so there is guesswork on fit or tone.</p>
+                </div>
+
+                <div class="sns-care-col">
+                    <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                    <h3>Checked before fitting</h3>
+                    <p>Tracks, pleats, louvers, and panels are inspected for smooth movement and clean finishing before installation.</p>
+                </div>
+
+                <div class="sns-care-col">
+                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                    <h3>Direct team support</h3>
+                    <p>Questions before or after installation? Call or WhatsApp our team directly for clear guidance.</p>
+                </div>
+            </div>
+
+            <a href="how-it-works.html" class="sns-care-link">How It Works &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 5. CENTERED EDITORIAL BANNER (Matches image_02157a.jpg) -->
+    <section class="sns-banner-cta" aria-label="Explore Collections">
+        <img src="assets/penthouse.png" alt="Warm Interior Shading & Drapery">
+        <div class="sns-banner-cta-inner fade-in-section">
+            <h2>Find shading that feels like <em>home</em></h2>
+            <p>Explore custom blinds, curtains, pergolas, and interior finishes tailored to your space.</p>
+            <a href="collections.html" class="sns-banner-white-btn">Explore our collections</a>
+            <a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer" class="sns-banner-sublink">Chat with us on WhatsApp</a>
         </div>
     </section>
 
@@ -1355,11 +1427,28 @@
         </div>
     </footer>
 
+    <!-- FLOATING WHATSAPP WIDGET ("MESSAGE US") -->
+    <div class="sns-wa-float" aria-label="Chat with us on WhatsApp">
+        <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20chat%20with%20your%20team."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="sns-wa-bubble">
+            Message us
+        </a>
+
+        <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20chat%20with%20your%20team."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="sns-wa-circle"
+           aria-label="Message us on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
     <script src="script.js"></script>
     <script>
         document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
 
-        // IntersectionObserver for smooth fade-up reveals
         document.addEventListener("DOMContentLoaded", function () {
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
@@ -1375,7 +1464,6 @@
             });
         });
 
-        // Fullscreen Overlay Toggle Logic
         document.addEventListener("DOMContentLoaded", () => {
             const container = document.getElementById("ourWorldContainer");
             const toggleBtn = document.getElementById("ourWorldToggle");
@@ -1388,11 +1476,11 @@
             function toggleMenu() {
                 const isOpen = container.classList.toggle("is-open");
                 toggleBtn.setAttribute("aria-expanded", String(isOpen));
-                
+
                 if (isOpen) {
                     hamburgerIcon.style.display = "none";
                     closeIcon.style.display = "inline-block";
-                    document.body.style.overflow = "hidden"; // Prevent background scrolling
+                    document.body.style.overflow = "hidden";
                 } else {
                     hamburgerIcon.style.display = "inline-block";
                     closeIcon.style.display = "none";
@@ -1410,7 +1498,6 @@
             });
         });
 
-        // Champagne Gold & Burnt Copper Micro-Sparkle Click Effect
         document.addEventListener("click", (e) => {
             const ring1 = document.createElement("div");
             ring1.className = "sns-luxury-ring";
@@ -1448,75 +1535,65 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-    const track = document.getElementById("snsGeTrack");
-    const slides = document.querySelectorAll(".sns-ge-slide");
-    const tabs = document.querySelectorAll(".sns-ge-tab");
-    const prevBtn = document.getElementById("snsGePrev");
-    const nextBtn = document.getElementById("snsGeNext");
+            const track = document.getElementById("snsGeTrack");
+            const slides = document.querySelectorAll(".sns-ge-slide");
+            const tabs = document.querySelectorAll(".sns-ge-tab");
+            const prevBtn = document.getElementById("snsGePrev");
+            const nextBtn = document.getElementById("snsGeNext");
 
-    if (!track || slides.length === 0) return;
+            if (!track || slides.length === 0) return;
 
-    let currentIndex = 0;
-    const totalSlides = slides.length;
-    const slideDuration = 5500; // Matches 5.5s CSS progress bar animation
-    let autoTimer;
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+            const slideDuration = 5500;
+            let autoTimer;
 
-    function goToSlide(index) {
-        currentIndex = (index + totalSlides) % totalSlides;
+            function goToSlide(index) {
+                currentIndex = (index + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${currentIndex * 25}%)`;
 
-        // Slide right-to-left
-        track.style.transform = `translateX(-${currentIndex * 25}%)`;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("is-active", i === currentIndex);
+                });
 
-        // Update active slide zoom
-        slides.forEach((slide, i) => {
-            slide.classList.toggle("is-active", i === currentIndex);
-        });
+                tabs.forEach((tab, i) => {
+                    tab.classList.remove("is-active");
+                    if (i === currentIndex) {
+                        void tab.offsetWidth;
+                        tab.classList.add("is-active");
+                    }
+                });
 
-        // Restart CSS progress bar animation cleanly on active tab
-        tabs.forEach((tab, i) => {
-            tab.classList.remove("is-active");
-            if (i === currentIndex) {
-                void tab.offsetWidth; // Trigger reflow to restart progress fill from 0%
-                tab.classList.add("is-active");
+                restartAutoPlay();
             }
+
+            function restartAutoPlay() {
+                clearTimeout(autoTimer);
+                autoTimer = setTimeout(() => {
+                    goToSlide(currentIndex + 1);
+                }, slideDuration);
+            }
+
+            if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+            if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", (e) => {
+                    const href = tab.dataset.href;
+                    const clickedLink = e.target.closest("a");
+
+                    if (href && (clickedLink || tab.classList.contains("is-active"))) {
+                        window.location.href = href;
+                        return;
+                    }
+
+                    const target = parseInt(tab.dataset.slide, 10);
+                    goToSlide(target);
+                });
+            });
+
+            restartAutoPlay();
         });
-
-        restartAutoPlay();
-    }
-
-    function restartAutoPlay() {
-        clearTimeout(autoTimer);
-        autoTimer = setTimeout(() => {
-            goToSlide(currentIndex + 1);
-        }, slideDuration);
-    }
-
-    if (prevBtn) {
-        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
-    }
-
-    tabs.forEach((tab) => {
-    tab.addEventListener("click", (e) => {
-        const href = tab.dataset.href;
-        const clickedLink = e.target.closest("a");
-
-        if (href && (clickedLink || tab.classList.contains("is-active"))) {
-            window.location.href = href;
-            return;
-        }
-
-        const target = parseInt(tab.dataset.slide, 10);
-        goToSlide(target);
-    });
-});
-
-    // Start initial timer
-    restartAutoPlay();
-});
     </script>
 </body>
 </html>
