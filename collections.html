@@ -103,7 +103,7 @@
                                 <div class="sns-mega-group">
                                     <a href="story-detail.html?topic=precision-and-quality">Precision &amp; Quality</a>
                                     <a href="story-detail.html?topic=sustainability-and-heat-control">Sustainability &amp; Heat Control</a>
-                                    <a href="story-detail.html?topic=somfy-smart-partnership">Somfy Smart Partnership</a>
+                                    <a href="story-detail.html?topic=somfy-smart-partnership"> Smart Partnership</a>
                                 </div>
                             </div>
 
@@ -171,7 +171,7 @@
                                 </a>
                                 <a href="story-detail.html?topic=somfy-smart-motorization-demo" class="sns-mega-mini-card">
                                     <img src="assets/somfy.png" alt="Somfy Smart Motorization Demo">
-                                    <span>Somfy Smart Motorization Demo</span>
+                                    <span> Smart Motorization Demo</span>
                                 </a>
                             </div>
 
@@ -281,7 +281,7 @@
                     <label class="sns-check-row">
                         <input type="checkbox" data-motor="somfy">
                         <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
-                        <span>Somfy Motorized</span>
+                        <span> Motorized</span>
                     </label>
                     <label class="sns-check-row">
                         <input type="checkbox" data-motor="manual">
@@ -403,35 +403,35 @@
         document.addEventListener("DOMContentLoaded", () => {
             const SNS_PRODUCTS = [
                 // --- 1. WINDOW SHADES ---
-                { slug: "roller-blinds", title: "Architectural Solar Roller Blinds", cat: "window-shades", motor: "somfy", light: "sunscreen", space: "villa", img: "assets/ROLLER BLINDS.jfif" },
-                { slug: "duette-honeycomb", title: "Duette Thermal Honeycomb Shades", cat: "window-shades", motor: "somfy", light: "blackout", space: "villa", img: "assets/HONEY COMB BLINDS.png" },
+                { slug: "roller-blinds", title: "Architectural Roller Blinds", cat: "window-shades", motor: "", light: "sunscreen", space: "villa", img: "assets/ROLLER BLINDS.jfif" },
+                { slug: "duette-honeycomb", title: "Duette  Honeycomb Shades", cat: "window-shades", motor: "", light: "blackout", space: "villa", img: "assets/HONEY COMB BLINDS.png" },
                 { slug: "venetian-wood-blinds", title: "Basswood Venetian Timber Blinds", cat: "window-shades", motor: "manual", light: "sunscreen", space: "office", img: "assets/VENETIAN BLINDS WOOD 01.png" },
-                { slug: "skylight-shades-standard", title: "Engineered Glass Atrium Skylight Shades", cat: "window-shades", motor: "somfy", light: "sunscreen", space: "villa", img: "assets/SKYLIGHT SHADES.png" },
+                { slug: "skylight-shades-standard", title: "Engineered Glass Atrium Skylight Shades", cat: "window-shades", motor: "", light: "sunscreen", space: "villa", img: "assets/SKYLIGHT SHADES.png" },
 
                 // --- 2. CURTAINS & DRAPERY ---
-                { slug: "motorized-curtains", title: "Somfy Motorized Ripplefold Curtains", cat: "curtains", motor: "somfy", light: "blackout", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg" },
-                { slug: "ripple-fold-sheers", title: "Belgian Linen Ripple Fold Sheers", cat: "curtains", motor: "manual", light: "sheer", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
+                { slug: "motorized-curtains", title: "Ripplefold Curtains", cat: "curtains", motor: "", light: "blackout", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg" },
+                { slug: "ripple-fold-sheers", title: " Linen Ripple Fold Sheers", cat: "curtains", motor: "manual", light: "sheer", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
                 { slug: "pinch-pleat-curtains", title: "Triple Pinch-Pleat Blackout Drapes", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/pinchpleat01.jpg" },
-                { slug: "roman-blinds-02", title: "Bespoke Tailored Roman Shades", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/Roman Blinds 02.png" },
-                { slug: "superior-roman-blinds", title: "Superior Architectural Roman Blinds", cat: "curtains", motor: "somfy", light: "sheer", space: "villa", img: "assets/Skylights - Superior Roman Shades.png" },
+                { slug: "roman-blinds-02", title: "Tailored Roman Shades", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/Roman Blinds 02.png" },
+                { slug: "superior-roman-blinds", title: "Skylight Roman Blinds", cat: "curtains", motor: "", light: "sheer", space: "villa", img: "assets/Skylights - Superior Roman Shades.png" },
 
                 // --- 3. PERGOLAS & AWNINGS ---
-                { slug: "bioclimatic-pergolas", title: "Bioclimatic Louvered Aluminium Pergola", cat: "pergolas", motor: "somfy", light: "blackout", space: "outdoor", img: "assets/BIOCLIMATIC PERGOLA 02.png" },
-                { slug: "fixed-pergola", title: "Architectural Fixed Timber-Finish Pergola", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/PERGOLA FIXED.png" },
-                { slug: "retractable-awnings", title: "Full-Cassette Motorized Folding Awning", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/AWNINGS.png" },
-                { slug: "outdoor-fabric-elements", title: "Permanent Tensile Sail & Fabric Shade", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
-                { slug: "specialized-shade-01", title: "Engineered Architectural Shade Element", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS.jfif" },
-                { slug: "specialized-shade-02", title: "Advanced Tensile Canopy Element", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS 02.png" },
-                { slug: "retractable-shade-sys", title: "Motorized Retractable Exterior Shade", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SHADE.png" },
-                { slug: "retractable-skylight", title: "Automated Retractable Skylight Canopy", cat: "pergolas", motor: "somfy", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
-                { slug: "sail-shade-canopy", title: "Modern Architectural Sail Shade", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/SAIL SHADE.png" },
+                { slug: "bioclimatic-pergolas", title: "Bioclimatic Pergola", cat: "pergolas", motor: "ofy", light: "blackout", space: "outdoor", img: "assets/BIOCLIMATIC PERGOLA 02.png" },
+                { slug: "fixed-pergola", title: "Wood-Finish Pergola", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/PERGOLA FIXED.png" },
+                { slug: "retractable-awnings", title: "Motorized Folding Awning", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/AWNINGS.png" },
+                { slug: "outdoor-fabric-elements", title: "Outdoor Sail Canopy", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
+                { slug: "specialized-shade-01", title: "Modern Shade Structure", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS.jfif" },
+                { slug: "specialized-shade-02", title: "Tensile Canopy", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS 02.png" },
+                { slug: "retractable-shade-sys", title: "Retractable Outdoor Shades", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SHADE.png" },
+                { slug: "retractable-skylight", title: "Retractable Glass Roof Shade", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
+                { slug: "sail-shade-canopy", title: "Fabric Sail Canopy", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/SAIL SHADE.png" },
 
                 // --- 4. GLASS PARTITIONS ---
-                { slug: "acoustic-glass-partitions", title: "Slimline Acoustic Double-Glazed Partition", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/GLASS PARTITIONS 03.jfif" },
-                { slug: "office-work-stations", title: "Modular Acoustic Office Workstations", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/OFFICE WORK STATIONS.png" },
+                { slug: "acoustic-glass-partitions", title: "Double-Glazed Partition", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/GLASS PARTITIONS 03.jfif" },
+                { slug: "office-work-stations", title: "Modern Office Workstations", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/OFFICE WORK STATIONS.png" },
 
                 // --- 5. CEILINGS, WALLS & FLOORING (Interiors) ---
-                { slug: "carpet-flooring", title: "Bespoke Commercial Acoustic Carpeting", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/CARPET FLOORING.jfif" },
+                { slug: "carpet-flooring", title: "Commercial Carpet Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/CARPET FLOORING.jfif" },
                 { slug: "tile-flooring", title: "Premium Stone-Finish Interior Tile Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/TILE FLOORING.png" },
                 { slug: "wood-flooring", title: "Engineered European Oak Wood Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WOOD FLOORING.png" },
                 { slug: "ceiling-works", title: "Architectural Designer Ceiling Systems", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/CEILING WORKS.jfif" },
@@ -443,7 +443,7 @@
                 { slug: "mashrabiya-lattice", title: "Mashrabiya Laser-Cut Ceiling & Wall Screen", cat: "interiors", motor: "manual", light: "sunscreen", space: "villa", img: "assets/MASHREBIYA CEILING AND WALL.png" },
                 { slug: "shelves-and-cabinets", title: "Bespoke Architectural Joinery & Cabinets", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/SHELFES AND CABINATES.jfif" },
                 { slug: "wall-wallpapers", title: "Textured Vinyl & Silk Wall Coverings", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WALL PAPER WORKS.png" },
-                { slug: "rolling-shutters", title: "Polycarbonate Security Rolling Shutters", cat: "interiors", motor: "somfy", light: "sheer", space: "office", img: "assets/Polycarbonate rolling shutters.png" }
+                { slug: "rolling-shutters", title: "Polycarbonate Security Rolling Shutters", cat: "interiors", motor: "", light: "sheer", space: "office", img: "assets/Polycarbonate rolling shutters.png" }
             ];
 
             const grid = document.getElementById("collectionsGrid");
@@ -495,7 +495,7 @@
                         </div>
                         <div class="sns-prod-info">
                             <a href="product-detail.html?product=${encodeURIComponent(p.slug)}" class="sns-prod-title">${p.title}</a>
-                            <div class="sns-prod-sub">Custom Measured &bull; Somfy Compatible</div>
+                            <div class="sns-prod-sub">Custom Measured</div>
                         </div>
                     </article>
                 `).join("");
