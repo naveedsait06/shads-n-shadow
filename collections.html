@@ -227,11 +227,6 @@
                             <span>ALL COLLECTIONS</span>
                             <i class="fa-solid fa-chevron-up"></i>
                         </div>
-                        <label class="sns-check-row">
-                            <input type="checkbox" checked data-filter="all">
-                            <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
-                            <span>View All</span>
-                        </label>
                     </div>
 
                     <div class="sns-subcat-item" data-cat="window-shades">
@@ -279,9 +274,9 @@
                 </button>
                 <div class="sns-acc-panel" hidden>
                     <label class="sns-check-row">
-                        <input type="checkbox" data-motor="somfy">
+                        <input type="checkbox" data-motor="motorized">
                         <span class="sns-custom-check"><i class="fa-solid fa-check"></i></span>
-                        <span> Motorized</span>
+                        <span>Motorized</span>
                     </label>
                     <label class="sns-check-row">
                         <input type="checkbox" data-motor="manual">
@@ -347,7 +342,7 @@
             <div class="sns-results-count" id="snsResultsCount">33 products found</div>
             
             <div id="collectionsGrid" class="sns-products-grid">
-                <!-- 33 Architectural Cards Rendered Here -->
+                <!-- Architectural Cards Rendered Here -->
             </div>
         </section>
 
@@ -364,7 +359,7 @@
                         <span class="sns-f-sub">N SHADOW</span>
                     </div>
                 </a>
-                <p>Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.</p>
+                <p id="snsFooterSummaryText">Custom window blinds, motorized curtains, acoustic partitions, and architectural pergolas measured and installed across the UAE.</p>
             </div>
             <div class="sns-footer-col">
                 <h4>Quick Links</h4>
@@ -385,8 +380,8 @@
             <div class="sns-footer-col">
                 <h4>Direct Contact</h4>
                 <ul>
-                    <li><a href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
-                    <li><a href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
+                    <li><a id="snsFooterEmailLink" href="mailto:naveedsait06@gmail.com">Email: naveedsait06@gmail.com ↗</a></li>
+                    <li><a id="snsFooterPhoneLink" href="tel:+919493269315">Call: +91 94932 69315 ↗</a></li>
                 </ul>
             </div>
         </div>
@@ -402,35 +397,26 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             const SNS_PRODUCTS = [
-                // --- 1. WINDOW SHADES ---
-                { slug: "roller-blinds", title: "Architectural Roller Blinds", cat: "window-shades", motor: "", light: "sunscreen", space: "villa", img: "assets/ROLLER BLINDS.jfif" },
-                { slug: "duette-honeycomb", title: "Duette  Honeycomb Shades", cat: "window-shades", motor: "", light: "blackout", space: "villa", img: "assets/HONEY COMB BLINDS.png" },
+                { slug: "roller-blinds", title: "Architectural Roller Blinds", cat: "window-shades", motor: "motorized", light: "sunscreen", space: "villa", img: "assets/ROLLER BLINDS.jfif" },
+                { slug: "duette-honeycomb", title: "Duette Honeycomb Shades", cat: "window-shades", motor: "motorized", light: "blackout", space: "villa", img: "assets/HONEY COMB BLINDS.png" },
                 { slug: "venetian-wood-blinds", title: "Basswood Venetian Timber Blinds", cat: "window-shades", motor: "manual", light: "sunscreen", space: "office", img: "assets/VENETIAN BLINDS WOOD 01.png" },
-                { slug: "skylight-shades-standard", title: "Engineered Glass Atrium Skylight Shades", cat: "window-shades", motor: "", light: "sunscreen", space: "villa", img: "assets/SKYLIGHT SHADES.png" },
-
-                // --- 2. CURTAINS & DRAPERY ---
-                { slug: "motorized-curtains", title: "Ripplefold Curtains", cat: "curtains", motor: "", light: "blackout", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg" },
-                { slug: "ripple-fold-sheers", title: " Linen Ripple Fold Sheers", cat: "curtains", motor: "manual", light: "sheer", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
+                { slug: "skylight-shades-standard", title: "Engineered Glass Atrium Skylight Shades", cat: "window-shades", motor: "motorized", light: "sunscreen", space: "villa", img: "assets/SKYLIGHT SHADES.png" },
+                { slug: "motorized-curtains", title: "Ripplefold Curtains", cat: "curtains", motor: "motorized", light: "blackout", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 02.jpg" },
+                { slug: "ripple-fold-sheers", title: "Linen Ripple Fold Sheers", cat: "curtains", motor: "manual", light: "sheer", space: "villa", img: "assets/Curtains - Ripplefold Main & Sheer 03.png" },
                 { slug: "pinch-pleat-curtains", title: "Triple Pinch-Pleat Blackout Drapes", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/pinchpleat01.jpg" },
                 { slug: "roman-blinds-02", title: "Tailored Roman Shades", cat: "curtains", motor: "manual", light: "blackout", space: "villa", img: "assets/Roman Blinds 02.png" },
-                { slug: "superior-roman-blinds", title: "Skylight Roman Blinds", cat: "curtains", motor: "", light: "sheer", space: "villa", img: "assets/Skylights - Superior Roman Shades.png" },
-
-                // --- 3. PERGOLAS & AWNINGS ---
-                { slug: "bioclimatic-pergolas", title: "Bioclimatic Pergola", cat: "pergolas", motor: "ofy", light: "blackout", space: "outdoor", img: "assets/BIOCLIMATIC PERGOLA 02.png" },
+                { slug: "superior-roman-blinds", title: "Skylight Roman Blinds", cat: "curtains", motor: "motorized", light: "sheer", space: "villa", img: "assets/Skylights - Superior Roman Shades.png" },
+                { slug: "bioclimatic-pergolas", title: "Bioclimatic Pergola", cat: "pergolas", motor: "motorized", light: "blackout", space: "outdoor", img: "assets/BIOCLIMATIC PERGOLA 02.png" },
                 { slug: "fixed-pergola", title: "Wood-Finish Pergola", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/PERGOLA FIXED.png" },
-                { slug: "retractable-awnings", title: "Motorized Folding Awning", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/AWNINGS.png" },
+                { slug: "retractable-awnings", title: "Motorized Folding Awning", cat: "pergolas", motor: "motorized", light: "sunscreen", space: "outdoor", img: "assets/AWNINGS.png" },
                 { slug: "outdoor-fabric-elements", title: "Outdoor Sail Canopy", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/OUT DOOR FIXED FABRIC ARCHITECTURAL ELEMENT.png" },
                 { slug: "specialized-shade-01", title: "Modern Shade Structure", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS.jfif" },
-                { slug: "specialized-shade-02", title: "Tensile Canopy", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS 02.png" },
-                { slug: "retractable-shade-sys", title: "Retractable Outdoor Shades", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SHADE.png" },
-                { slug: "retractable-skylight", title: "Retractable Glass Roof Shade", cat: "pergolas", motor: "", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
+                { slug: "specialized-shade-02", title: "Tensile Canopy", cat: "pergolas", motor: "motorized", light: "sunscreen", space: "outdoor", img: "assets/ARCHITECTURAL SPECIALIZED SHADE ELEMENTS 02.png" },
+                { slug: "retractable-shade-sys", title: "Retractable Outdoor Shades", cat: "pergolas", motor: "motorized", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SHADE.png" },
+                { slug: "retractable-skylight", title: "Retractable Glass Roof Shade", cat: "pergolas", motor: "motorized", light: "sunscreen", space: "outdoor", img: "assets/RETRACTABLE SKYLIGHT SHADES.png" },
                 { slug: "sail-shade-canopy", title: "Fabric Sail Canopy", cat: "pergolas", motor: "manual", light: "sunscreen", space: "outdoor", img: "assets/SAIL SHADE.png" },
-
-                // --- 4. GLASS PARTITIONS ---
                 { slug: "acoustic-glass-partitions", title: "Double-Glazed Partition", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/GLASS PARTITIONS 03.jfif" },
                 { slug: "office-work-stations", title: "Modern Office Workstations", cat: "partitions", motor: "manual", light: "sheer", space: "office", img: "assets/OFFICE WORK STATIONS.png" },
-
-                // --- 5. CEILINGS, WALLS & FLOORING (Interiors) ---
                 { slug: "carpet-flooring", title: "Commercial Carpet Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "office", img: "assets/CARPET FLOORING.jfif" },
                 { slug: "tile-flooring", title: "Premium Stone-Finish Interior Tile Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/TILE FLOORING.png" },
                 { slug: "wood-flooring", title: "Engineered European Oak Wood Flooring", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WOOD FLOORING.png" },
@@ -443,7 +429,7 @@
                 { slug: "mashrabiya-lattice", title: "Mashrabiya Laser-Cut Ceiling & Wall Screen", cat: "interiors", motor: "manual", light: "sunscreen", space: "villa", img: "assets/MASHREBIYA CEILING AND WALL.png" },
                 { slug: "shelves-and-cabinets", title: "Bespoke Architectural Joinery & Cabinets", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/SHELFES AND CABINATES.jfif" },
                 { slug: "wall-wallpapers", title: "Textured Vinyl & Silk Wall Coverings", cat: "interiors", motor: "manual", light: "blackout", space: "villa", img: "assets/WALL PAPER WORKS.png" },
-                { slug: "rolling-shutters", title: "Polycarbonate Security Rolling Shutters", cat: "interiors", motor: "", light: "sheer", space: "office", img: "assets/Polycarbonate rolling shutters.png" }
+                { slug: "rolling-shutters", title: "Polycarbonate Security Rolling Shutters", cat: "interiors", motor: "motorized", light: "sheer", space: "office", img: "assets/Polycarbonate rolling shutters.png" }
             ];
 
             const grid = document.getElementById("collectionsGrid");
@@ -480,9 +466,9 @@
                     <article class="sns-prod-card" data-category="${p.cat}" data-name="${p.title}">
                         <div class="sns-prod-media">
                             <a href="product-detail.html?product=${encodeURIComponent(p.slug)}" aria-label="${p.title}">
-                                <img src="${p.img}" alt="${p.title}" loading="lazy" class="sns-card-img">
+                                <img src="${p.img}" alt="${p.title}" loading="lazy" class="sns-card-img" onerror="this.src='assets/logo.png'">
                             </a>
-                            <button type="button" class="sns-prod-wish" aria-label="Save to wishlist" onclick="this.classList.toggle('is-saved')">
+                            <button type="button" class="sns-prod-wish" aria-label="Save to favourites" onclick="this.classList.toggle('is-saved')">
                                 <i class="fa-regular fa-heart"></i>
                             </button>
 
@@ -614,7 +600,47 @@
                 sortSelect.addEventListener("change", applyFilters);
             }
 
-            applyFilters();
+            async function loadLiveCatalogue() {
+                try {
+                    const res = await fetch("http://127.0.0.1:5000/api/site-data");
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data.products) && data.products.length > 0) {
+                            SNS_PRODUCTS.length = 0;
+                            data.products.forEach((p) => {
+                                SNS_PRODUCTS.push({
+                                    slug: p.slug,
+                                    title: p.title,
+                                    cat: p.cat || "window-shades",
+                                    motor: p.motor || "",
+                                    light: p.light || "sunscreen",
+                                    space: p.space || "villa",
+                                    img: p.img
+                                });
+                            });
+                        }
+                        if (data.settings) {
+                            if (data.settings.footer_summary && document.getElementById("snsFooterSummaryText")) {
+                                document.getElementById("snsFooterSummaryText").textContent = data.settings.footer_summary;
+                            }
+                            if (data.settings.contact_email && document.getElementById("snsFooterEmailLink")) {
+                                document.getElementById("snsFooterEmailLink").href = `mailto:${data.settings.contact_email}`;
+                                document.getElementById("snsFooterEmailLink").textContent = `Email: ${data.settings.contact_email} ↗`;
+                            }
+                            if (data.settings.contact_phone && document.getElementById("snsFooterPhoneLink")) {
+                                const digits = data.settings.contact_phone.replace(/[^\d+]/g, "");
+                                document.getElementById("snsFooterPhoneLink").href = `tel:${digits}`;
+                                document.getElementById("snsFooterPhoneLink").textContent = `Call: ${data.settings.contact_phone} ↗`;
+                            }
+                        }
+                    }
+                } catch {
+                    // Fallback array remains in use when backend is offline
+                }
+                applyFilters();
+            }
+
+            loadLiveCatalogue();
         });
     </script>
 
@@ -814,5 +840,6 @@
     }
 }
 </style>
+<script src="auth.js"></script>
 </body>
 </html>

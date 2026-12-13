@@ -642,30 +642,27 @@
             color: #B96749;
         }
 
-        .sns-ref-howto-box {
+        /* Always-Visible Description Box */
+        .sns-ref-desc-box {
             border-top: 1px solid var(--sns-border);
             border-bottom: 1px solid var(--sns-border);
             padding: 18px 0;
             margin-bottom: 20px;
         }
 
-        .sns-ref-howto-box h2 {
+        .sns-ref-desc-box h2 {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 15px;
             font-weight: 700;
             color: #29231F;
-            margin: 0 0 12px;
+            margin: 0 0 10px;
         }
 
-        .sns-ref-steps {
-            margin: 0;
-            padding-left: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .sns-ref-desc-body {
             font-size: 13.5px;
-            font-weight: 600;
-            color: #29231F;
+            line-height: 1.75;
+            color: #5C554C;
+            margin: 0;
         }
 
         .sns-ref-contact-line {
@@ -758,38 +755,6 @@
             color: #FFFFFF;
         }
 
-        /* Collapsible Description Accordions */
-        .sns-ref-acc {
-            border-top: 1px solid var(--sns-border);
-        }
-
-        .sns-ref-acc details {
-            border-bottom: 1px solid var(--sns-border);
-            padding: 15px 0;
-        }
-
-        .sns-ref-acc summary {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            color: #29231F;
-        }
-
-        .sns-ref-acc summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .sns-ref-acc-body {
-            padding-top: 12px;
-            font-size: 13.5px;
-            line-height: 1.7;
-            color: #5C554C;
-        }
-
         /* "You May Also Like" 3-Column Section */
         .sns-ref-related {
             max-width: 1420px;
@@ -822,32 +787,64 @@
             color: #29231F;
             display: flex;
             flex-direction: column;
-            border: 1px solid var(--sns-border);
-            background: #FFFFFF;
-            overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: transparent;
+            border: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sns-ref-rel-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 14px 28px rgba(41, 35, 31, 0.08);
         }
 
         .sns-ref-rel-img {
+            position: relative;
             aspect-ratio: 4 / 3;
             background: #F5EFE6;
+            border-radius: 14px;
             overflow: hidden;
+            box-shadow: 0 6px 20px rgba(41, 35, 31, 0.06);
+            transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sns-ref-rel-card:hover .sns-ref-rel-img {
+            box-shadow: 0 14px 30px rgba(41, 35, 31, 0.12);
         }
 
         .sns-ref-rel-img img {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sns-ref-rel-img img.sns-rel-primary {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
+        }
+
+        .sns-ref-rel-img img.sns-rel-hover {
+            opacity: 0;
+            transform: scale(1.06);
+            z-index: 2;
+        }
+
+        .sns-ref-rel-card:hover .sns-ref-rel-img img.sns-rel-primary {
+            opacity: 0;
+            transform: scale(1.04);
+        }
+
+        .sns-ref-rel-card:hover .sns-ref-rel-img img.sns-rel-hover {
+            opacity: 1;
+            transform: scale(1);
         }
 
         .sns-ref-rel-meta {
-            padding: 14px 16px;
+            padding: 14px 2px 0;
         }
 
         .sns-ref-rel-meta span {
@@ -857,15 +854,21 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #B96749;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .sns-ref-rel-meta h3 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 600;
+            line-height: 1.35;
             color: #29231F;
             margin: 0;
+            transition: color 0.25s ease;
+        }
+
+        .sns-ref-rel-card:hover .sns-ref-rel-meta h3 {
+            color: #B96749;
         }
 
         /* 4-Column Service Highlights Strip */
@@ -1272,19 +1275,15 @@
                     <div class="sns-ref-thumbs" id="thumbList"></div>
                 </div>
 
-                <!-- Right Details (No Price, No Delivery, No Size/Material Dropdowns) -->
+                <!-- Right Details -->
                 <div>
                     <p class="sns-ref-brand-tag" id="pdCategory"></p>
                     <h1 class="sns-ref-title" id="pdTitle"></h1>
 
-                    <div class="sns-ref-howto-box">
-                        <h2>How To Order?</h2>
-                        <ol class="sns-ref-steps">
-                            <li>Call / WhatsApp To Book A Site Visit &amp; Consultation.</li>
-                            <li>We Will Take The Measurements &amp; Give A Quotation.</li>
-                            <li>Confirm Order.</li>
-                            <li>Custom Fabrication &amp; Installation At Your Space!</li>
-                        </ol>
+                    <!-- Always-Visible Description Section -->
+                    <div class="sns-ref-desc-box">
+                        <h2>Description</h2>
+                        <p class="sns-ref-desc-body" id="pdDescription"></p>
                     </div>
 
                     <p class="sns-ref-contact-line">
@@ -1292,7 +1291,6 @@
                     </p>
                     <p class="sns-ref-subline">With custom measurement &amp; installation service!</p>
 
-                    <!-- Clean Product-Specific Material Line -->
                     <p class="sns-ref-material-line">
                         Material: <strong id="pdMaterial"></strong>
                     </p>
@@ -1306,17 +1304,6 @@
                         <a href="contact.html" class="sns-ref-visit-btn">
                             Book Site Visit
                         </a>
-                    </div>
-
-                    <!-- Collapsible Description Accordion -->
-                    <div class="sns-ref-acc">
-                        <details open>
-                            <summary>
-                                <span>Description</span>
-                                <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i>
-                            </summary>
-                            <div class="sns-ref-acc-body" id="pdDescription"></div>
-                        </details>
                     </div>
                 </div>
             </div>
@@ -1463,6 +1450,12 @@
                 menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
             }
 
+            function enrichDescription(baseDesc, productName, materialText) {
+                const cleanBase = (baseDesc || "").trim();
+                const extraLines = `Every ${productName} is custom fabricated to your exact dimensions following a complimentary on-site measurement and fabric swatch consultation. Crafted with ${materialText || "architectural-grade materials"}, it is engineered to handle bright daylight, heat, and daily use in UAE villas, apartments, and offices. Our installation team provides clean, precise fitting and smooth operation handover across your space.`;
+                return cleanBase ? `${cleanBase} ${extraLines}` : extraLines;
+            }
+
             const CATALOG = {
                 "roller-blinds": {
                     cat: "WINDOW SHADES",
@@ -1487,13 +1480,13 @@
                     title: "Duette Honeycomb <em>Shades</em>",
                     name: "Duette Honeycomb Shades",
                     material: "Cellular Non-Woven Insulating Fabric",
-                    img: "assets/HONEY COMB BLINDS.png",
+                    img: "assets/Duette Thermal Honeycomb Shades01.png",
                     gallery: [
-                        "assets/Duette Thermal Honeycomb Shades01.png",
                         "assets/Duette Thermal Honeycomb Shades02.png",
+                        "assets/Duette Thermal Honeycomb Shades05.png",
+                        "assets/Duette Thermal Honeycomb Shades01.png",
                         "assets/Duette Thermal Honeycomb Shades03.png",
-                        "assets/Duette Thermal Honeycomb Shades04.png",
-                        "assets/Duette Thermal Honeycomb Shades05.png"
+                        "assets/Duette Thermal Honeycomb Shades04.png"
                     ],
                     summary: "Cellular air pockets help insulate rooms against heat and keep interiors calm.",
                     desc: "Engineered honeycomb cells create a thermal buffer across window openings in homes and workspaces.",
@@ -1507,11 +1500,11 @@
                     material: "Natural Kiln-Dried Basswood Timber",
                     img: "assets/VENETIAN BLINDS WOOD 01.png",
                     gallery: [
-                        "assets/Basswood Venetian Timber Blinds01.png",
                         "assets/Basswood Venetian Timber Blinds02.png",
                         "assets/Basswood Venetian Timber Blinds03.png",
                         "assets/Basswood Venetian Timber Blinds04.png",
-                        "assets/Basswood Venetian Timber Blinds05.png"
+                        "assets/Basswood Venetian Timber Blinds05.png",
+                        "assets/Basswood Venetian Timber Blinds01.png"
                     ],
                     summary: "Adjustable timber slats let you angle natural light and privacy effortlessly.",
                     desc: "Warm wood slats crafted for studies, lounges, and executive spaces with clean horizontal lines.",
@@ -1525,10 +1518,10 @@
                     material: "UV-Filtering Tensioned Technical Fabric",
                     img: "assets/SKYLIGHT SHADES.png",
                     gallery: [
+                        "assets/Engineered Glass Atrium Skylight Shades04.png",
                         "assets/Engineered Glass Atrium Skylight Shades01.png",
                         "assets/Engineered Glass Atrium Skylight Shades02.png",
                         "assets/Engineered Glass Atrium Skylight Shades03.png",
-                        "assets/Engineered Glass Atrium Skylight Shades04.png",
                         "assets/Engineered Glass Atrium Skylight Shades05.png"
                     ],
                     summary: "Overhead shading tailored for skylights, glass roofs, and bright atrium openings.",
@@ -1722,8 +1715,7 @@
                     gallery: [
                         "assets/Tensile Canopy01.png",
                         "assets/Tensile Canopy02.png",
-                        "assets/Tensile Canopy03.png",
-
+                        "assets/Tensile Canopy03.png"
                     ],
                     summary: "Sculptural outdoor canopy tailored for villas, seating areas, and open spaces.",
                     desc: "Combines outdoor shading performance with a refined architectural silhouette.",
@@ -1789,11 +1781,10 @@
                     material: "Tempered Acoustic Glass & Anodized Aluminium",
                     img: "assets/GLASS PARTITIONS 03.jfif",
                     gallery: [
-                        "assets/Double-Glazed Partition02.png",
+                        "assets/Double-Glazed Partition01.png",
                         "assets/Double-Glazed Partition02.png",
                         "assets/Double-Glazed Partition03.png",
-                        "assets/Double-Glazed Partition04.png",
-                        "assets/Double-Glazed Partition05.png"
+                        "assets/Double-Glazed Partition04.png"
                     ],
                     summary: "Divides offices and meeting rooms with clean glass lines and acoustic comfort.",
                     desc: "Keeps workspaces bright and connected while helping reduce sound transfer between zones.",
@@ -1842,7 +1833,13 @@
                     name: "Premium Stone-Finish Interior Tile Flooring",
                     material: "Matte Stone-Finish Porcelain Tile",
                     img: "assets/TILE FLOORING.png",
-                    gallery: ["assets/TILE FLOORING.png"],
+                    gallery: [
+                        "assets/Premium Stone-Finish Interior Tile Flooring01.png",
+                        "assets/Premium Stone-Finish Interior Tile Flooring02.png",
+                        "assets/Premium Stone-Finish Interior Tile Flooring03.png",
+                        "assets/Premium Stone-Finish Interior Tile Flooring04.png",
+                        "assets/Premium Stone-Finish Interior Tile Flooring05.png"
+                    ],
                     summary: "Stone-inspired interior tiles for clean, cohesive flooring across living spaces.",
                     desc: "Selected for a balanced natural look and practical everyday upkeep in residences and studios.",
                     specs: "Measured to area &bull; Stone-look finish &bull; Neutral cleaner care."
@@ -1854,7 +1851,13 @@
                     name: "Engineered European Oak Wood Flooring",
                     material: "European Engineered Oak Hardwood",
                     img: "assets/WOOD FLOORING.png",
-                    gallery: ["assets/WOOD FLOORING.png"],
+                    gallery: [
+                        "assets/Engineered European Oak Wood Flooring01.png",
+                        "assets/Engineered European Oak Wood Flooring02.png",
+                        "assets/Engineered European Oak Wood Flooring03.png",
+                        "assets/Engineered European Oak Wood Flooring04.png",
+                        "assets/Engineered European Oak Wood Flooring05.png"
+                    ],
                     summary: "Warm timber grain flooring crafted for villas, apartments, and feature rooms.",
                     desc: "Brings natural warmth and refined texture to interior floors across the UAE.",
                     specs: "Measured to room &bull; Wood finish options &bull; Dry/damp wood care."
@@ -1866,7 +1869,13 @@
                     name: "Architectural Designer Ceiling Systems",
                     material: "Architectural Aluminium & Acoustic Panels",
                     img: "assets/CEILING WORKS.jfif",
-                    gallery: ["assets/CEILING WORKS.jfif"],
+                    gallery: [
+                        "assets/Architectural Designer Ceiling Systems01.png",
+                        "assets/Architectural Designer Ceiling Systems02.png",
+                        "assets/Architectural Designer Ceiling Systems03.png",
+                        "assets/Architectural Designer Ceiling Systems04.png",
+                        "assets/Architectural Designer Ceiling Systems05.png"
+                    ],
                     summary: "Custom ceiling treatments that frame lighting and finish rooms cleanly.",
                     desc: "Tailored to your ceiling height and room layout for a cohesive architectural look.",
                     specs: "Site-measured &bull; Custom ceiling profile &bull; Dust gently."
@@ -1878,7 +1887,13 @@
                     name: "Acoustic Fabric Baffle Ceiling System",
                     material: "Sound-Absorbing Acoustic PET & Woven Fabric",
                     img: "assets/FABRIC BAFELL CEILING..jfif",
-                    gallery: ["assets/FABRIC BAFELL CEILING..jfif"],
+                    gallery: [
+                        "assets/Acoustic Fabric Baffle Ceiling System01.png",
+                        "assets/Acoustic Fabric Baffle Ceiling System02.png",
+                        "assets/Acoustic Fabric Baffle Ceiling System03.png",
+                        "assets/Acoustic Fabric Baffle Ceiling System04.png",
+                        "assets/Acoustic Fabric Baffle Ceiling System05.png"
+                    ],
                     summary: "Vertical ceiling baffles that help absorb sound and add clean overhead rhythm.",
                     desc: "Suited for open offices, studios, and spaces needing acoustic balance and visual polish.",
                     specs: "Custom spaced &bull; Acoustic fabric baffles &bull; Light dusting."
@@ -1890,7 +1905,13 @@
                     name: "Suspended Acoustic Fabric Ceiling Pods",
                     material: "Acoustic Core Wrapped in Textured Fabric",
                     img: "assets/FABRIC CEILING PODS 01.png",
-                    gallery: ["assets/FABRIC CEILING PODS 01.png"],
+                    gallery: [
+                        "assets/Suspended Acoustic Fabric Ceiling Pods01.png",
+                        "assets/Suspended Acoustic Fabric Ceiling Pods02.png",
+                        "assets/Suspended Acoustic Fabric Ceiling Pods03.png",
+                        "assets/Suspended Acoustic Fabric Ceiling Pods04.png",
+                        "assets/Suspended Acoustic Fabric Ceiling Pods05.png"
+                    ],
                     summary: "Suspended fabric pods that soften sound and define zones overhead.",
                     desc: "A clean way to add acoustic warmth without covering the entire ceiling slab.",
                     specs: "Custom layout &bull; Suspended acoustic pods &bull; Gentle dusting."
@@ -1902,7 +1923,13 @@
                     name: "Curved Architectural Fabric Cloud Pods",
                     material: "Molded Acoustic Fibre & Architectural Textile",
                     img: "assets/FABRIC CEILING PODS 02.jfif",
-                    gallery: ["assets/FABRIC CEILING PODS 02.jfif"],
+                    gallery: [
+                        "assets/Curved Architectural Fabric Cloud Pods01.png",
+                        "assets/Curved Architectural Fabric Cloud Pods02.png",
+                        "assets/Curved Architectural Fabric Cloud Pods03.png",
+                        "assets/Curved Architectural Fabric Cloud Pods04.png",
+                        "assets/Curved Architectural Fabric Cloud Pods05.png"
+                    ],
                     summary: "Softly curved ceiling pods that bring gentle form and sound absorption.",
                     desc: "Ideal for lounges, meeting rooms, and interiors seeking curved architectural detail.",
                     specs: "Custom fitted &bull; Curved fabric profile &bull; Gentle dusting."
@@ -1914,7 +1941,13 @@
                     name: "Acoustic Vertical Fabric Wall Panels",
                     material: "Woven Upholstery Fabric over Acoustic Backing",
                     img: "assets/FABRIC WALL PANELS VERTICAL ELEMENTS..jfif",
-                    gallery: ["assets/FABRIC WALL PANELS VERTICAL ELEMENTS..jfif"],
+                    gallery: [
+                        "assets/Acoustic Vertical Fabric Wall Panels01.png",
+                        "assets/Acoustic Vertical Fabric Wall Panels02.png",
+                        "assets/Acoustic Vertical Fabric Wall Panels03.png",
+                        "assets/Acoustic Vertical Fabric Wall Panels04.png",
+                        "assets/Acoustic Vertical Fabric Wall Panels05.png"
+                    ],
                     summary: "Vertical fabric wall panels that add texture and help calm room acoustics.",
                     desc: "Tailored to wall dimensions for offices, media rooms, and modern interiors.",
                     specs: "Measured to wall &bull; Vertical fabric panels &bull; Soft brush or vacuum."
@@ -1926,7 +1959,13 @@
                     name: "Custom Sculptural Gypsum Ceiling Works",
                     material: "Moisture-Resistant Gypsum Board & Steel Framing",
                     img: "assets/GYPSM CEILING.jfif",
-                    gallery: ["assets/GYPSM CEILING.jfif"],
+                    gallery: [
+                        "assets/Custom Sculptural Gypsum Ceiling Works01.png",
+                        "assets/Custom Sculptural Gypsum Ceiling Works02.png",
+                        "assets/Custom Sculptural Gypsum Ceiling Works03.png",
+                        "assets/Custom Sculptural Gypsum Ceiling Works04.png",
+                        "assets/Custom Sculptural Gypsum Ceiling Works05.png"
+                    ],
                     summary: "Tailored gypsum coves, drops, and ceiling details built to your space.",
                     desc: "Crafted to conceal tracks and lighting cleanly with smooth architectural finishes.",
                     specs: "Site-measured &bull; Custom gypsum detailing &bull; Dry/damp wipe as finished."
@@ -1938,7 +1977,13 @@
                     name: "Mashrabiya Laser-Cut Ceiling & Wall Screen",
                     material: "Laser-Cut Wood Veneer / Powder-Coated Metal",
                     img: "assets/MASHREBIYA CEILING AND WALL.png",
-                    gallery: ["assets/MASHREBIYA CEILING AND WALL.png"],
+                    gallery: [
+                        "assets/Mashrabiya Laser-Cut Ceiling & Wall Screen01.png",
+                        "assets/Mashrabiya Laser-Cut Ceiling & Wall Screen02.png",
+                        "assets/Mashrabiya Laser-Cut Ceiling & Wall Screen03.png",
+                        "assets/Mashrabiya Laser-Cut Ceiling & Wall Screen04.png",
+                        "assets/Mashrabiya Laser-Cut Ceiling & Wall Screen05.png"
+                    ],
                     summary: "Patterned architectural screens that filter light and add character to walls or ceilings.",
                     desc: "Custom-cut lattice screens that bring geometric depth and regional heritage to interiors.",
                     specs: "Custom sized &bull; Patterned architectural screen &bull; Gentle dusting."
@@ -1950,7 +1995,13 @@
                     name: "Bespoke Architectural Joinery & Cabinets",
                     material: "Natural Wood Veneer & Matte Lacquered MDF",
                     img: "assets/SHELFES AND CABINATES.jfif",
-                    gallery: ["assets/SHELFES AND CABINATES.jfif"],
+                    gallery: [
+                        "assets/Bespoke Architectural Joinery & Cabinets01.png",
+                        "assets/Bespoke Architectural Joinery & Cabinets02.png",
+                        "assets/Bespoke Architectural Joinery & Cabinets03.png",
+                        "assets/Bespoke Architectural Joinery & Cabinets04.png",
+                        "assets/Bespoke Architectural Joinery & Cabinets05.png"
+                    ],
                     summary: "Custom-built shelving and cabinetry tailored to your room and storage needs.",
                     desc: "Designed around your available wall or niche space for clean, practical storage.",
                     specs: "Measured to niche &bull; Custom cabinetry &bull; Wipe with a soft cloth."
@@ -1962,7 +2013,13 @@
                     name: "Textured Vinyl & Silk Wall Coverings",
                     material: "Textured Non-Woven Vinyl & Silk-Weave Backing",
                     img: "assets/WALL PAPER WORKS.png",
-                    gallery: ["assets/WALL PAPER WORKS.png"],
+                    gallery: [
+                        "assets/Textured Vinyl & Silk Wall Coverings01.png",
+                        "assets/Textured Vinyl & Silk Wall Coverings02.png",
+                        "assets/Textured Vinyl & Silk Wall Coverings03.png",
+                        "assets/Textured Vinyl & Silk Wall Coverings04.png",
+                        "assets/Textured Vinyl & Silk Wall Coverings05.png"
+                    ],
                     summary: "Textured wall coverings that add subtle depth to feature walls, bedrooms, and lounges.",
                     desc: "Available in refined textures and tones to refresh walls without heavy renovation.",
                     specs: "Measured to wall &bull; Textured wall covering &bull; Gentle care per finish."
@@ -1974,7 +2031,9 @@
                     name: "Polycarbonate Security Rolling Shutters",
                     material: "Clear Polycarbonate Slats & Extruded Aluminium",
                     img: "assets/Polycarbonate rolling shutters.png",
-                    gallery: ["assets/Polycarbonate rolling shutters.png"],
+                    gallery: [
+                        "assets/Polycarbonate rolling shutters.png"
+                    ],
                     summary: "Clear rolling shutters offering visibility and protection for storefronts and openings.",
                     desc: "Lets displays and spaces remain visible while providing a sturdy rolling barrier.",
                     specs: "Site-measured &bull; Rolling shutter system &bull; Wipe clear panels gently."
@@ -1984,97 +2043,144 @@
             const fallbackKey = "roller-blinds";
             const params = new URLSearchParams(window.location.search);
             const slug = (params.get("product") || "").toLowerCase().trim();
-            const activeProduct = CATALOG[slug] || CATALOG[fallbackKey];
-            const activeSlug = CATALOG[slug] ? slug : fallbackKey;
 
-            document.title = `${activeProduct.name} | Shads N Shadow UAE`;
-            document.getElementById("crumbText").textContent = activeProduct.name;
-            document.getElementById("pdCategory").textContent = activeProduct.cat;
-            document.getElementById("pdTitle").innerHTML = activeProduct.title;
-            document.getElementById("pdMaterial").textContent = activeProduct.material;
-            document.getElementById("pdSummary").textContent = activeProduct.summary;
-            document.getElementById("pdDescription").textContent = activeProduct.desc;
+            function renderProductView(productObj, productKey) {
+                document.title = `${productObj.name} | Shads N Shadow UAE`;
+                document.getElementById("crumbText").textContent = productObj.name;
+                document.getElementById("pdCategory").textContent = productObj.cat;
+                document.getElementById("pdTitle").innerHTML = productObj.title;
+                document.getElementById("pdMaterial").textContent = productObj.material;
+                document.getElementById("pdSummary").textContent = productObj.summary;
+                document.getElementById("pdDescription").textContent = productObj.desc || "";
 
-            // Gallery setup: uses only this product's own gallery array (or its single img)
-            const galleryImages = (Array.isArray(activeProduct.gallery) && activeProduct.gallery.length > 0)
-                ? activeProduct.gallery
-                : [activeProduct.img];
-            let imgIdx = 0;
+                const galleryImages = (Array.isArray(productObj.gallery) && productObj.gallery.length > 0)
+                    ? productObj.gallery
+                    : [productObj.img];
+                let imgIdx = 0;
 
-            const stage = document.getElementById("snsRefStage");
-            const mainImg = document.getElementById("mainProductImg");
-            const thumbList = document.getElementById("thumbList");
-            const prevBtn = document.getElementById("snsRefPrev");
-            const nextBtn = document.getElementById("snsRefNext");
+                const stage = document.getElementById("snsRefStage");
+                const mainImg = document.getElementById("mainProductImg");
+                const thumbList = document.getElementById("thumbList");
+                const prevBtn = document.getElementById("snsRefPrev");
+                const nextBtn = document.getElementById("snsRefNext");
 
-            const showArrows = galleryImages.length > 1;
-            if (prevBtn) prevBtn.style.display = showArrows ? "" : "none";
-            if (nextBtn) nextBtn.style.display = showArrows ? "" : "none";
+                const showArrows = galleryImages.length > 1;
+                if (prevBtn) prevBtn.style.display = showArrows ? "" : "none";
+                if (nextBtn) nextBtn.style.display = showArrows ? "" : "none";
 
-            thumbList.innerHTML = galleryImages.map((src, i) => `
-                <button type="button" class="sns-ref-thumb ${i === 0 ? "is-active" : ""}" data-index="${i}">
-                    <img src="${src}" alt="${activeProduct.name} view ${i + 1}">
-                </button>
-            `).join("");
+                thumbList.innerHTML = galleryImages.map((src, i) => `
+                    <button type="button" class="sns-ref-thumb ${i === 0 ? "is-active" : ""}" data-index="${i}">
+                        <img src="${src}" alt="${productObj.name} view ${i + 1}" onerror="this.src='assets/logo.png'">
+                    </button>
+                `).join("");
 
-            const thumbBtns = thumbList.querySelectorAll(".sns-ref-thumb");
+                const thumbBtns = thumbList.querySelectorAll(".sns-ref-thumb");
 
-            function setGalleryIndex(idx) {
-                imgIdx = (idx + galleryImages.length) % galleryImages.length;
-                mainImg.src = galleryImages[imgIdx];
-                mainImg.alt = activeProduct.name;
-                thumbBtns.forEach((b, i) => b.classList.toggle("is-active", i === imgIdx));
+                function setGalleryIndex(idx) {
+                    imgIdx = (idx + galleryImages.length) % galleryImages.length;
+                    mainImg.src = galleryImages[imgIdx];
+                    mainImg.alt = productObj.name;
+                    mainImg.onerror = () => { mainImg.src = "assets/logo.png"; };
+                    thumbBtns.forEach((b, i) => b.classList.toggle("is-active", i === imgIdx));
+                }
+
+                setGalleryIndex(0);
+
+                if (prevBtn) prevBtn.onclick = () => setGalleryIndex(imgIdx - 1);
+                if (nextBtn) nextBtn.onclick = () => setGalleryIndex(imgIdx + 1);
+
+                thumbBtns.forEach((btn) => {
+                    btn.onclick = () => {
+                        setGalleryIndex(parseInt(btn.dataset.index, 10) || 0);
+                    };
+                });
+
+                const zoomBtn = document.getElementById("snsRefZoom");
+                if (zoomBtn && stage) {
+                    zoomBtn.onclick = () => {
+                        const zoomed = stage.classList.toggle("is-zoomed");
+                        zoomBtn.innerHTML = zoomed
+                            ? '<i class="fa-solid fa-magnifying-glass-minus"></i>'
+                            : '<i class="fa-solid fa-magnifying-glass-plus"></i>';
+                    };
+                }
+
+                const waQuoteBtn = document.getElementById("waQuoteBtn");
+                if (waQuoteBtn) {
+                    const msg = encodeURIComponent(
+                        `Hello Shads N Shadow, I would like a quotation for "${productObj.name}" (${productObj.cat} - ${productObj.material}).`
+                    );
+                    waQuoteBtn.href = `https://wa.me/919493269315?text=${msg}`;
+                }
+
+                const relatedGrid = document.getElementById("relatedGrid");
+                const candidates = Object.entries(CATALOG)
+                    .filter(([k, item]) => k !== productKey && item.catSlug === productObj.catSlug);
+                const backups = Object.entries(CATALOG)
+                    .filter(([k, item]) => k !== productKey && item.catSlug !== productObj.catSlug);
+                const picks = [...candidates, ...backups].slice(0, 3);
+
+                relatedGrid.innerHTML = picks.map(([k, item]) => {
+                    const hoverImg = Array.isArray(item.gallery)
+                        ? (item.gallery.find((src) => src !== item.img) || item.gallery[0])
+                        : null;
+
+                    return `
+                        <a href="product-detail.html?product=${encodeURIComponent(k)}" class="sns-ref-rel-card">
+                            <div class="sns-ref-rel-img">
+                                <img src="${item.img}" alt="${item.name}" class="sns-rel-primary" loading="lazy" onerror="this.src='assets/logo.png'">
+                                ${hoverImg && hoverImg !== item.img
+                                    ? `<img src="${hoverImg}" alt="${item.name} alternate view" class="sns-rel-hover" loading="lazy" onerror="this.src='assets/logo.png'">`
+                                    : ""}
+                            </div>
+                            <div class="sns-ref-rel-meta">
+                                <span>${item.cat}</span>
+                                <h3>${item.name}</h3>
+                            </div>
+                        </a>
+                    `;
+                }).join("");
+
+                const mainWrap = document.getElementById("pdMainWrap");
+                if (mainWrap) mainWrap.classList.add("is-ready");
             }
 
-            setGalleryIndex(0);
+            async function initProductFromApi() {
+                try {
+                    const res = await fetch("http://127.0.0.1:5000/api/site-data");
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data.products)) {
+                            data.products.forEach((p) => {
+                                if (!p.slug) return;
+                                const galleryArr = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.img];
+                                CATALOG[p.slug] = {
+                                    cat: (p.cat_label || p.cat || "WINDOW SHADES").toUpperCase(),
+                                    catSlug: p.cat || "window-shades",
+                                    title: p.html_title || p.title,
+                                    name: p.title,
+                                    material: p.material || "Custom Architectural Material",
+                                    img: p.img,
+                                    gallery: galleryArr,
+                                    summary: p.summary || "",
+                                    desc: p.description || "",
+                                    specs: p.specs || ""
+                                };
+                            });
+                        }
+                    }
+                } catch {
+                    // Fallback to local CATALOG when backend is offline
+                }
 
-            if (prevBtn) prevBtn.addEventListener("click", () => setGalleryIndex(imgIdx - 1));
-            if (nextBtn) nextBtn.addEventListener("click", () => setGalleryIndex(imgIdx + 1));
+                const activeProduct = CATALOG[slug] || CATALOG[fallbackKey];
+                const activeSlug = CATALOG[slug] ? slug : fallbackKey;
+                renderProductView(activeProduct, activeSlug);
+            }
 
-            thumbBtns.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    setGalleryIndex(parseInt(btn.dataset.index, 10) || 0);
-                });
-            });
-
-            const zoomBtn = document.getElementById("snsRefZoom");
-            zoomBtn.addEventListener("click", () => {
-                const zoomed = stage.classList.toggle("is-zoomed");
-                zoomBtn.innerHTML = zoomed
-                    ? '<i class="fa-solid fa-magnifying-glass-minus"></i>'
-                    : '<i class="fa-solid fa-magnifying-glass-plus"></i>';
-            });
-
-            // WhatsApp Quote Link
-            const waQuoteBtn = document.getElementById("waQuoteBtn");
-            const msg = encodeURIComponent(
-                `Hello Shads N Shadow, I would like a quotation for "${activeProduct.name}" (${activeProduct.cat} - ${activeProduct.material}).`
-            );
-            waQuoteBtn.href = `https://wa.me/919493269315?text=${msg}`;
-
-            // Render "You May Also Like" (3 Cards)
-            const relatedGrid = document.getElementById("relatedGrid");
-            const candidates = Object.entries(CATALOG)
-                .filter(([k, item]) => k !== activeSlug && item.catSlug === activeProduct.catSlug);
-            const backups = Object.entries(CATALOG)
-                .filter(([k, item]) => k !== activeSlug && item.catSlug !== activeProduct.catSlug);
-            const picks = [...candidates, ...backups].slice(0, 3);
-
-            relatedGrid.innerHTML = picks.map(([k, item]) => `
-                <a href="product-detail.html?product=${encodeURIComponent(k)}" class="sns-ref-rel-card">
-                    <div class="sns-ref-rel-img">
-                        <img src="${item.img}" alt="${item.name}" loading="lazy">
-                    </div>
-                    <div class="sns-ref-rel-meta">
-                        <span>${item.cat}</span>
-                        <h3>${item.name}</h3>
-                    </div>
-                </a>
-            `).join("");
-
-            const mainWrap = document.getElementById("pdMainWrap");
-            if (mainWrap) mainWrap.classList.add("is-ready");
+            initProductFromApi();
         })();
     </script>
+<script src="auth.js"></script>
 </body>
 </html>

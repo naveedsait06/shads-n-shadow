@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Shads N Shadow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg: #F7F4EF;
+            --surface: #FFFFFF;
+            --ink: #1E1A17;
+            --muted: #6A625A;
+            --copper: #B96749;
+            --copper-dark: #9B5237;
+            --border: #E6DFD5;
+            --success-bg: #EAF6ED;
+            --success-ink: #1E6B34;
+            --error-bg: #FDECEA;
+            --error-ink: #9E2A2B;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        .admin-shell {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .admin-shell.active {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            background: var(--ink);
+            color: #F5EFE6;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+            margin-bottom: 28px;
+        }
+
+        .admin-brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #D5B77D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .admin-brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            letter-spacing: 0.12em;
+            line-height: 1;
+        }
+
+        .admin-brand-role {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #D5B77D;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .admin-nav-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: #CFC6BA;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .admin-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #FFFFFF;
+        }
+
+        .admin-nav-btn.active {
+            background: var(--copper);
+            color: #FFFFFF;
+        }
+
+        .admin-side-foot {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-side-link {
+            color: #D5CBBF;
+            text-decoration: none;
+            font-size: 12.5px;
+            padding: 6px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-side-link:hover { color: #FFFFFF; }
+
+        /* Main Area */
+        .admin-main {
+            padding: 28px 36px 64px;
+            max-width: 1360px;
+            width: 100%;
+        }
+
+        .admin-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .admin-heading {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .admin-sub {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover { background: var(--copper-dark); }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover { border-color: var(--ink); }
+
+        .btn-danger {
+            background: #FDF2F1;
+            color: var(--error-ink);
+            border: 1px solid #F3C6C3;
+        }
+
+        .btn-danger:hover {
+            background: var(--error-ink);
+            color: #FFFFFF;
+        }
+
+        .banner-msg {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .banner-msg.success { display: block; background: var(--success-bg); color: var(--success-ink); border: 1px solid #B6DFC1; }
+        .banner-msg.error { display: block; background: var(--error-bg); color: var(--error-ink); border: 1px solid #F2C0BD; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 22px;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 6px;
+            color: var(--ink);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-input, .select-input, .field input, .field select, .field textarea {
+            border: 1px solid #C8BFB3;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--ink);
+            background: #FFFFFF;
+            width: 100%;
+        }
+
+        .search-input { max-width: 320px; }
+        .select-input { max-width: 210px; }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #EFEAE2;
+            vertical-align: middle;
+        }
+
+        th {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        .prod-thumb {
+            width: 48px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #F4EFE8;
+            color: var(--copper);
+            text-transform: uppercase;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .field { margin-bottom: 12px; }
+        .field.full { grid-column: 1 / -1; }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4A433C;
+            margin-bottom: 6px;
+        }
+
+        .customer-block {
+            border: 1px solid #EAE4DC;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            background: #FCFBF9;
+        }
+
+        .customer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .fav-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .fav-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .fav-chip button {
+            background: none;
+            border: none;
+            color: var(--error-ink);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* Access Guard Screen */
+        .guard-box {
+            max-width: 440px;
+            margin: 90px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .admin-shell.active { grid-template-columns: 1fr; }
+            .admin-sidebar { position: static; height: auto; }
+            .stats-grid, .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="guardScreen" class="guard-box">
+        <h1 class="admin-heading" style="margin-bottom: 10px;">Admin Access</h1>
+        <p id="guardText" class="admin-sub" style="margin-bottom: 20px;">Verifying your session...</p>
+        <a href="account.html" class="btn btn-primary" style="text-decoration:none;">Sign In with Admin Email</a>
+    </div>
+
+    <div id="adminShell" class="admin-shell">
+        <aside class="admin-sidebar">
+            <div>
+                <a href="index.html" class="admin-brand">
+                    <div class="admin-brand-mark">S<sub>S</sub></div>
+                    <div>
+                        <span class="admin-brand-name">SHADS N SHADOW</span>
+                        <span class="admin-brand-role">Admin Console</span>
+                    </div>
+                </a>
+
+                <nav class="admin-nav">
+                    <button type="button" class="admin-nav-btn active" data-tab="overview">
+                        <i class="fa-solid fa-gauge-high"></i> Overview
+                    </button>
+                    <button type="button" class="admin-nav-btn" data-tab="products">
+                        <i class="fa-solid fa-layer-group"></i> Products &amp; Catalogue
+                    </button>
+                    <button type="button" class="admin-nav-btn" data-tab="settings">
+                        <i class="fa-solid fa-sliders"></i> Site Settings &amp; Contact
+                    </button>
+                    <button type="button" class="admin-nav-btn" data-tab="customers">
+                        <i class="fa-solid fa-users"></i> Customers &amp; Favourites
+                    </button>
+                </nav>
+            </div>
+
+            <div class="admin-side-foot">
+                <a href="index.html" class="admin-side-link"><i class="fa-solid fa-store"></i> View Home Page</a>
+                <a href="collections.html" class="admin-side-link"><i class="fa-solid fa-grip"></i> View Collections</a>
+                <a href="account.html#profile" class="admin-side-link"><i class="fa-regular fa-user"></i> My Account</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="admin-heading" id="adminPageTitle">Dashboard Overview</h1>
+                    <p class="admin-sub" id="adminSignedEmail"></p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-secondary" id="refreshBtn"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                    <button type="button" class="btn btn-primary" id="quickAddProductBtn"><i class="fa-solid fa-plus"></i> Add Product</button>
+                </div>
+            </div>
+
+            <div id="adminBanner" class="banner-msg"></div>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Catalogue Products</div>
+                        <div class="stat-value" id="statProducts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Registered Customers</div>
+                        <div class="stat-value" id="statCustomers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Saved Favourites</div>
+                        <div class="stat-value" id="statFavourites">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Active Store Configuration</h2>
+                    <p class="admin-sub" style="margin-bottom: 12px;">Changes saved in Products or Site Settings update TiDB Cloud MySQL immediately and reflect across your store pages.</p>
+                    <div id="overviewSummaryList" style="font-size:13.5px; line-height:1.8;"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PRODUCTS & CATALOGUE -->
+            <section id="tab-products" style="display:none;">
+                <div class="card" id="productEditorCard">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <h2 class="card-title" id="productFormHeading" style="margin:0;">Add New Product</h2>
+                        <button type="button" class="btn btn-secondary" id="resetProductFormBtn">Clear Form</button>
+                    </div>
+
+                    <form id="productForm">
+                        <input type="hidden" id="prodId">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Product Title *</label>
+                                <input type="text" id="prodTitle" required placeholder="e.g., Motorized Sheer Wave Blinds">
+                            </div>
+                            <div class="field">
+                                <label>URL Slug (e.g., ?product=slug)</label>
+                                <input type="text" id="prodSlug" placeholder="auto-generated-from-title">
+                            </div>
+                            <div class="field">
+                                <label>Category</label>
+                                <select id="prodCat">
+                                    <option value="window-shades">Window Shades (window-shades)</option>
+                                    <option value="curtains">Curtains &amp; Drapery (curtains)</option>
+                                    <option value="pergolas">Pergolas &amp; Awnings (pergolas)</option>
+                                    <option value="partitions">Office Work Stations (partitions)</option>
+                                    <option value="interiors">Ceilings &amp; Walls (interiors)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Category Badge Label</label>
+                                <input type="text" id="prodCatLabel" placeholder="WINDOW SHADES">
+                            </div>
+                            <div class="field">
+                                <label>Operation</label>
+                                <select id="prodMotor">
+                                    <option value="motorized">Motorized</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Light Control</label>
+                                <select id="prodLight">
+                                    <option value="sunscreen">Solar Sunscreen</option>
+                                    <option value="blackout">100% Blackout</option>
+                                    <option value="sheer">Sheer &amp; Daylight</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Application</label>
+                                <select id="prodSpace">
+                                    <option value="villa">Villas &amp; Residences</option>
+                                    <option value="office">Commercial &amp; Offices</option>
+                                    <option value="outdoor">Terrace &amp; Outdoor</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Material Specification</label>
+                                <input type="text" id="prodMaterial" placeholder="e.g., Solar Sunscreen Weave">
+                            </div>
+                            <div class="field">
+                                <label>Primary Image Path *</label>
+                                <input type="text" id="prodImg" required placeholder="assets/ROLLER BLINDS.jfif">
+                            </div>
+                            <div class="field">
+                                <label>Display Order</label>
+                                <input type="number" id="prodSort" value="1" min="1">
+                            </div>
+                            <div class="field full">
+                                <label>Gallery Image Paths (comma-separated)</label>
+                                <input type="text" id="prodGallery" placeholder="assets/img1.png, assets/img2.png">
+                            </div>
+                            <div class="field full">
+                                <label>Short Summary (Product Detail)</label>
+                                <input type="text" id="prodSummary" placeholder="Concise benefit summary shown above quote buttons">
+                            </div>
+                            <div class="field full">
+                                <label>Full Description</label>
+                                <textarea id="prodDesc" rows="3" placeholder="Detailed product description"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="saveProductBtn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Product to MySQL
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="toolbar">
+                        <input type="text" id="prodSearch" class="search-input" placeholder="Search products by name, slug, or category...">
+                        <select id="prodCatFilter" class="select-input">
+                            <option value="all">All Categories</option>
+                            <option value="window-shades">Window Shades</option>
+                            <option value="curtains">Curtains &amp; Drapery</option>
+                            <option value="pergolas">Pergolas &amp; Awnings</option>
+                            <option value="partitions">Office Work Stations</option>
+                            <option value="interiors">Ceilings &amp; Walls</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Slug</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SITE SETTINGS & CONTACT -->
+            <section id="tab-settings" style="display:none;">
+                <div class="card">
+                    <h2 class="card-title">Storefront Copy, Contact &amp; WhatsApp Settings</h2>
+                    <form id="settingsForm">
+                        <div class="form-grid">
+                            <div class="field full">
+                                <label>Announcement Bar Text</label>
+                                <input type="text" id="setAnnouncement">
+                            </div>
+                            <div class="field">
+                                <label>WhatsApp Number (digits with country code)</label>
+                                <input type="text" id="setWhatsapp" placeholder="919493269315">
+                            </div>
+                            <div class="field">
+                                <label>Display Phone Number</label>
+                                <input type="text" id="setPhone" placeholder="+91 94932 69315">
+                            </div>
+                            <div class="field">
+                                <label>Contact Email</label>
+                                <input type="email" id="setEmail">
+                            </div>
+                            <div class="field">
+                                <label>Hero Slide 01 Kicker</label>
+                                <input type="text" id="setHeroKicker1">
+                            </div>
+                            <div class="field full">
+                                <label>Hero Slide 01 Title (supports &lt;em&gt;...&lt;/em&gt;)</label>
+                                <input type="text" id="setHeroTitle1">
+                            </div>
+                            <div class="field full">
+                                <label>Design Consultation Heading</label>
+                                <input type="text" id="setConsultHeading">
+                            </div>
+                            <div class="field full">
+                                <label>Design Consultation Copy</label>
+                                <textarea id="setConsultBody" rows="3"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label>Footer Brand Summary</label>
+                                <textarea id="setFooterSummary" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-check"></i> Save Site Settings
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 4: CUSTOMERS & FAVOURITES -->
+            <section id="tab-customers" style="display:none;">
+                <div class="card">
+                    <div class="toolbar">
+                        <h2 class="card-title" style="margin:0;">Registered Customers &amp; Saved Favourites</h2>
+                        <input type="text" id="custSearch" class="search-input" placeholder="Search customer name, email, or city...">
+                    </div>
+                    <div id="customersList"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const API_BASE = "http://127.0.0.1:5000";
+            const CACHE_KEY = "sns_cached_user";
+            let state = {
+                user: null,
+                products: [],
+                settings: {},
+                customers: []
+            };
+
+            function readCachedUser() {
+                try {
+                    return JSON.parse(localStorage.getItem(CACHE_KEY) || sessionStorage.getItem(CACHE_KEY) || "null");
+                } catch {
+                    return null;
+                }
+            }
+
+            function authHeaders() {
+                const h = { "Content-Type": "application/json" };
+                const u = state.user || readCachedUser();
+                if (u && u.id) h["x-user-id"] = String(u.id);
+                return h;
+            }
+
+            function showBanner(msg, type = "success") {
+                const el = document.getElementById("adminBanner");
+                el.textContent = msg;
+                el.className = `banner-msg ${type}`;
+            }
+
+            function switchTab(tabName) {
+                const titles = {
+                    overview: "Dashboard Overview",
+                    products: "Products & Catalogue",
+                    settings: "Site Settings & Contact",
+                    customers: "Customers & Favourites"
+                };
+                document.getElementById("adminPageTitle").textContent = titles[tabName] || "Admin Dashboard";
+                document.querySelectorAll(".admin-nav-btn").forEach((b) => {
+                    b.classList.toggle("active", b.dataset.tab === tabName);
+                });
+                ["overview", "products", "settings", "customers"].forEach((t) => {
+                    document.getElementById(`tab-${t}`).style.display = t === tabName ? "block" : "none";
+                });
+            }
+
+            document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+                btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+            });
+
+            document.getElementById("quickAddProductBtn").addEventListener("click", () => {
+                switchTab("products");
+                resetProductForm();
+                document.getElementById("prodTitle").focus();
+            });
+
+            function resetProductForm() {
+                document.getElementById("prodId").value = "";
+                document.getElementById("productFormHeading").textContent = "Add New Product";
+                document.getElementById("productForm").reset();
+                document.getElementById("prodSort").value = String((state.products.length || 0) + 1);
+            }
+
+            document.getElementById("resetProductFormBtn").addEventListener("click", resetProductForm);
+
+            function renderAll() {
+                document.getElementById("statProducts").textContent = String(state.products.length);
+                document.getElementById("statCustomers").textContent = String(state.customers.length);
+                const totalFavs = state.customers.reduce((acc, c) => acc + (c.favourites ? c.favourites.length : 0), 0);
+                document.getElementById("statFavourites").textContent = String(totalFavs);
+
+                const s = state.settings || {};
+                document.getElementById("overviewSummaryList").innerHTML = `
+                    <div><strong>Contact Email:</strong> ${s.contact_email || "—"}</div>
+                    <div><strong>Phone / WhatsApp:</strong> ${s.contact_phone || "—"} (${s.whatsapp_number || "—"})</div>
+                    <div><strong>Announcement Bar:</strong> ${s.announcement_text || "—"}</div>
+                `;
+
+                // Fill settings form
+                document.getElementById("setAnnouncement").value = s.announcement_text || "";
+                document.getElementById("setWhatsapp").value = s.whatsapp_number || "";
+                document.getElementById("setPhone").value = s.contact_phone || "";
+                document.getElementById("setEmail").value = s.contact_email || "";
+                document.getElementById("setHeroKicker1").value = s.hero_kicker_1 || "";
+                document.getElementById("setHeroTitle1").value = s.hero_title_1 || "";
+                document.getElementById("setConsultHeading").value = s.consult_heading || "";
+                document.getElementById("setConsultBody").value = s.consult_body || "";
+                document.getElementById("setFooterSummary").value = s.footer_summary || "";
+
+                renderProductsTable();
+                renderCustomersList();
+            }
+
+            function renderProductsTable() {
+                const q = (document.getElementById("prodSearch").value || "").trim().toLowerCase();
+                const catFilter = document.getElementById("prodCatFilter").value;
+
+                const filtered = state.products.filter((p) => {
+                    const catOk = catFilter === "all" || p.cat === catFilter;
+                    const qOk = !q || `${p.title} ${p.slug} ${p.cat} ${p.material}`.toLowerCase().includes(q);
+                    return catOk && qOk;
+                });
+
+                const tbody = document.getElementById("productsTableBody");
+                tbody.innerHTML = filtered.map((p) => `
+                    <tr>
+                        <td><img src="${p.img}" alt="${p.title}" class="prod-thumb" onerror="this.src='assets/logo.png'"></td>
+                        <td>
+                            <strong>${p.title}</strong>
+                            <div style="font-size:12px; color:#6A625A;">${p.material || ""}</div>
+                        </td>
+                        <td><span class="pill">${p.cat_label || p.cat}</span></td>
+                        <td style="font-family:monospace; font-size:12px;">${p.slug}</td>
+                        <td>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-secondary edit-prod-btn" data-id="${p.id}">Edit</button>
+                                <a href="product-detail.html?product=${encodeURIComponent(p.slug)}" target="_blank" class="btn btn-secondary" style="text-decoration:none;">View</a>
+                                <button type="button" class="btn btn-danger del-prod-btn" data-id="${p.id}" data-title="${p.title}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            function renderCustomersList() {
+                const q = (document.getElementById("custSearch").value || "").trim().toLowerCase();
+                const filtered = state.customers.filter((c) => {
+                    return !q || `${c.full_name} ${c.email} ${c.city || ""}`.toLowerCase().includes(q);
+                });
+
+                const wrap = document.getElementById("customersList");
+                if (!filtered.length) {
+                    wrap.innerHTML = `<p class="admin-sub">No matching customer accounts found.</p>`;
+                    return;
+                }
+
+                wrap.innerHTML = filtered.map((c) => `
+                    <div class="customer-block">
+                        <div class="customer-top">
+                            <div>
+                                <strong>${c.full_name}</strong> ${c.is_admin ? '<span class="pill">Admin</span>' : ""}
+                                <div class="admin-sub">${c.email} • ${c.city || "Dubai"} • ${c.phone || "No phone"}</div>
+                            </div>
+                            <span class="pill">${(c.favourites || []).length} Favourites</span>
+                        </div>
+                        <div class="fav-chips">
+                            ${(c.favourites || []).length
+                                ? c.favourites.map((f) => `
+                                    <span class="fav-chip">
+                                        ${f.product_name}
+                                        <button type="button" class="del-fav-btn" data-fav-id="${f.id}" title="Remove favourite">&times;</button>
+                                    </span>
+                                `).join("")
+                                : `<span class="admin-sub">No saved favourites</span>`
+                            }
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            document.getElementById("prodSearch").addEventListener("input", renderProductsTable);
+            document.getElementById("prodCatFilter").addEventListener("change", renderProductsTable);
+            document.getElementById("custSearch").addEventListener("input", renderCustomersList);
+
+            // Edit / Delete Product actions
+            document.getElementById("productsTableBody").addEventListener("click", async (e) => {
+                const editBtn = e.target.closest(".edit-prod-btn");
+                if (editBtn) {
+                    const p = state.products.find((item) => Number(item.id) === Number(editBtn.dataset.id));
+                    if (!p) return;
+                    document.getElementById("prodId").value = p.id;
+                    document.getElementById("productFormHeading").textContent = `Editing: ${p.title}`;
+                    document.getElementById("prodTitle").value = p.title || "";
+                    document.getElementById("prodSlug").value = p.slug || "";
+                    document.getElementById("prodCat").value = p.cat || "window-shades";
+                    document.getElementById("prodCatLabel").value = p.cat_label || "";
+                    document.getElementById("prodMotor").value = p.motor || "motorized";
+                    document.getElementById("prodLight").value = p.light || "sunscreen";
+                    document.getElementById("prodSpace").value = p.space || "villa";
+                    document.getElementById("prodMaterial").value = p.material || "";
+                    document.getElementById("prodImg").value = p.img || "";
+                    document.getElementById("prodGallery").value = Array.isArray(p.gallery) ? p.gallery.join(", ") : (p.img || "");
+                    document.getElementById("prodSummary").value = p.summary || "";
+                    document.getElementById("prodDesc").value = p.description || "";
+                    document.getElementById("prodSort").value = p.sort_order || 1;
+                    document.getElementById("productEditorCard").scrollIntoView({ behavior: "smooth" });
+                    return;
+                }
+
+                const delBtn = e.target.closest(".del-prod-btn");
+                if (delBtn) {
+                    if (!confirm(`Delete "${delBtn.dataset.title}" from TiDB MySQL?`)) return;
+                    try {
+                        const res = await fetch(`${API_BASE}/api/admin/products/${delBtn.dataset.id}`, {
+                            method: "DELETE",
+                            headers: authHeaders(),
+                            credentials: "include"
+                        });
+                        const data = await res.json();
+                        if (!res.ok) return showBanner(data.error || "Delete failed.", "error");
+                        state.products = data.products;
+                        renderAll();
+                        showBanner("Product deleted from database.", "success");
+                    } catch {
+                        showBanner("Server connection error.", "error");
+                    }
+                }
+            });
+
+            // Save / Create Product
+            document.getElementById("productForm").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const id = document.getElementById("prodId").value;
+                const galleryRaw = document.getElementById("prodGallery").value;
+                const gallery = galleryRaw
+                    ? galleryRaw.split(",").map((s) => s.trim()).filter(Boolean)
+                    : [document.getElementById("prodImg").value.trim()];
+
+                const payload = {
+                    title: document.getElementById("prodTitle").value.trim(),
+                    slug: document.getElementById("prodSlug").value.trim(),
+                    cat: document.getElementById("prodCat").value,
+                    cat_label: document.getElementById("prodCatLabel").value.trim(),
+                    motor: document.getElementById("prodMotor").value,
+                    light: document.getElementById("prodLight").value,
+                    space: document.getElementById("prodSpace").value,
+                    material: document.getElementById("prodMaterial").value.trim(),
+                    img: document.getElementById("prodImg").value.trim(),
+                    gallery,
+                    summary: document.getElementById("prodSummary").value.trim(),
+                    description: document.getElementById("prodDesc").value.trim(),
+                    sort_order: Number(document.getElementById("prodSort").value) || 1
+                };
+
+                try {
+                    const url = id ? `${API_BASE}/api/admin/products/${id}` : `${API_BASE}/api/admin/products`;
+                    const method = id ? "PUT" : "POST";
+                    const res = await fetch(url, {
+                        method,
+                        headers: authHeaders(),
+                        credentials: "include",
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (!res.ok) return showBanner(data.error || "Failed to save product.", "error");
+                    state.products = data.products;
+                    resetProductForm();
+                    renderAll();
+                    showBanner(id ? "Product updated in MySQL!" : "New product added to MySQL!", "success");
+                } catch {
+                    showBanner("Cannot reach backend server.", "error");
+                }
+            });
+
+            // Save Settings
+            document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const payload = {
+                    announcement_text: document.getElementById("setAnnouncement").value.trim(),
+                    whatsapp_number: document.getElementById("setWhatsapp").value.trim(),
+                    contact_phone: document.getElementById("setPhone").value.trim(),
+                    contact_email: document.getElementById("setEmail").value.trim(),
+                    hero_kicker_1: document.getElementById("setHeroKicker1").value.trim(),
+                    hero_title_1: document.getElementById("setHeroTitle1").value.trim(),
+                    consult_heading: document.getElementById("setConsultHeading").value.trim(),
+                    consult_body: document.getElementById("setConsultBody").value.trim(),
+                    footer_summary: document.getElementById("setFooterSummary").value.trim()
+                };
+
+                try {
+                    const res = await fetch(`${API_BASE}/api/admin/settings`, {
+                        method: "PUT",
+                        headers: authHeaders(),
+                        credentials: "include",
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (!res.ok) return showBanner(data.error || "Failed to save settings.", "error");
+                    state.settings = data.settings;
+                    renderAll();
+                    showBanner("Site settings saved to MySQL!", "success");
+                } catch {
+                    showBanner("Cannot reach backend server.", "error");
+                }
+            });
+
+            // Remove customer favourite
+            document.getElementById("customersList").addEventListener("click", async (e) => {
+                const btn = e.target.closest(".del-fav-btn");
+                if (!btn) return;
+                try {
+                    const res = await fetch(`${API_BASE}/api/admin/favourites/${btn.dataset.favId}`, {
+                        method: "DELETE",
+                        headers: authHeaders(),
+                        credentials: "include"
+                    });
+                    if (res.ok) {
+                        await loadAdminOverview();
+                        showBanner("Favourite entry removed.", "success");
+                    }
+                } catch {
+                    showBanner("Failed to remove entry.", "error");
+                }
+            });
+
+            async function loadAdminOverview() {
+                const res = await fetch(`${API_BASE}/api/admin/overview`, {
+                    headers: authHeaders(),
+                    credentials: "include"
+                });
+                if (!res.ok) throw new Error("Not authorized");
+                const data = await res.json();
+                state.products = data.products || [];
+                state.settings = data.settings || {};
+                state.customers = data.customers || [];
+                renderAll();
+            }
+
+            document.getElementById("refreshBtn").addEventListener("click", () => {
+                loadAdminOverview().then(() => showBanner("Data synced with TiDB MySQL.", "success"));
+            });
+
+            // Check session and admin role
+            fetch(`${API_BASE}/api/auth/me`, {
+                headers: authHeaders(),
+                credentials: "include"
+            })
+                .then((r) => r.json())
+                .then(async (data) => {
+                    if (!data.user) {
+                        document.getElementById("guardText").textContent = "Please sign in with an authorized admin email first.";
+                        return;
+                    }
+                    if (!data.user.is_admin) {
+                        window.location.href = "index.html";
+                        return;
+                    }
+                    state.user = data.user;
+                    document.getElementById("guardScreen").style.display = "none";
+                    document.getElementById("adminShell").classList.add("active");
+                    document.getElementById("adminSignedEmail").textContent = `Signed in as ${data.user.email}`;
+                    await loadAdminOverview();
+                })
+                .catch(() => {
+                    document.getElementById("guardText").textContent = "Cannot connect to backend server on port 5000.";
+                });
+        })();
+    </script>
+</body>
+</html>
