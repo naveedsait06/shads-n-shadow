@@ -315,7 +315,7 @@ app.post("/api/auth/send-otp", async (req, res) => {
         }
 
         const normalizedEmail = email.trim().toLowerCase();
-        const code = String(Math.floor(100000 + Math.random() * 900000));
+        const otp = String(Math.floor(100000 + Math.random() * 900000));
         const expiresAt = Date.now() + 10 * 60 * 1000;
 
         otpStore.set(normalizedEmail, { code, expiresAt });
