@@ -2562,17 +2562,24 @@ section.py-16.bg-white {
 }
 
 /* ==========================================================
-   MOBILE NAVIGATION DRAWER & RESPONSIVE POLISH
+   AMAZON-INSPIRED MOBILE E-COMMERCE ARCHITECTURE (<= 992px)
    ========================================================== */
 
-/* Mobile Drawer Base (Hidden on Desktop) */
+/* Desktop defaults: hide mobile-only app bars */
+.sns-mob-search-strip,
+.sns-mob-cat-rail,
+.sns-mob-bottom-nav {
+    display: none;
+}
+
+/* Slide-Out Navigation Drawer */
 .sns-mob-drawer {
     position: fixed;
     inset: 0;
     z-index: 3000;
     visibility: hidden;
     pointer-events: none;
-    transition: visibility 0.35s ease;
+    transition: visibility 0.3s ease;
 }
 
 .sns-mob-drawer.is-open {
@@ -2586,7 +2593,7 @@ section.py-16.bg-white {
     background: rgba(28, 25, 23, 0.65);
     backdrop-filter: blur(4px);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
 }
 
 .sns-mob-drawer.is-open .sns-mob-backdrop {
@@ -2596,16 +2603,16 @@ section.py-16.bg-white {
 .sns-mob-panel {
     position: absolute;
     top: 0;
-    right: 0;
+    left: 0;
     bottom: 0;
-    width: min(360px, 86vw);
+    width: min(330px, 84vw);
     background: #FFFFFF;
-    border-left: 1px solid #E4D8C9;
+    border-right: 1px solid #E4D8C9;
     display: flex;
     flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: -18px 0 45px rgba(28, 25, 23, 0.22);
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 18px 0 45px rgba(28, 25, 23, 0.22);
 }
 
 .sns-mob-drawer.is-open .sns-mob-panel {
@@ -2616,8 +2623,9 @@ section.py-16.bg-white {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 20px;
-    border-bottom: 1px solid #EAE4DC;
+    padding: 16px 18px;
+    background: #29231F;
+    color: #F5EFE6;
 }
 
 .sns-mob-brand {
@@ -2627,31 +2635,40 @@ section.py-16.bg-white {
     text-decoration: none;
     font-family: 'Cormorant Garamond', serif !important;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.12em;
-    color: #29231F;
+    color: #F5EFE6;
 }
 
 .sns-mob-close {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid #E4D8C9;
-    background: #FAF8F5;
-    color: #29231F;
+    border: 1px solid rgba(245, 239, 230, 0.25);
+    background: transparent;
+    color: #F5EFE6;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
 }
 
 .sns-mob-nav {
     flex: 1;
     overflow-y: auto;
-    padding: 12px 20px 24px;
+    padding: 8px 18px 24px;
     display: flex;
     flex-direction: column;
+}
+
+.sns-mob-sec-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #B96749;
+    margin: 16px 0 6px;
 }
 
 .sns-mob-link,
@@ -2660,17 +2677,15 @@ section.py-16.bg-white {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 0;
+    padding: 14px 0;
     border-bottom: 1px solid #F0EAE1;
     background: none;
     border-top: none;
     border-left: none;
     border-right: none;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 13.5px;
+    font-weight: 600;
     color: #29231F;
     text-decoration: none;
     text-align: left;
@@ -2688,11 +2703,10 @@ section.py-16.bg-white {
 }
 
 .sns-mob-acc-body {
-    padding: 6px 0 12px 12px;
+    padding: 4px 0 10px 12px;
     border-bottom: 1px solid #F0EAE1;
     display: flex;
     flex-direction: column;
-    gap: 2px;
 }
 
 .sns-mob-acc-body[hidden] {
@@ -2701,18 +2715,13 @@ section.py-16.bg-white {
 
 .sns-mob-acc-body a {
     padding: 9px 0;
-    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
-    color: rgba(41, 35, 31, 0.78);
+    color: #5C554C;
     text-decoration: none;
 }
 
-.sns-mob-acc-body a:active {
-    color: #B96749;
-}
-
 .sns-mob-foot {
-    padding: 16px 20px 22px;
+    padding: 14px 18px 20px;
     border-top: 1px solid #EAE4DC;
     background: #FAF8F5;
 }
@@ -2723,166 +2732,448 @@ section.py-16.bg-white {
     justify-content: center;
     gap: 10px;
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     background: #B96749;
     color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    border-radius: 4px;
+    border-radius: 8px;
     text-decoration: none;
 }
 
 /* ==========================================================
-   TABLET & MOBILE BREAKPOINTS (<= 992px & <= 640px)
+   MOBILE & TABLET APP SHELL (<= 992px)
    ========================================================== */
 @media (max-width: 992px) {
-    .sns-nav {
+    body {
+        padding-bottom: 66px !important; /* Space for fixed bottom app bar */
+    }
+
+    /* Sticky Compact Amazon-Style Top Header */
+    .sns-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1050 !important;
+        background: #F5EFE6 !important;
+    }
+
+    .sns-header-inner {
+        height: 60px !important;
+        padding: 0 14px !important;
+        gap: 10px !important;
+    }
+
+    .sns-desktop-nav,
+    .sns-header-actions .sns-currency,
+    .sns-header-actions .sns-quote-btn,
+    .sns-mobile-menu {
         display: none !important;
+    }
+
+    .sns-brand {
+        gap: 9px !important;
+    }
+
+    .sns-brand-icon {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .sns-brand-icon img {
+        width: 21px !important;
+        height: 21px !important;
+    }
+
+    .sns-brand-name {
+        font-size: 22px !important;
+    }
+
+    .sns-brand-sub {
+        font-size: 7.5px !important;
+        margin-top: 3px !important;
+        letter-spacing: 0.24em !important;
+    }
+
+    .sns-header-actions {
+        gap: 8px !important;
     }
 
     .sns-mobile-toggle {
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
-        border: 1px solid #E4D8C9;
-        border-radius: 4px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #DFD5C7;
+        border-radius: 8px;
         background: #FFFFFF;
         color: #29231F;
         font-size: 16px;
     }
 
-    .sns-header-inner {
-        padding: 0 18px !important;
-        height: 72px !important;
+    /* Amazon-Style Sticky Search Bar Strip */
+    .sns-mob-search-strip {
+        display: block;
+        background: #F5EFE6;
+        padding: 0 14px 10px;
+        border-bottom: 1px solid #E4D8C9;
     }
 
-    .sns-header-actions .sns-quote-btn {
-        display: none !important;
-    }
-}
-
-@media (max-width: 640px) {
-    /* 1. Hero Section Safe Mobile Viewport */
-    .sns-hero,
-    .sns-hero-slider {
-        height: 78svh !important;
-        min-height: 520px !important;
+    .sns-mob-search-form {
+        display: flex;
+        align-items: center;
+        background: #FFFFFF;
+        border: 1.5px solid #D5C8B8;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 40px;
+        box-shadow: 0 2px 6px rgba(41, 35, 31, 0.05);
     }
 
-    .sns-hero-title {
-        font-size: clamp(2.1rem, 8.5vw, 2.8rem) !important;
-        line-height: 1.15 !important;
+    .sns-mob-search-form input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 0 12px;
+        font-size: 13.5px;
+        color: #29231F;
+        background: transparent;
     }
 
-    /* 2. Featured Products Carousel */
-    .sns-featured {
-        padding: 36px 0 52px !important;
+    .sns-mob-search-form button {
+        width: 44px;
+        height: 100%;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #B96749 !important;
+        color: #FFFFFF !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transform: none !important;
     }
 
-    .sns-featured-header {
-        margin-bottom: 24px !important;
-        padding: 0 16px;
-    }
-
-    .sns-featured-title {
-        font-size: 1.85rem !important;
-        letter-spacing: 0.1em !important;
-    }
-
-    .sns-featured-track {
-        gap: 14px !important;
-    }
-
-    .sns-featured-card {
-        width: 210px !important;
-    }
-
-    .sns-featured-img {
-        height: 280px !important;
-    }
-
-    /* 3. Interactive Daylight Studio (Larger Thumb Handle & Stacked Controls) */
-    .sns-light-studio {
-        padding: 56px 18px 64px !important;
-    }
-
-    .sns-ls-header {
-        margin-bottom: 32px !important;
-    }
-
-    .sns-ls-viewport {
-        min-height: 310px !important;
-    }
-
-    .sns-ls-rail-thumb {
-        width: 42px !important;
-        height: 42px !important;
-        font-size: 13px !important;
-    }
-
-    .sns-ls-controls-panel {
-        padding: 20px 16px !important;
-    }
-
-    .sns-ls-metrics {
-        grid-template-columns: 1fr !important;
-        gap: 12px !important;
-    }
-
-    /* 4. Our Process (Swipeable Horizontal Tab Bar) */
-    .sns-process-section {
-        padding: 40px 18px 64px !important;
-    }
-
-    .sns-process-nav {
-        flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
+    /* Horizontal Swipeable Category Shortcuts Rail */
+    .sns-mob-cat-rail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 24px !important;
-        padding-bottom: 14px !important;
-        margin-bottom: 32px !important;
+        background: #FFFFFF;
+        padding: 10px 14px;
+        border-bottom: 1px solid #EDE6DC;
     }
 
-    .sns-process-nav::-webkit-scrollbar {
+    .sns-mob-cat-rail::-webkit-scrollbar {
         display: none;
     }
 
-    .sns-process-tab {
+    .sns-mob-cat-chip {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #F7F3ED;
+        border: 1px solid #E4D8C9;
+        font-size: 12px;
+        font-weight: 600;
+        color: #29231F;
         white-space: nowrap;
-        flex-shrink: 0;
+        text-decoration: none;
+    }
+
+    .sns-mob-cat-chip i {
+        color: #B96749;
+        font-size: 11px;
+    }
+
+    /* Compact Mobile Hero Banner */
+    #home.sns-clean-hero {
+        height: 54svh !important;
+        min-height: 340px !important;
+        max-height: 440px !important;
+    }
+
+    .sns-clean-hero-overlay {
+        left: 18px !important;
+        bottom: 48px !important;
+        gap: 6px !important;
+    }
+
+    .sns-clean-hero-overlay.sns-overlay-top-right {
+        right: 18px !important;
+        top: 22px !important;
+    }
+
+    .sns-clean-title {
+        font-size: 2.35rem !important;
+    }
+
+    .sns-hero-controls {
+        left: 18px !important;
+        right: auto !important;
+        bottom: 18px !important;
+        gap: 12px !important;
+    }
+
+    /* Bento Showcase: 1 Feature Card + 2-Column Side-by-Side Tiles */
+    .sns-studio-bento {
+        padding: 28px 14px 34px !important;
+    }
+
+    .sns-studio-header {
+        margin-bottom: 18px !important;
+    }
+
+    .sns-studio-grid {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+        gap: 12px !important;
+    }
+
+    .sns-studio-tall {
+        height: 220px !important;
+        border-radius: 10px;
+    }
+
+    .sns-studio-stack {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto !important;
+        gap: 12px !important;
+    }
+
+    .sns-studio-half {
+        height: 175px !important;
+        border-radius: 10px;
+    }
+
+    .sns-studio-meta {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        gap: 6px !important;
+    }
+
+    .sns-studio-meta h3 {
+        font-size: 0.78rem !important;
+        line-height: 1.25 !important;
+    }
+
+    .sns-studio-pill {
+        padding: 5px 12px !important;
         font-size: 10.5px !important;
     }
 
-    .sns-process-tab::after {
-        bottom: -15px !important;
+    /* Featured Products: Amazon-Style Swipeable 2-Up Card Row */
+    .sns-featured {
+        padding: 28px 0 24px !important;
     }
 
-    .sns-process-img {
-        height: 240px !important;
+    .sns-cat-tabs {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0 14px;
+        gap: 18px !important;
     }
 
-    /* 5. How Ordering Works */
-    .sns-order-section {
-        padding: 48px 18px 64px !important;
+    .sns-cat-tabs::-webkit-scrollbar {
+        display: none;
     }
 
-    .sns-order-header {
-        margin-bottom: 36px !important;
+    .sns-cat-tab {
+        flex-shrink: 0;
+        font-size: 11px !important;
     }
 
-    .sns-order-card {
-        padding: 26px 22px !important;
+    .sns-featured-viewport {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 14px 16px !important;
     }
 
-    /* 6. Footer */
+    .sns-featured-viewport::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sns-featured-track {
+        gap: 12px !important;
+    }
+
+    .sns-featured-card {
+        width: 44vw !important;
+        max-width: 195px !important;
+        border: 1px solid #EAE4DC;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .sns-featured-img {
+        height: 185px !important;
+        border-radius: 0 !important;
+    }
+
+    .sns-featured-caption {
+        padding: 10px !important;
+    }
+
+    .sns-featured-caption h3 {
+        font-size: 14.5px !important;
+    }
+
+    /* Shop By Looks Compact Mobile Card */
+    .sns-looks-wrapper {
+        padding: 0 14px !important;
+    }
+
+    .sns-looks-stage {
+        aspect-ratio: 4 / 3 !important;
+        border-radius: 10px;
+    }
+
+    .sns-look-card {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center;
+        border-radius: 10px;
+    }
+
+    .sns-look-card-img {
+        width: 78px !important;
+        height: 78px !important;
+        padding: 6px !important;
+        flex-shrink: 0;
+    }
+
+    .sns-look-card-body {
+        text-align: left !important;
+        border-top: none !important;
+        padding: 10px 12px !important;
+    }
+
+    /* Consultation Split */
+    .sns-consult-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .sns-consult-media {
+        height: 230px !important;
+        min-height: 230px !important;
+    }
+
+    .sns-consult-panel {
+        padding: 32px 18px !important;
+    }
+
+    /* Reviews Horizontal Snap Row on Mobile */
+    .sns-reviews-cards-section {
+        padding: 44px 0 48px !important;
+    }
+
+    .sns-reviews-cards-head {
+        margin-bottom: 24px !important;
+        padding: 0 14px;
+    }
+
+    .sns-reviews-cards-grid {
+        display: flex !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px !important;
+        padding: 4px 14px 12px !important;
+        max-width: none !important;
+    }
+
+    .sns-reviews-cards-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sns-rev-card {
+        flex: 0 0 82vw;
+        max-width: 320px;
+        scroll-snap-align: start;
+        padding: 24px 20px !important;
+    }
+
+    /* Footer */
     .sns-footer {
-        padding: 52px 20px 28px !important;
+        padding: 44px 18px 28px !important;
+    }
+
+    .sns-footer-container {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 24px !important;
+    }
+
+    .sns-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    /* Lift Floating WhatsApp above the Bottom App Bar */
+    .sns-wa-float {
+        bottom: 76px !important;
+        right: 14px !important;
+    }
+
+    .sns-wa-bubble {
+        display: none !important;
+    }
+
+    .sns-wa-circle {
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 22px !important;
+    }
+
+    /* Amazon-Style Fixed Bottom Navigation Bar */
+    .sns-mob-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 60px;
+        background: #FFFFFF;
+        border-top: 1px solid #E4D8C9;
+        box-shadow: 0 -4px 18px rgba(41, 35, 31, 0.08);
+        z-index: 1100;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+    }
+
+    .sns-mob-bnav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        text-decoration: none;
+        color: #5C554C;
+        font-size: 10px;
+        font-weight: 600;
+        height: 100%;
+    }
+
+    .sns-mob-bnav-item i {
+        font-size: 16px;
+    }
+
+    .sns-mob-bnav-item.is-active,
+    .sns-mob-bnav-item:active {
+        color: #B96749;
     }
 }
