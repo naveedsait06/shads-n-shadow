@@ -156,6 +156,426 @@
             100% { transform: translateX(-50%); }
         }
 
+        .sns-header {
+            --sns-espresso: #29231F;
+            --sns-ivory: #F5EFE6;
+            --sns-copper: #B96749;
+            --sns-olive: #777E65;
+            --sns-champagne: #D5B77D;
+            --sns-sand: #E4D8C9;
+
+            position: relative;
+            top: auto;
+            z-index: 1000;
+            background: rgba(245, 239, 230, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(41, 35, 31, 0.10);
+            transition: box-shadow 0.35s ease, background 0.35s ease;
+        }
+
+        .sns-header.scrolled {
+            box-shadow: 0 8px 30px rgba(41, 35, 31, 0.08);
+        }
+
+        .sns-header-inner {
+            max-width: 1500px;
+            height: 88px;
+            padding: 0 5%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            position: relative;
+        }
+
+        .sns-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .sns-brand-icon {
+            width: 47px;
+            height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid rgba(213, 183, 125, 0.65);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .sns-brand-icon img {
+            width: 27px;
+            height: 27px;
+            object-fit: contain;
+        }
+
+        .sns-brand:hover .sns-brand-icon {
+            border-color: var(--sns-copper);
+            transform: rotate(-8deg);
+        }
+
+        .sns-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .sns-brand-name {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 31px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            color: var(--sns-espresso);
+            line-height: 0.95;
+        }
+
+        .sns-brand-sub {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            color: var(--sns-copper);
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .sns-desktop-nav {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 32px !important;
+            flex: 1 1 auto !important;
+            height: 100%;
+            min-width: 0;
+        }
+
+        .sns-nav-item {
+            height: 100%;
+            display: inline-flex !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+            margin: 0 !important;
+        }
+
+        .sns-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--sns-espresso);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .sns-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--sns-copper);
+            transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .sns-nav-link:hover,
+        .sns-nav-link.active,
+        .sns-nav-item:hover .sns-nav-link {
+            color: var(--sns-copper);
+        }
+
+        .sns-nav-link:hover::after,
+        .sns-nav-link.active::after,
+        .sns-nav-item:hover .sns-nav-link::after {
+            width: 100%;
+        }
+
+        .sns-mega-panel {
+            position: fixed;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            top: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid var(--sns-sand);
+            border-bottom: 1px solid var(--sns-sand);
+            box-shadow: 0 24px 48px rgba(41, 35, 31, 0.09);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
+            z-index: 999;
+        }
+
+        .sns-nav-item:hover .sns-mega-panel {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .sns-mega-container {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 36px 5% 42px;
+        }
+
+        .sns-mega-6col {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr 1.15fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .sns-mega-5col {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1.1fr 1.1fr 1.1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .sns-mega-container h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--sns-espresso);
+            margin: 0 0 14px;
+        }
+
+        .sns-mega-feature-col {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-espresso);
+        }
+
+        .sns-mega-tall-img {
+            width: 100%;
+            height: 265px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-med-img {
+            display: block;
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-tall-img img,
+        .sns-mega-med-img img,
+        .sns-mega-mini-card img,
+        .sns-mega-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.3, 1);
+        }
+
+        .sns-mega-feature-col:hover .sns-mega-tall-img img,
+        .sns-mega-med-img:hover img,
+        .sns-mega-mini-card:hover img,
+        .sns-mega-visual-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .sns-mega-stack-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sns-mega-stack-col h4 {
+            margin-bottom: 2px;
+        }
+
+        .sns-mega-mini-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-decoration: none;
+            color: #4A443D;
+            font-size: 11.5px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .sns-mega-mini-card img {
+            width: 100%;
+            height: 76px;
+            background: var(--sns-ivory);
+        }
+
+        .sns-mega-mini-card:hover {
+            color: var(--sns-copper);
+        }
+
+        .sns-mega-links-col {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .sns-mega-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sns-mega-group a {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #5C554C;
+            text-decoration: none;
+            padding: 4.5px 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .sns-mega-group a:hover {
+            color: var(--sns-copper);
+            transform: translateX(3px);
+        }
+
+        .sns-mega-visual-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--sns-espresso);
+        }
+
+        .sns-mega-portrait {
+            width: 100%;
+            height: 235px;
+            overflow: hidden;
+            background: var(--sns-ivory);
+            margin-bottom: 10px;
+        }
+
+        .sns-mega-visual-card span {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #5C554C;
+            transition: color 0.2s ease;
+        }
+
+        .sns-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            flex-shrink: 0;
+        }
+
+        .sns-currency {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--sns-espresso);
+            text-decoration: none;
+        }
+
+        .sns-currency img {
+            width: 19px;
+            height: 14px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .sns-quote-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            background: var(--sns-copper);
+            color: #FFFFFF;
+            padding: 14px 21px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--sns-copper);
+            border-radius: 3px;
+            transition: all 0.35s ease;
+            white-space: nowrap;
+        }
+
+        .sns-quote-btn:hover {
+            background: var(--sns-espresso);
+            border-color: var(--sns-espresso);
+            transform: translateY(-2px);
+        }
+
+        .sns-mobile-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--sns-sand);
+            color: var(--sns-espresso);
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .sns-mobile-menu {
+            display: none;
+            background: var(--sns-ivory);
+            border-top: 1px solid var(--sns-sand);
+            padding: 15px 6% 25px;
+        }
+
+        .sns-mobile-menu.open {
+            display: block;
+        }
+
+        .sns-mobile-link {
+            display: block;
+            padding: 16px 0;
+            color: var(--sns-espresso);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--sns-sand);
+        }
+
+        .sns-mobile-quote {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1050px) {
+            .sns-desktop-nav { display: none; }
+            .sns-mobile-toggle { display: inline-flex; }
+        }
+
         /* Studio Showcase Bento */
         .sns-studio-bento {
             background-color: #FFFFFF;
@@ -304,7 +724,6 @@
             text-align: center;
         }
 
-        /* Featured Category Tabs & Badges */
         .sns-cat-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -353,7 +772,6 @@
             border-radius: 3px;
         }
 
-        /* Shop By Looks */
         .sns-looks-section {
             background-color: #FFFFFF;
             padding: 18px 0 48px !important;
@@ -504,7 +922,6 @@
             font-weight: 700;
         }
 
-        /* Consultation Split */
         .sns-consult-split {
             width: 100%;
             background-color: #FFFFFF;
@@ -595,7 +1012,6 @@
             transform: translateY(-2px);
         }
 
-        /* Client Reviews */
         .sns-reviews-cards-section {
             background-color: #FAF8F5;
             padding: 72px 5% 84px;
@@ -703,7 +1119,6 @@
             margin-right: 4px;
         }
 
-        /* Floating WhatsApp Widget */
         .sns-wa-float {
             position: fixed;
             right: 24px;
@@ -1068,25 +1483,18 @@
 
         </div>
 
-        <!-- AMAZON-STYLE MOBILE SEARCH BAR -->
-        <div class="sns-mob-search-strip">
-            <form class="sns-mob-search-form" action="collections.html" method="get" role="search">
-                <input type="search" name="item" placeholder="Search blinds, curtains, pergolas..." aria-label="Search products">
-                <button type="submit" aria-label="Search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-            </form>
-        </div>
-
-        <!-- HORIZONTAL CATEGORY PILLS -->
-        <div class="sns-mob-cat-rail" aria-label="Quick Categories">
-            <a href="collections.html" class="sns-mob-cat-chip"><i class="fa-solid fa-border-all"></i> All</a>
-            <a href="collections.html?category=window-shades" class="sns-mob-cat-chip"><i class="fa-solid fa-blinds"></i> Blinds &amp; Shades</a>
-            <a href="collections.html?category=curtains" class="sns-mob-cat-chip"><i class="fa-solid fa-columns"></i> Curtains</a>
-            <a href="collections.html?category=pergolas" class="sns-mob-cat-chip"><i class="fa-solid fa-umbrella-beach"></i> Pergolas</a>
-            <a href="collections.html?category=partitions" class="sns-mob-cat-chip"><i class="fa-solid fa-building"></i> Partitions</a>
-            <a href="collections.html?category=interiors" class="sns-mob-cat-chip"><i class="fa-solid fa-layer-group"></i> Ceilings &amp; Walls</a>
-        </div>
+        <!-- MOBILE NAVIGATION -->
+        <nav class="sns-mobile-menu" id="snsMobileMenu" aria-label="Mobile navigation" hidden>
+            <a href="index.html" class="sns-mobile-link">Home</a>
+            <a href="blinds-and-shades.html" class="sns-mobile-link">Blinds &amp; Shades</a>
+            <a href="collections.html" class="sns-mobile-link">All Collections</a>
+            <a href="#how-it-works" class="sns-mobile-link">How It Works</a>
+            <a href="about.html" class="sns-mobile-link">About Us</a>
+            <a href="contact.html" class="sns-mobile-link">Contact Us</a>
+            <a href="https://wa.me/919493269315" target="_blank" rel="noopener noreferrer" class="sns-quote-btn sns-mobile-quote">
+                Get Free Quote <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </nav>
     </header>
 
     <!-- 3. ARCHITECTURAL SHUTTER WIPE HERO SLIDER -->
@@ -1420,15 +1828,13 @@
             });
 
             function stepGlide() {
-                if (!paused && window.innerWidth > 992 && track.scrollWidth > viewport.clientWidth) {
+                if (!paused && track.scrollWidth > viewport.clientWidth) {
                     pos -= speed;
                     const half = track.scrollWidth / 2;
                     if (half > 0 && Math.abs(pos) >= half) {
                         pos += half;
                     }
                     track.style.transform = `translate3d(${pos}px, 0, 0)`;
-                } else if (window.innerWidth <= 992) {
-                    track.style.transform = "translate3d(0, 0, 0)";
                 }
                 requestAnimationFrame(stepGlide);
             }
@@ -1817,106 +2223,6 @@
         </div>
     </footer>
 
-    <!-- AMAZON-STYLE SLIDE-OUT CATEGORY DRAWER -->
-    <div class="sns-mob-drawer" id="snsMobDrawer" aria-hidden="true">
-        <div class="sns-mob-backdrop" id="snsMobBackdrop"></div>
-        <aside class="sns-mob-panel" aria-label="Mobile Navigation">
-            <div class="sns-mob-head">
-                <a href="index.html" class="sns-mob-brand">
-                    <img src="assets/logo.png" alt="Shads N Shadow" width="28" height="28">
-                    <span>SHADS N SHADOW</span>
-                </a>
-                <button type="button" class="sns-mob-close" id="snsMobClose" aria-label="Close mobile menu">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <nav class="sns-mob-nav">
-                <div class="sns-mob-sec-label">Shop By Department</div>
-
-                <div class="sns-mob-acc">
-                    <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
-                        <span>Window Shades &amp; Blinds</span>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="sns-mob-acc-body" hidden>
-                        <a href="collections.html?category=window-shades">All Window Shades</a>
-                        <a href="product-detail.html?product=roller-blinds">Roller Blinds</a>
-                        <a href="product-detail.html?product=duette-honeycomb">Duette Honeycomb</a>
-                        <a href="product-detail.html?product=venetian-wood-blinds">Venetian Wood Blinds</a>
-                        <a href="product-detail.html?product=skylight-shades-standard">Skylight Shades</a>
-                    </div>
-                </div>
-
-                <div class="sns-mob-acc">
-                    <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
-                        <span>Curtains &amp; Drapery</span>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="sns-mob-acc-body" hidden>
-                        <a href="collections.html?category=curtains">All Curtains &amp; Drapes</a>
-                        <a href="product-detail.html?product=motorized-curtains">Ripplefold Curtains</a>
-                        <a href="product-detail.html?product=ripple-fold-sheers">Linen Ripple Fold Sheers</a>
-                        <a href="product-detail.html?product=pinch-pleat-curtains">Triple Pinch-Pleat Drapes</a>
-                        <a href="product-detail.html?product=roman-blinds-02">Tailored Roman Shades</a>
-                    </div>
-                </div>
-
-                <div class="sns-mob-acc">
-                    <button type="button" class="sns-mob-acc-btn" aria-expanded="false">
-                        <span>Pergolas, Partitions &amp; Interiors</span>
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <div class="sns-mob-acc-body" hidden>
-                        <a href="collections.html?category=pergolas">Bioclimatic Pergolas &amp; Awnings</a>
-                        <a href="collections.html?category=partitions">Office Glass Partitions</a>
-                        <a href="collections.html?category=interiors">Ceilings, Wallpapers &amp; Flooring</a>
-                    </div>
-                </div>
-
-                <div class="sns-mob-sec-label">Explore &amp; Support</div>
-                <a href="index.html" class="sns-mob-link">Home</a>
-                <a href="collections.html" class="sns-mob-link">All Collections</a>
-                <a href="how-it-works.html" class="sns-mob-link">How It Works</a>
-                <a href="about.html" class="sns-mob-link">About Us</a>
-                <a href="contact.html" class="sns-mob-link">Contact &amp; Showroom</a>
-                <a href="account.html" class="sns-mob-link">My Account &amp; Favourites</a>
-            </nav>
-
-            <div class="sns-mob-foot">
-                <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20book%20a%20free%20measurement."
-                   target="_blank" rel="noopener noreferrer" class="sns-mob-wa">
-                    <i class="fa-brands fa-whatsapp"></i> Book Free Measurement
-                </a>
-            </div>
-        </aside>
-    </div>
-
-    <!-- AMAZON-STYLE FIXED BOTTOM APP NAVIGATION BAR -->
-    <nav class="sns-mob-bottom-nav" aria-label="Mobile Bottom Navigation">
-        <a href="index.html" class="sns-mob-bnav-item is-active">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="collections.html" class="sns-mob-bnav-item">
-            <i class="fa-solid fa-border-all"></i>
-            <span>Shop</span>
-        </a>
-        <a href="account.html#favourites" class="sns-mob-bnav-item">
-            <i class="fa-regular fa-heart"></i>
-            <span>Saved</span>
-        </a>
-        <a href="account.html" class="sns-mob-bnav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Account</span>
-        </a>
-        <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20a%20free%20quote."
-           target="_blank" rel="noopener noreferrer" class="sns-mob-bnav-item">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span>Quote</span>
-        </a>
-    </nav>
-
     <!-- FLOATING WHATSAPP WIDGET -->
     <div class="sns-wa-float" aria-label="Chat with us on WhatsApp">
         <a href="https://wa.me/919493269315?text=Hello%20Shads%20N%20Shadow,%20I%20would%20like%20to%20chat%20with%20your%20team."
@@ -1939,38 +2245,43 @@
     <script>
         document.getElementById('sns-footer-year').textContent = new Date().getFullYear();
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const openBtn = document.getElementById("snsMobileToggle");
-            const drawer = document.getElementById("snsMobDrawer");
-            const closeBtn = document.getElementById("snsMobClose");
-            const backdrop = document.getElementById("snsMobBackdrop");
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('snsHeader');
+            const toggle = document.getElementById('snsMobileToggle');
+            const menu = document.getElementById('snsMobileMenu');
 
-            function openDrawer() {
-                if (!drawer) return;
-                drawer.classList.add("is-open");
-                drawer.setAttribute("aria-hidden", "false");
-                document.body.style.overflow = "hidden";
+            if (header) {
+                const updateHeader = () => {
+                    header.classList.toggle('scrolled', window.scrollY > 20);
+                };
+                updateHeader();
+                window.addEventListener('scroll', updateHeader, { passive: true });
             }
 
-            function closeDrawer() {
-                if (!drawer) return;
-                drawer.classList.remove("is-open");
-                drawer.setAttribute("aria-hidden", "true");
-                document.body.style.overflow = "";
-            }
+            if (toggle && menu) {
+                const closeMenu = () => {
+                    menu.classList.remove('open');
+                    menu.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                };
 
-            if (openBtn) openBtn.addEventListener("click", openDrawer);
-            if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
-            if (backdrop) backdrop.addEventListener("click", closeDrawer);
-
-            document.querySelectorAll(".sns-mob-acc-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const expanded = btn.getAttribute("aria-expanded") === "true";
-                    const body = btn.nextElementSibling;
-                    btn.setAttribute("aria-expanded", String(!expanded));
-                    if (body) body.hidden = expanded;
+                toggle.addEventListener('click', () => {
+                    const isOpen = !menu.hidden;
+                    if (isOpen) {
+                        closeMenu();
+                    } else {
+                        menu.hidden = false;
+                        menu.classList.add('open');
+                        toggle.setAttribute('aria-expanded', 'true');
+                        toggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    }
                 });
-            });
+
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeMenu);
+                });
+            }
         });
     </script>
     <script src="auth.js"></script>
