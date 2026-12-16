@@ -310,58 +310,60 @@ app.get("/api/site-data", async (req, res) => {
 app.post("/api/auth/send-otp", async (req, res) => {
     try {
         const { email } = req.body;
-        if (!email || !email.includes("@")) {
+        if (!email || !String(email).includes("@")) {
             return res.status(400).json({ error: "Please enter a valid email address." });
         }
 
-        const normalizedEmail = email.trim().toLowerCase();
+        const normalizedEmail = String(email).trim().toLowerCase();
         const otp = String(Math.floor(100000 + Math.random() * 900000));
         const expiresAt = Date.now() + 10 * 60 * 1000;
 
-        otpStore.set(normalizedEmail, { code, expiresAt });
+        otpStore.set(normalizedEmail, { code: otp, expiresAt });
 
-        if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-            return res.status(500).json({ error: "SMTP_USER or SMTP_PASS is missing in backend/.env" });
+        if (!process.env.BREVO_API_KEY) {
+            return res.status(500).json({ error: "BREVO_API_KEY is missing in environment variables." });
         }
 
-        const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-        "accept": "application/json",
-        "api-key": process.env.BREVO_API_KEY,
-        "content-type": "application/json"
-    },
-    body: JSON.stringify({
-        sender: {
-            name: "Shads N Shadow",
-            email: process.env.SMTP_USER || "naveedsait06@gmail.com"
-        },
-        to: [{ email }],
-        subject: `${otp} is your Shads N Shadow verification code`,
-        htmlContent: `
-            <div style="font-family: sans-serif; max-width: 480px; margin: auto; padding: 24px; border: 1px solid #eee;">
-                <h2 style="margin-top: 0;">Shads N Shadow</h2>
-                <p>Use the one-time verification code below to sign in to your account:</p>
-                <div style="font-size: 28px; font-weight: bold; letter-spacing: 6px; padding: 14px 20px; background: #f7f5f2; display: inline-block; margin: 12px 0;">
-                    ${otp}
-                </div>
-                <p style="color: #666; font-size: 13px;">This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>
-            </div>
-        `
-    })
-});
+        const senderEmail = process.env.SMTP_USER || "naveedsait06@gmail.com";
 
-if (!brevoRes.ok) {
-    const errBody = await brevoRes.text();
-    console.error("Brevo API error:", brevoRes.status, errBody);
-    return res.status(500).json({ error: "Failed to send verification email." });
-}
+        const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: {
+                "accept": "application/json",
+                "api-key": process.env.BREVO_API_KEY,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                sender: {
+                    name: "Shads N Shadow",
+                    email: senderEmail
+                },
+                to: [{ email: normalizedEmail }],
+                subject: `${otp} is your Shads N Shadow verification code`,
+                htmlContent: `
+                    <div style="font-family: sans-serif; max-width: 480px; margin: auto; padding: 24px; border: 1px solid #eee;">
+                        <h2 style="margin-top: 0;">Shads N Shadow</h2>
+                        <p>Use the one-time verification code below to sign in to your account:</p>
+                        <div style="font-size: 28px; font-weight: bold; letter-spacing: 6px; padding: 14px 20px; background: #f7f5f2; display: inline-block; margin: 12px 0;">
+                            ${otp}
+                        </div>
+                        <p style="color: #666; font-size: 13px;">This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>
+                    </div>
+                `
+            })
+        });
+
+        if (!brevoRes.ok) {
+            const errBody = await brevoRes.text();
+            console.error("Brevo API error:", brevoRes.status, errBody);
+            return res.status(500).json({ error: "Failed to send verification email." });
+        }
 
         console.log(`OTP sent to ${normalizedEmail}`);
         res.json({ message: "One-time code sent!", email: normalizedEmail });
     } catch (err) {
         console.error("Send OTP error:", err);
-        res.status(500).json({ error: "Failed to send email. Check SMTP_USER / SMTP_PASS in .env." });
+        res.status(500).json({ error: "Failed to send verification email." });
     }
 });
 
