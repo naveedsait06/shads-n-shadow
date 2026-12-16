@@ -499,8 +499,8 @@
             const category = (document.getElementById("pdCategory")?.textContent || "").trim();
             try {
                 await toggleProductInFavourites(productName, category);
-            } catch {
-                alert("Cannot connect to backend server on port 5000.");
+            } catch (err) {
+                alert(err.message || "Could not update favourites.");
             }
         });
 

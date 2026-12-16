@@ -707,6 +707,14 @@
                 el.className = `banner-msg ${type}`;
             }
 
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
             function switchTab(tabName) {
                 const titles = {
                     overview: "Dashboard Overview",
@@ -783,18 +791,18 @@
                 const tbody = document.getElementById("productsTableBody");
                 tbody.innerHTML = filtered.map((p) => `
                     <tr>
-                        <td><img src="${p.img}" alt="${p.title}" class="prod-thumb" onerror="this.src='assets/logo.png'"></td>
+                        <td><img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}" class="prod-thumb" onerror="this.src='assets/logo.png'"></td>
                         <td>
-                            <strong>${p.title}</strong>
-                            <div style="font-size:12px; color:#6A625A;">${p.material || ""}</div>
+                            <strong>${escapeHtml(p.title)}</strong>
+                            <div style="font-size:12px; color:#6A625A;">${escapeHtml(p.material || "")}</div>
                         </td>
-                        <td><span class="pill">${p.cat_label || p.cat}</span></td>
-                        <td style="font-family:monospace; font-size:12px;">${p.slug}</td>
+                        <td><span class="pill">${escapeHtml(p.cat_label || p.cat)}</span></td>
+                        <td style="font-family:monospace; font-size:12px;">${escapeHtml(p.slug)}</td>
                         <td>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <button type="button" class="btn btn-secondary edit-prod-btn" data-id="${p.id}">Edit</button>
                                 <a href="product-detail.html?product=${encodeURIComponent(p.slug)}" target="_blank" class="btn btn-secondary" style="text-decoration:none;">View</a>
-                                <button type="button" class="btn btn-danger del-prod-btn" data-id="${p.id}" data-title="${p.title}">Delete</button>
+                                <button type="button" class="btn btn-danger del-prod-btn" data-id="${p.id}" data-title="${escapeHtml(p.title)}">Delete</button>
                             </div>
                         </td>
                     </tr>
@@ -817,8 +825,8 @@
                     <div class="customer-block">
                         <div class="customer-top">
                             <div>
-                                <strong>${c.full_name}</strong> ${c.is_admin ? '<span class="pill">Admin</span>' : ""}
-                                <div class="admin-sub">${c.email} • ${c.city || "Dubai"} • ${c.phone || "No phone"}</div>
+                                <strong>${escapeHtml(c.full_name)}</strong> ${c.is_admin ? '<span class="pill">Admin</span>' : ""}
+                                <div class="admin-sub">${escapeHtml(c.email)} • ${escapeHtml(c.city || "Dubai")} • ${escapeHtml(c.phone || "No phone")}</div>
                             </div>
                             <span class="pill">${(c.favourites || []).length} Favourites</span>
                         </div>
@@ -826,7 +834,7 @@
                             ${(c.favourites || []).length
                                 ? c.favourites.map((f) => `
                                     <span class="fav-chip">
-                                        ${f.product_name}
+                                        ${escapeHtml(f.product_name)}
                                         <button type="button" class="del-fav-btn" data-fav-id="${f.id}" title="Remove favourite">&times;</button>
                                     </span>
                                 `).join("")
@@ -1021,7 +1029,7 @@
                     await loadAdminOverview();
                 })
                 .catch(() => {
-                    document.getElementById("guardText").textContent = "Cannot connect to backend server on port 5000.";
+                    document.getElementById("guardText").textContent = "Could not reach the backend server. Please try again in a moment.";
                 });
         })();
     </script>

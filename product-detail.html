@@ -2068,9 +2068,15 @@
                 if (prevBtn) prevBtn.style.display = showArrows ? "" : "none";
                 if (nextBtn) nextBtn.style.display = showArrows ? "" : "none";
 
+                const esc = (s) => String(s || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+
                 thumbList.innerHTML = galleryImages.map((src, i) => `
                     <button type="button" class="sns-ref-thumb ${i === 0 ? "is-active" : ""}" data-index="${i}">
-                        <img src="${src}" alt="${productObj.name} view ${i + 1}" onerror="this.src='assets/logo.png'">
+                        <img src="${esc(src)}" alt="${esc(productObj.name)} view ${i + 1}" onerror="this.src='assets/logo.png'">
                     </button>
                 `).join("");
 
@@ -2128,14 +2134,14 @@
                     return `
                         <a href="product-detail.html?product=${encodeURIComponent(k)}" class="sns-ref-rel-card">
                             <div class="sns-ref-rel-img">
-                                <img src="${item.img}" alt="${item.name}" class="sns-rel-primary" loading="lazy" onerror="this.src='assets/logo.png'">
+                                <img src="${esc(item.img)}" alt="${esc(item.name)}" class="sns-rel-primary" loading="lazy" onerror="this.src='assets/logo.png'">
                                 ${hoverImg && hoverImg !== item.img
-                                    ? `<img src="${hoverImg}" alt="${item.name} alternate view" class="sns-rel-hover" loading="lazy" onerror="this.src='assets/logo.png'">`
+                                    ? `<img src="${esc(hoverImg)}" alt="${esc(item.name)} alternate view" class="sns-rel-hover" loading="lazy" onerror="this.src='assets/logo.png'">`
                                     : ""}
                             </div>
                             <div class="sns-ref-rel-meta">
-                                <span>${item.cat}</span>
-                                <h3>${item.name}</h3>
+                                <span>${esc(item.cat)}</span>
+                                <h3>${esc(item.name)}</h3>
                             </div>
                         </a>
                     `;
@@ -2147,7 +2153,7 @@
 
             async function initProductFromApi() {
                 try {
-                    const res = await fetch("http://127.0.0.1:5000/api/site-data");
+                    const res = await fetch("https://shads-n-shadow.onrender.com/api/site-data");
                     if (res.ok) {
                         const data = await res.json();
                         if (Array.isArray(data.products)) {

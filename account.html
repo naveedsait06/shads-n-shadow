@@ -1002,7 +1002,7 @@
                 } catch {
                     btn.disabled = false;
                     btn.textContent = "Continue";
-                    showMsg("Cannot connect to backend server on port 5000.", "error");
+                    showMsg("Could not reach the server. Please try again in a moment.", "error");
                 }
             }
 
@@ -1062,7 +1062,7 @@
                 } catch {
                     verifyBtn.disabled = false;
                     verifyBtn.textContent = "Continue";
-                    showMsg("Cannot connect to backend server on port 5000.", "error");
+                    showMsg("Could not reach the server. Please try again in a moment.", "error");
                 }
             });
 
@@ -1106,17 +1106,21 @@
                 });
                 const favsEl = document.getElementById("favouritesContainer");
 
-                if (uniqueItems.length > 0) {
-                    
+                const escapeHtml = (str) => String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
 
+                if (uniqueItems.length > 0) {
                     favsEl.innerHTML = `
                         <div class="sns-portal-card">
                             <div class="sns-card-head"><h2>Favourites</h2></div>
                             ${uniqueItems.map((inq) => `
                                 <div class="sns-order-item">
                                     <div>
-                                        <span class="sns-item-title">${inq.product_name}</span>
-                                        <div class="sns-item-cat">${inq.category || "Architectural Collection"}</div>
+                                        <span class="sns-item-title">${escapeHtml(inq.product_name)}</span>
+                                        <div class="sns-item-cat">${escapeHtml(inq.category || "Architectural Collection")}</div>
                                     </div>
                                     <div class="sns-btn-group">
                                         <a href="${getProductUrl(inq.product_name)}" class="sns-action-pill primary-outline">
